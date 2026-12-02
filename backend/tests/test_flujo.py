@@ -53,6 +53,7 @@ class MercadoPagoFalso:
         self.ordenes = {}      # orden_id -> respuesta de GET /v1/orders (QR de cobro)
         self.falla_devolver = False
         self.renovaciones = 0
+        self.cuenta_de_prueba = True
 
     def crear_preferencia(self, transaccion_id, titulo, monto):
         self.montos[transaccion_id] = monto
@@ -69,6 +70,9 @@ class MercadoPagoFalso:
     def pedir_token(self, **datos):
         self.renovaciones += "refresh_token" in datos
         return {"access_token": f"token-{uuid4().hex}", "refresh_token": "renovar", "expires_in": 15552000, "user_id": 77}
+
+    def es_cuenta_de_prueba(self, token):
+        return self.cuenta_de_prueba
 
     def ubicar(self, provincia, localidad):
         return None if localidad == "Inexistente" else {"lat": -38, "lon": -57.5}
@@ -93,7 +97,7 @@ class MercadoPagoFalso:
 @pytest.fixture(autouse=True)
 def mp(monkeypatch):
     falso = MercadoPagoFalso()
-    for nombre in ("crear_preferencia", "obtener_pago", "reembolsar", "pedir_token", "ubicar",
+    for nombre in ("crear_preferencia", "obtener_pago", "reembolsar", "pedir_token", "es_cuenta_de_prueba", "ubicar",
                    "crear_caja", "crear_orden_qr", "obtener_orden", "cancelar_orden"):
         monkeypatch.setattr(pagos, nombre, getattr(falso, nombre))
     return falso
@@ -296,6 +300,19 @@ def test_para_vender_hay_que_vincular_la_cuenta(mp):
     assert client.post("/api/publicaciones/", headers=vendedor, json=datos).status_code == 201
     # Los tokens se guardan cifrados
     assert all(b"token-" not in bytes(fila[0]) for fila in sql("SELECT access_token FROM cuentas_mp"))
+
+
+def test_en_prueba_no_se_vinculan_cuentas_reales(mp, monkeypatch):
+    _, vendedor = usuario()
+    mp.cuenta_de_prueba = False
+    monkeypatch.setenv("MP_QR_PRUEBA", "1")
+    url = client.post("/api/cobros/vincular", headers=vendedor, json={"provincia": "Buenos Aires", "localidad": "Mar del Plata"}).json()["url"]
+    pedido = {"code": "x", "state": parse_qs(urlparse(url).query)["state"][0]}
+    r = client.post("/api/cobros/autorizacion", headers=vendedor, json=pedido)
+    assert r.status_code == 400 and "cuentas de prueba" in r.json()["detail"]
+    assert client.get("/api/cobros/", headers=vendedor).json()["vinculada"] is False
+    mp.cuenta_de_prueba = True
+    assert client.post("/api/cobros/autorizacion", headers=vendedor, json=pedido).status_code == 200
 
 
 def test_no_se_reserva_si_el_vendedor_no_tiene_cuenta():

@@ -21,7 +21,7 @@
 | `MP_QR_CLIENT_ID` | Número de la aplicación de Mercado Pago para los QR de cobro | La aplicación `CVD_ARG_QR` → Detalles |
 | `MP_QR_CLIENT_SECRET` | Clave privada de esa aplicación | La aplicación `CVD_ARG_QR` → Credenciales |
 | `MP_QR_WEBHOOK_SECRET` | Clave para verificar los avisos de los QR | La aplicación `CVD_ARG_QR` → Webhooks |
-| `MP_QR_PRUEBA` | Con valor `1`, pide credenciales de prueba al vincular una cuenta. En producción no se define | — |
+| `MP_QR_PRUEBA` | Con valor `1`, solo deja vincular usuarios de prueba, para no mover plata real. Sin definir, acepta cuentas reales | — |
 | `CLAVE_CIFRADO` | Cifra los tokens de los vendedores. Si se cambia, todos tienen que vincularse de nuevo | Se genera igual que `SECRET_KEY` |
 | `BACKEND_URL` | URL pública del backend, sin barra final | Vercel, después del primer despliegue |
 | `FRONTEND_URL` | URL pública del frontend (opcional hasta que exista) | Vercel |

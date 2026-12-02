@@ -12,8 +12,9 @@ const ESTADOS: Record<EstadoPublicacion, string> = {
   baja: 'Dada de baja',
   pendiente_colegio: 'Esperando el alta del colegio',
   borrador: 'Borrador',
+  pausada: 'En pausa',
 }
-const SE_PUEDE_DAR_DE_BAJA: EstadoPublicacion[] = ['disponible', 'pendiente_colegio', 'borrador']
+const SE_PUEDE_DAR_DE_BAJA: EstadoPublicacion[] = ['disponible', 'pendiente_colegio', 'borrador', 'pausada']
 
 export default function MisPublicaciones() {
   const { usuario } = useSesion()
@@ -41,6 +42,16 @@ export default function MisPublicaciones() {
     }
   }
 
+  async function republicar(p: Publicacion) {
+    setError('')
+    try {
+      await api(`/api/publicaciones/${p.id}/republicar`, 'PUT')
+      cargar()
+    } catch (e) {
+      setError(mensajeDe(e))
+    }
+  }
+
   async function publicarConColegio() {
     setError('')
     try {
@@ -57,9 +68,13 @@ export default function MisPublicaciones() {
 
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <Titulo>Mis artículos</Titulo>
-        {usuario?.rol === 'admin' && <Link to="/admin/solicitudes" className={`${claseSecundario} text-sm`}>Solicitudes</Link>}
+        <div className="flex flex-wrap justify-end gap-2">
+          <Link to="/cobros" className={`${claseSecundario} text-sm`}>Cobros</Link>
+          {usuario?.rol === 'admin' && <Link to="/admin/reclamos" className={`${claseSecundario} text-sm`}>Reclamos</Link>}
+          {usuario?.rol === 'admin' && <Link to="/admin/solicitudes" className={`${claseSecundario} text-sm`}>Solicitudes</Link>}
+        </div>
       </div>
       <Mensaje>{error}</Mensaje>
       {items === null && !error && <Cargando />}
@@ -72,6 +87,7 @@ export default function MisPublicaciones() {
               <span className="text-[13px] font-semibold">{ESTADOS[p.estado]}</span>
               <span className="ml-auto flex gap-2">
                 {p.estado === 'borrador' && <button type="button" className={`${claseSecundario} text-sm`} onClick={() => setEditando(p)}>Elegir colegio</button>}
+                {p.estado === 'pausada' && <button type="button" className={`${claseSecundario} text-sm`} onClick={() => republicar(p)}>Volver a publicar</button>}
                 {SE_PUEDE_DAR_DE_BAJA.includes(p.estado) && <button type="button" className={`${claseSecundario} text-sm`} onClick={() => darDeBaja(p)}>Dar de baja</button>}
               </span>
             </div>

@@ -17,7 +17,7 @@ export interface Institucion {
   ciudad: string
   provincia: string
 }
-export type EstadoPublicacion = 'disponible' | 'reservado' | 'vendido' | 'baja' | 'pendiente_colegio' | 'borrador'
+export type EstadoPublicacion = 'disponible' | 'reservado' | 'vendido' | 'baja' | 'pendiente_colegio' | 'borrador' | 'pausada'
 export type Tipo = 'venta' | 'donacion'
 export interface Publicacion {
   id: string
@@ -33,14 +33,49 @@ export interface Publicacion {
   imagenes_urls: string[]
   aviso?: string | null
 }
-export type EstadoPago = 'pendiente' | 'retenido' | 'liberado' | 'cancelado' | 'reembolsado'
+export type EstadoPago = 'pendiente' | 'confirmado' | 'concretado' | 'cancelado' | 'reembolsado' | 'vencido' | 'no_vino' | 'en_reclamo'
+export const MOTIVOS_RECLAMO = {
+  vendedor_no_fue: 'El vendedor no fue al encuentro',
+  no_responde: 'El vendedor no responde',
+  no_era_lo_publicado: 'El artículo está roto o no es lo publicado',
+}
+export type MotivoReclamo = keyof typeof MOTIVOS_RECLAMO
+export interface Reclamo {
+  motivo: MotivoReclamo
+  detalle: string
+  respuesta: string | null
+  devuelta: boolean | null
+  respondido: boolean
+}
+export interface ReclamoPendiente {
+  id: string
+  motivo: MotivoReclamo
+  detalle: string
+  respuesta: string | null
+  titulo: string
+  comision_plataforma: string
+  comprador: string
+  comprador_email: string
+  vendedor: string
+  vendedor_email: string
+}
+export interface QrDeCobro {
+  qr: string | null
+  vence_el: string | null
+  pagado: boolean
+}
 export interface Transaccion {
   id: string
   publicacion_id: string
   comprador_id: string
   vendedor_id: string
   monto: string
+  comision_plataforma: string
   estado_pago: EstadoPago
+  vence_el: string
+  extendida: boolean
+  reclamo: Reclamo | null
+  puede_reclamar: boolean
   qr_token: string | null
   titulo: string | null
   tipo: Tipo | null

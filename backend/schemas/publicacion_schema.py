@@ -44,7 +44,7 @@ class CambioDeColegio(BaseModel):
 class PublicacionResponse(PublicacionBase):
     id: UUID
     vendedor_id: UUID
-    estado: Literal['disponible', 'reservado', 'vendido', 'baja', 'pendiente_colegio', 'borrador']
+    estado: Literal['disponible', 'reservado', 'vendido', 'baja', 'pendiente_colegio', 'borrador', 'pausada']
     fecha_publicacion: datetime
 
     class Config:

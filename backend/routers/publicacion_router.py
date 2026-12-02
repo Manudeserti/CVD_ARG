@@ -1,8 +1,8 @@
 import psycopg2
 from fastapi import APIRouter, HTTPException, status, Depends, Query
-from database.database import get_db_connection, error_interno
+from database.database import cursor_db, get_db_connection, error_interno
 from schemas.publicacion_schema import PublicacionCreate, PublicacionResponse, PublicacionPropia, FotoSubida, CambioDeColegio
-from utils import fotos
+from utils import cuentas, fotos
 from utils.security import get_usuario_actual
 from uuid import UUID
 from typing import Optional
@@ -62,7 +62,11 @@ def crear_publicacion(
         cursor = conexion.cursor()
         
         vendedor_id = usuario_actual["id"]
-        
+
+        # Una venta se cobra con un QR de la cuenta del vendedor, así que tiene que estar vinculada
+        if publicacion.tipo == 'venta' and not cuentas.esta_vinculada(cursor, vendedor_id):
+            raise HTTPException(status_code=400, detail="Para vender, primero vinculá tu cuenta de Mercado Pago.")
+
         insert_query = """
             INSERT INTO publicaciones (
                 vendedor_id, institucion_id, titulo, descripcion, 
@@ -234,6 +238,25 @@ def listar_mis_publicaciones(usuario_actual: dict = Depends(get_usuario_actual))
             conexion.close()
 
 
+# --- ENDPOINT PUT (Volver a publicar) ---
+@router.put("/{id}/republicar", status_code=status.HTTP_200_OK)
+def volver_a_publicar(id: UUID, usuario_actual: dict = Depends(get_usuario_actual)):
+    """
+    Devuelve al catálogo un artículo que quedó en pausa porque venció su reserva o hubo un reclamo.
+    """
+    with cursor_db("Error al volver a publicar") as cursor:
+        cursor.execute("SELECT vendedor_id, estado FROM publicaciones WHERE id = %s FOR UPDATE;", (str(id),))
+        pub = cursor.fetchone()
+        if not pub:
+            raise HTTPException(status_code=404, detail="Publicación no encontrada")
+        if str(pub[0]) != str(usuario_actual["id"]):
+            raise HTTPException(status_code=403, detail="Solo el dueño puede modificar esta publicación")
+        if pub[1] != 'pausada':
+            raise HTTPException(status_code=400, detail="Solo se puede volver a publicar un artículo en pausa")
+        cursor.execute("UPDATE publicaciones SET estado = 'disponible', fecha_publicacion = now() WHERE id = %s;", (str(id),))
+    return {"status": "success", "message": "Publicación activa"}
+
+
 # --- ENDPOINT PUT (Elegir otro colegio) ---
 @router.put("/{id}/institucion", status_code=status.HTTP_200_OK)
 def elegir_otro_colegio(id: UUID, datos: CambioDeColegio, usuario_actual: dict = Depends(get_usuario_actual)):
@@ -309,7 +332,7 @@ def dar_de_baja_publicacion(id: UUID, usuario_actual: dict = Depends(get_usuario
         if str(vendedor_id) != str(usuario_actual["id"]):
             raise HTTPException(status_code=403, detail="Solo el dueño puede dar de baja esta publicación")
 
-        if estado_actual not in ('disponible', 'pendiente_colegio', 'borrador'):
+        if estado_actual not in ('disponible', 'pendiente_colegio', 'borrador', 'pausada'):
             raise HTTPException(
                 status_code=400,
                 detail=f"No se puede dar de baja una publicación en estado '{estado_actual}'"

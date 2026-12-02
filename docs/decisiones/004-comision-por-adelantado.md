@@ -1,0 +1,109 @@
+# 004 · Comisión por adelantado y pago en el encuentro
+
+**Fecha:** 02/12/2026 · **Estado:** Definida por el autor · implementada en la rama `comision-adelantada`, sin desplegar
+
+> Hasta que se publique este cambio, la versión en línea sigue la decisión [002](002-retencion-de-fondos.md). Los requerimientos, los casos de uso y las pruebas todavía describen la retención.
+
+## Contexto
+
+Retener el precio del artículo obliga a la plataforma a custodiar dinero de terceros, con las exigencias del BCRA y de la UIF que detalla la decisión 002. En la reunión del 02/12/2026 se plantearon al director dos caminos sin retención: que cada vendedor indique cómo cobrar, o imponer un link o QR de Mercado Pago de la cuenta del vendedor.
+
+Con el primero, nada compromete al comprador a ir al encuentro. Con el segundo, si la plataforma cobra su comisión dentro de ese mismo pago, depende de una función que Mercado Pago puede no habilitar para el QR presencial.
+
+## Opciones evaluadas
+
+| Opción | ¿Custodia dinero de terceros? | Motivo |
+|---|---|---|
+| Retención propia (002) | Sí | Es lo que se busca evitar |
+| Reserva de valores con split | No | Descartada: la reserva exige tarjeta de crédito, poco usada para este tipo de compra |
+| El vendedor indica cómo cobrar | No | Queda como último respaldo |
+| Cobro de Mercado Pago con la comisión incluida | No | No está claro que la comisión funcione en el QR presencial |
+| **Comisión por adelantado y resto con QR** | No | Elegida: la plataforma cobra solo su comisión |
+
+## Decisión
+
+1. El vendedor pone un precio. El comprador ve el precio más la comisión del 5 %.
+2. El comprador reserva el artículo y tiene **24 horas** para pagar **solo la comisión** a la plataforma, con Checkout Pro y sin efectivo (Rapipago o Pago Fácil), porque se acredita tarde. Si no la paga, la reserva se cancela y el artículo vuelve al catálogo.
+3. Antes de pagar, la aplicación avisa que la comisión no se devuelve si el comprador se arrepiente o no va.
+4. Con la comisión pagada, cada parte ve el contacto de la otra y arreglan el encuentro **entre ellas**. La aplicación no registra la fecha.
+5. En el encuentro, el comprador revisa el artículo **antes de pagar**.
+6. El vendedor muestra un QR de Mercado Pago de su propia cuenta y el comprador le paga el precio. **Ese pago cierra la venta**, sin otro escaneo.
+
+Para vender, el vendedor tiene que haber vinculado su cuenta de Mercado Pago.
+
+La comisión es un cargo aparte: no es una seña ni forma parte del precio, y así se la nombra en la aplicación.
+
+Las donaciones no cambian: no tienen precio ni comisión.
+
+**Cómo se genera el QR:**
+
+- **Plan A:** QR presencial de Mercado Pago, único por operación.
+- **Plan B:** link de pago de Checkout Pro de la cuenta del vendedor, dibujado como QR. Se usa si el plan A falla en la prueba del 05/12.
+- **Último respaldo:** el vendedor indica cómo cobrar.
+
+## Reglas de la comisión
+
+El corte es el pago. Antes, cancelar no cuesta nada. Después, la comisión se devuelve solo si falla el vendedor.
+
+| Qué pasó después de pagar la comisión | Comisión |
+|---|---|
+| Se pagó el artículo con el QR | Queda para la plataforma |
+| El comprador se arrepintió, no pudo ir o no fue | Se pierde |
+| Venció la reserva y nadie hizo nada | Se pierde |
+| El vendedor cancela | Se devuelve |
+| El comprador reclama y el vendedor lo confirma | Se devuelve |
+| El comprador reclama y el vendedor lo niega o no responde | Decide el administrador |
+
+**Por qué no alcanza con cancelar:** después del pago las partes tienen sus contactos. Si cancelar devolviera la comisión, podrían arreglar en efectivo y recuperarla.
+
+**Reclamos:**
+
+- El comprador puede reclamar que el vendedor no fue, que no responde o que el artículo no era lo publicado. Es un solo reclamo por operación y tiene que explicar qué pasó.
+- Que el vendedor no responda no devuelve la comisión automáticamente: si cobró en efectivo, le alcanzaría con callarse.
+- Si el comprador no va, el vendedor lo avisa ("No vino") y libera el artículo. La comisión no se devuelve, pero el comprador puede reclamar.
+- Si la reserva vence, el artículo no vuelve solo al catálogo, porque puede haberse vendido: el vendedor decide si lo publica de nuevo.
+
+## Plazos
+
+| Plazo | Duración |
+|---|---|
+| Pagar la comisión | 24 horas desde la reserva |
+| Encontrarse y pagar | 7 días desde el pago de la comisión |
+| Extensión | 7 días más, una sola vez, a pedido de cualquiera de las partes |
+| Reclamar | Hasta 48 horas después del vencimiento o del aviso "No vino" |
+| Responder un reclamo | 48 horas |
+| QR presencial | 15 minutos; el vendedor puede generar otro cuantas veces haga falta |
+
+Los vencimientos se revisan una vez por día, así que pueden aplicarse hasta un día después.
+
+## Alternativas descartadas
+
+- **Registrar la fecha del encuentro en la aplicación:** las partes ya tienen sus contactos, y cargarla es un paso de más.
+- **Devolver la comisión según el motivo que elija quien cancela:** era fácil de esquivar.
+- **Poner el corte en el momento de ver el contacto:** permitía arrepentirse después de pagar, pero sumaba un paso y otro plazo, y el artículo quedaba bloqueado si el comprador no hacía nada.
+
+## Límites conocidos
+
+- Las partes pueden ponerse de acuerdo: pagan en efectivo y el vendedor cancela o confirma el reclamo. Solo se evitaría no devolviendo nunca, y eso castigaría al comprador cuando falla el vendedor.
+- Al vendedor que falta no le cuesta dinero.
+- Mercado Pago le descuenta al vendedor. En el cobro real de $ 100 se acreditaron $ 96,03: $ 0,97 de cargo de Mercado Pago y $ 3,00 de retención de Ingresos Brutos (SIRTAC, cuenta no inscripta en Buenos Aires). Puede variar según el vendedor.
+- Alguien tiene que revisar los reclamos.
+- En las compras a distancia hay un derecho de arrepentimiento de 10 días, y estas reglas no prevén devolver la comisión por arrepentirse. Hay que resolverlo antes de operar con público real. Es un relevamiento general, no asesoramiento legal.
+
+## Por confirmar
+
+- Cómo se formaliza el cambio: la retención figura en el objetivo del protocolo.
+- Qué ubicación cargar en la sucursal que exige el QR presencial. Se propone el centro de la localidad del vendedor, sin su domicilio. Falta consultar a Mercado Pago; en el prototipo se usan cuentas de prueba.
+- Vincular la cuenta de un vendedor y recibir los avisos de Mercado Pago. El QR ya se pagó el 02/12/2026, con cuentas de prueba y con $ 100 reales.
+
+## Prueba realizada
+
+El 02/12/2026 se generó un link de pago con la cuenta de prueba y se dibujó como QR. El autor lo leyó con la cámara del celular y con el lector de la aplicación de Mercado Pago, y funcionó en los dos casos. No se hizo el pago. El link era de la cuenta de prueba de la plataforma: falta probarlo con la cuenta vinculada de un vendedor.
+
+## Consecuencias
+
+- La plataforma deja de custodiar el precio del artículo, que va directo del comprador al vendedor.
+- El comprador pierde la protección de la retención. A cambio, paga el precio recién con el artículo a la vista.
+- Se reutilizan Checkout Pro, el webhook y las devoluciones, ahora para la comisión.
+- Hay que agregar la vinculación de la cuenta del vendedor, el QR de pago, la extensión del plazo, el aviso "No vino" y los reclamos, que resuelve el administrador desde su panel.
+- Al aprobarse, hay que actualizar los requerimientos, los casos de uso, los diagramas y el plan de pruebas.

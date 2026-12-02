@@ -230,3 +230,46 @@
 - **Justificación:** la cátedra no pide un formato para la EDT; la bitácora era un borrador con notas informales de las decisiones tomadas con sus justificaciones.
 - **Evidencia generada:** `docs/gestion/edt.md`, `edt.svg`, `edt.png`, `bitacora.md`.
 - **Impacto sobre el proyecto:** mejor documentación del proyecto.
+
+## 01/12/2026 · 2,9 h
+
+- **Actividad realizada:** Gantt al 02/12; prueba contra producción y carga de publicaciones de demostración; flechas en el carrusel de fotos; bienvenida con la cuenta en la misma pantalla; actualización de los capítulos 05, 06, 07 y 08.
+- **Decisión adoptada:**
+  1. Un solo Gantt, con la justificación del atraso en los checklists.
+  2. Sumar registrarse e ingresar a la bienvenida.
+  3. Probar la bienvenida en un prototipo antes de programarla.
+  4. Diagramas de estados solo con la notación del libro, sin H ni rombos.
+- **Justificación:**
+  1. Las pautas de los informes piden la justificación en los checklists, y la cátedra aceptó un solo Gantt para los dos informes.
+  2. El lema dice "Comprá. Vendé. Doná.", pero solo estaba armado el camino de quien busca: quien quería vender o donar tenía que ir al catálogo y tocar Publicar.
+  3. *A completar por el autor.*
+  4. Es la notación que se enseña en la materia.
+- **Evidencia generada:** commits del 01/12 en git, `docs/informes/` (Gantt y checklists), capítulos 05, 06, 07 y 08, caso de prueba CP-37.
+- **Impacto sobre el proyecto:** la aplicación queda lista para mostrarle el avance al director.
+
+## 02/12/2026 · 6,0 h (sin contar la reunión)
+
+- **Actividad realizada:** reunión con el director; evaluación de formas de cobrar sin retener dinero; definición de las reglas de la comisión; primera versión en la rama `comision-adelantada`, probada con Mercado Pago simulado; pago de un QR de $ 1.000 desde el celular, con cuentas de prueba de Mercado Pago; después, un cobro real de $ 100.
+- **Decisión adoptada** (el director dejó la decisión y la gestión del riesgo a cargo del autor):
+  1. Reemplazar la retención del pago: al reservar se paga solo la comisión, y el precio se paga en el encuentro con un QR de la cuenta de Mercado Pago del vendedor.
+  2. 24 horas para pagar la comisión. Al pagarla se ven los contactos y las partes arreglan el encuentro entre ellas; la aplicación no guarda la fecha.
+  3. La comisión se devuelve solo si falla el vendedor. Si no se ponen de acuerdo, decide el administrador.
+  4. 7 días para encontrarse y 7 más una sola vez.
+  5. El pago con el QR cierra la venta. Las donaciones siguen con el código de entrega.
+  6. Si el QR presencial falla en la prueba del 05/12, se usa un link de pago dibujado como QR.
+  7. Trabajar en una rama aparte, sin publicar, hasta probarlo con Mercado Pago real.
+  8. Dejar de actualizar la EDT.
+  9. No aceptar efectivo para pagar la comisión.
+- **Justificación:**
+  1. Retener el precio obliga a custodiar dinero de otros, con exigencias legales (decisión 002). Pagar la comisión antes compromete al comprador a ir.
+  2. El artículo no queda bloqueado si el comprador no hace nada. Con los contactos a la vista, cargar una fecha es un paso de más.
+  3. Si cancelar devolviera la comisión, las partes podrían pagar en efectivo y recuperarla.
+  4. Plazos cortos, para que las operaciones sean ágiles.
+  5. El comprador revisa el artículo antes de pagar, así que un segundo escaneo no agrega nada.
+  6. Ese QR lo leyeron la cámara del celular y la aplicación de Mercado Pago.
+  7. Lo que hoy funciona no cambia hasta comprobar que el cobro nuevo anda.
+  8. La cátedra no la pide y el director ya la recibió el 27/11.
+  9. Se acredita tarde: alguien podría pagar y perder la reserva por la demora.
+- **Alternativas descartadas:** reserva de valores (solo con tarjeta de crédito); que el vendedor indique cómo cobrar (queda como último respaldo); fecha de encuentro en la aplicación; devolución según el motivo que elija quien cancela; plazos de 15 días.
+- **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, y orden real `ORD01M8W1RP0WCZXAY122WA0AND1M`, pagadas y con la venta cerrada; `backend/prueba_qr/prueba.py`.
+- **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. Falta probar la vinculación de la cuenta y los avisos de Mercado Pago.

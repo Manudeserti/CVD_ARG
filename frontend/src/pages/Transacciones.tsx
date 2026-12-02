@@ -6,10 +6,13 @@ import { Cargando, Mensaje, precioTexto, TarjetaArticulo, Titulo } from '../ui'
 
 export const ESTADOS_PAGO: Record<EstadoPago, string> = {
   pendiente: 'Reservado',
-  retenido: 'Pago retenido',
-  liberado: 'Entregado',
+  confirmado: 'Comisión pagada',
+  concretado: 'Entregado',
   cancelado: 'Cancelado',
-  reembolsado: 'Devuelto',
+  reembolsado: 'Comisión devuelta',
+  vencido: 'Venció',
+  no_vino: 'El comprador no fue',
+  en_reclamo: 'En reclamo',
 }
 
 export default function Transacciones() {

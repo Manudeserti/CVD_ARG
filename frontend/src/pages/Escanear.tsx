@@ -21,7 +21,7 @@ export default function Escanear() {
     setProcesando(true)
     setError('')
     try {
-      await api('/api/transacciones/liberar', 'POST', { qr_token: valor })
+      await api('/api/transacciones/entregar', 'POST', { qr_token: valor })
       setListo(true)
     } catch (e) {
       setError(mensajeDe(e))
@@ -46,7 +46,7 @@ export default function Escanear() {
         </>
       ) : (
         <>
-          <p className="text-center text-[17px] leading-snug font-semibold">Apuntá la cámara al código del comprador</p>
+          <p className="text-center text-[17px] leading-snug font-semibold">Apuntá la cámara al código de quien recibe</p>
           <div className="mx-auto aspect-square w-full max-w-80 overflow-hidden rounded-[28px] bg-tinta">
             <Scanner
               onScan={(codigos) => codigos[0] && leer(codigos[0].rawValue)}
@@ -58,7 +58,7 @@ export default function Escanear() {
             />
           </div>
           <Mensaje>{error}</Mensaje>
-          <p className="mx-auto max-w-80 text-center text-sm text-suave italic">Escaneá solo después de entregar el artículo. Con el escaneo se libera el pago y la operación queda cerrada.</p>
+          <p className="mx-auto max-w-80 text-center text-sm text-suave italic">Escaneá solo después de entregar la donación. Con el escaneo la operación queda cerrada.</p>
         </>
       )}
     </main>

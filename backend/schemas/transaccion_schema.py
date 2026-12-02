@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from typing import Optional
 from uuid import UUID
 from datetime import datetime
@@ -9,7 +9,14 @@ from typing import Literal
 class TransaccionCreate(BaseModel):
     publicacion_id: UUID = Field(..., description="ID del artículo que se quiere comprar")
 
-# 2. Lo que le devolvemos al Frontend (El recibo completo de la bóveda)
+class ReclamoResponse(BaseModel):
+    motivo: str
+    detalle: str
+    respuesta: Optional[str] = None
+    devuelta: Optional[bool] = None
+    respondido: bool = False
+
+# 2. Lo que le devolvemos al Frontend
 class TransaccionResponse(BaseModel):
     id: UUID
     publicacion_id: UUID
@@ -20,12 +27,16 @@ class TransaccionResponse(BaseModel):
     monto: Decimal = Field(..., decimal_places=2)
     comision_plataforma: Decimal = Field(..., decimal_places=2)
     id_pago_externo: Optional[str] = None
-    estado_pago: Literal['pendiente', 'retenido', 'liberado', 'cancelado', 'reembolsado']
+    estado_pago: Literal['pendiente', 'confirmado', 'concretado', 'cancelado', 'reembolsado', 'vencido', 'no_vino', 'en_reclamo']
     
-    # Seguridad y tiempos (el qr_token solo se le envía al comprador)
+    # Seguridad y tiempos (el qr_token es solo de las donaciones y para quien recibe)
     qr_token: Optional[UUID] = None
     fecha_creacion: datetime
-    fecha_liberacion: Optional[datetime] = None
+    fecha_cierre: Optional[datetime] = None
+    vence_el: datetime
+    extendida: bool = False
+    reclamo: Optional[ReclamoResponse] = None
+    puede_reclamar: bool = False
 
     # Datos del artículo para mostrar el historial sin pedir cada publicación por separado
     titulo: Optional[str] = None
@@ -36,10 +47,25 @@ class TransaccionResponse(BaseModel):
         from_attributes = True
 
 
-# Este es el molde para cuando el vendedor escanea el QR
-class TransaccionLiberar(BaseModel):
+# Código de entrega de una donación
+class TransaccionEntregar(BaseModel):
     qr_token: UUID = Field(..., description="El token único del código QR")
 
+
+class ReclamoCreate(BaseModel):
+    motivo: Literal['vendedor_no_fue', 'no_responde', 'no_era_lo_publicado']
+    detalle: str = Field(..., min_length=10, max_length=1000)
+
+
+class ReclamoRespuesta(BaseModel):
+    confirma: bool
+    respuesta: Optional[str] = Field(None, min_length=10, max_length=1000)
+
+    @model_validator(mode="after")
+    def negar_exige_explicar(self):
+        if not self.confirma and not self.respuesta:
+            raise ValueError("Para negar el reclamo hay que explicar qué pasó")
+        return self
 
 
 class ContactoResponse(BaseModel):

@@ -62,8 +62,18 @@ export function TarjetaArticulo({ titulo, detalle, precio, foto, indice }: { tit
   )
 }
 
+/** Lo que el comprador tiene que saber antes de pagar la comisión. */
+export function AvisoComision({ precio, comision }: { precio: string; comision: string }) {
+  return (
+    <div className="flex flex-col gap-1.5 rounded-2xl bg-amarillo/40 p-3 text-sm leading-normal">
+      <p>Para reservar pagás la comisión de CVD: <strong>{precioTexto('venta', comision)}</strong>. El precio ({precioTexto('venta', precio)}) se lo pagás al vendedor en el encuentro, después de revisar el artículo.</p>
+      <p><strong>La comisión no se devuelve si te arrepentís o no vas.</strong> Si falla el vendedor, podés reclamarla.</p>
+    </div>
+  )
+}
+
 /** Panel modal. <dialog> ya resuelve el foco, la tecla Esc y el fondo. */
-export function Panel({ abierto, cerrar, titulo, children }: { abierto: boolean; cerrar: () => void; titulo: string; children: ReactNode }) {
+export function Panel({ abierto, cerrar, titulo, textoCerrar = 'Listo', children }: { abierto: boolean; cerrar: () => void; titulo: string; textoCerrar?: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     if (abierto) ref.current?.showModal()
@@ -74,7 +84,7 @@ export function Panel({ abierto, cerrar, titulo, children }: { abierto: boolean;
       <h2 className="mb-3 font-mano text-[32px] leading-[1.1]">{titulo}</h2>
       <div className="flex flex-col gap-3">
         {children}
-        <button type="button" className={claseBoton} onClick={cerrar}>Listo</button>
+        <button type="button" className={textoCerrar === 'Listo' ? claseBoton : claseSecundario} onClick={cerrar}>{textoCerrar}</button>
       </div>
     </dialog>
   )
@@ -86,6 +96,17 @@ export function useInstituciones() {
     api<Institucion[]>('/api/instituciones/').then(setInstituciones).catch(() => setInstituciones([]))
   }, [])
   return instituciones
+}
+
+/** Si el usuario vinculó su cuenta de Mercado Pago. null mientras se consulta o si no hay sesión. */
+export function useCuentaVinculada() {
+  const { usuario } = useSesion()
+  const [vinculada, setVinculada] = useState<boolean | null>(null)
+  useEffect(() => {
+    if (!usuario) return
+    api<{ vinculada: boolean }>('/api/cobros/').then((r) => setVinculada((actual) => actual || r.vinculada)).catch(() => undefined)
+  }, [usuario])
+  return [vinculada, setVinculada] as const
 }
 
 export function detalleDe(p: Publicacion, instituciones: Institucion[]) {

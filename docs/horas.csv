@@ -37,3 +37,6 @@ fecha,actividad,horas,descripcion,fuente
 2026-11-18,8 Memoria y manuales,1.0,Búsqueda y verificación de fuentes para el marco teórico y el estado del arte,estimado confirmado por el autor
 2026-11-18,8 Memoria y manuales,1.5,Repaso de las pautas de los informes de avance; mails al director y a la cátedra,estimado del autor
 2026-11-27,8 Memoria y manuales,3.2,Lectura del mail del director y de los documentos de la cátedra; EDT y bitácora,estimado del autor
+2026-12-01,8 Memoria y manuales,1.0,Gantt al 02/12 y checklists; caps. 05 06 07 y 08 por la nueva bienvenida; diagramas de estados solo con notación de Larman,estimado confirmado por el autor
+2026-12-01,7 Testing y despliegue,0.6,Prueba contra producción; baja de publicaciones de prueba; datos de demostración y alta de San Alberto,estimado confirmado por el autor
+2026-12-01,6 Frontend,1.3,Flechas del carrusel de fotos; rediseño de la bienvenida con la cuenta en la misma pantalla (prototipo e implementación),estimado confirmado por el autor

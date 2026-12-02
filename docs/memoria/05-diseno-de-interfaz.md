@@ -1,8 +1,8 @@
 # 05 · Diseño de la interfaz
 
-> Borrador. Decisión relacionada: [001](../decisiones/001-stack-frontend.md). Faltan las capturas de los bocetos y de las pantallas terminadas.
+> Borrador. Decisiones relacionadas: [001](../decisiones/001-stack-frontend.md), [004](../decisiones/004-comision-por-adelantado.md). Faltan las capturas de los bocetos y de las pantallas terminadas.
 
-La interfaz se diseña primero para celular, porque el escaneo ocurre en el encuentro presencial. La navegación principal es una barra inferior con cuatro íconos: Catálogo, Publicar, Mis artículos y Operaciones; cada nombre es el título de su sección.
+La interfaz se diseña primero para celular, porque el cobro y la entrega ocurren en el encuentro presencial. La navegación principal es una barra inferior con cuatro íconos: Catálogo, Publicar, Mis artículos y Operaciones; cada nombre es el título de su sección.
 
 La primera visita muestra una bienvenida: el lema, cómo funciona en tres pasos y la elección de la ubicación, que queda guardada en el navegador para filtrar el catálogo. Desde ahí se puede seguir de tres formas: ver los artículos sin cuenta, registrarse o ingresar. La cuenta se arma en la misma pantalla, con dos pestañas (Ingresar y Crear cuenta), y al terminar lleva al catálogo con la ubicación elegida. Registrarse e ingresar se sumaron a la bienvenida porque el lema dice "Comprá. Vendé. Doná.", pero solo el camino de quien busca estaba armado: quien venía a vender o donar tenía que ir al catálogo y tocar Publicar para que recién ahí se le pidiera la cuenta.
 
@@ -20,6 +20,8 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 
 ![Diagrama de estados de la navegación](diagramas/navegacion.svg)
 
+**Figura 5.1.** Diagrama de estados de la navegación. Fuente: elaboración propia.
+
 - **Superestado `Bienvenida`:** contiene el `Buscador` y la `Cuenta`, que también es un superestado, con una pestaña por subestado. Siguen la notación de estados anidados de Larman (2003, fig. 29.5):
   - El pseudo-estado inicial de cada superestado marca el subestado con el que empieza.
   - `volverAlInicio` sale del borde de `Cuenta`, así que vale desde las dos pestañas.
@@ -28,7 +30,8 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 - **`pedirIngreso [sin sesión]`:** ocurre al tocar "Ingresar" o al intentar algo que requiere cuenta, como publicar, reservar o ver las operaciones.
 - **`ingresar` y `crearCuenta` desde `Ingresar` o `Registro`** llegan al borde de `ConMenu`: como dice la nota, la aplicación vuelve a la pantalla en la que estaba el usuario. Desde la bienvenida, en cambio, se sigue al catálogo.
 - **Las dos guardas del estado inicial** eligen la primera pantalla: la bienvenida solo aparece en la primera visita.
-- **`MercadoPago` y `Escanear`** quedan fuera del menú: el primero es el sitio externo de pago, y el segundo ocupa toda la pantalla con la cámara.
+- **`MercadoPago` y `Escanear`** quedan fuera del menú: el primero es el sitio externo, al que se va a pagar la comisión o a autorizar la cuenta, y el segundo ocupa toda la pantalla con la cámara.
+- **`Cobros`** es donde el vendedor vincula su cuenta. Se llega desde sus artículos, o desde la publicación de una venta si todavía no la vinculó.
 
 | Ruta | Función | Requerimientos | Sesión |
 |---|---|---|---|
@@ -37,23 +40,27 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 | `/publicaciones/:id` | Detalle y reserva | RF-05 | Solo para reservar |
 | `/ingresar`, `/registro` | Cuenta, cuando una acción la pide | RF-01 | No |
 | `/publicar` | Alta con fotos | RF-02 | Sí |
-| `/mis-publicaciones` | Ver y dar de baja | RF-04 | Sí |
+| `/mis-publicaciones` | Ver, dar de baja y volver a publicar | RF-04, RF-19 | Sí |
+| `/cobros` | Vincular la cuenta de Mercado Pago | RF-14 | Sí |
 | `/transacciones` | Historial | RF-11 | Sí |
-| `/transacciones/:id` | Pagar, QR, contacto y cancelar | RF-06 a RF-09 | Sí |
-| `/escanear` | Cámara del vendedor | RF-07 | Sí |
+| `/transacciones/:id` | Pagar la comisión, contacto, códigos QR, extender, avisar que no vino, cancelar y reclamar | RF-06 a RF-09, RF-15 a RF-18 | Sí |
+| `/escanear` | Cámara de quien dona | RF-07 | Sí |
 | `/admin/solicitudes` | Resolver el alta de colegios | RF-13 | Administrador |
+| `/admin/reclamos` | Resolver los reclamos | RF-18 | Administrador |
 
 ## Qué muestra una operación según su estado
 
 | Estado | Comprador o receptor | Vendedor o donante |
 |---|---|---|
-| Venta `pendiente` | Pagar, cancelar | Espera del pago, cancelar |
-| Venta `retenido` | QR, contacto, cancelar con devolución | Escanear, contacto, cancelar con devolución |
-| Donación `pendiente` | QR, contacto, cancelar | Escanear, contacto, cancelar |
-| `liberado` | Operación concretada, contacto | Operación concretada, contacto |
-| `cancelado`, `reembolsado` | Solo informativo | Solo informativo |
+| Venta `pendiente` | Aviso de la comisión, pagar, cancelar | Espera del pago, cancelar |
+| Venta `confirmado` | Contacto, plazo y extensión, qué hacer en el encuentro, reclamar, cancelar sin devolución | Contacto, plazo y extensión, generar el código de cobro, avisar que no vino, cancelar con devolución |
+| Donación `pendiente` | Código de entrega, contacto, cancelar | Escanear, contacto, cancelar |
+| `concretado` | Operación concretada, contacto | Operación concretada, contacto |
+| `vencido`, `no_vino` | Informativo; reclamar, hasta 48 horas después | Solo informativo |
+| `en_reclamo` | El reclamo, la respuesta y el contacto | El reclamo, responder y el contacto |
+| `cancelado`, `reembolsado` | Solo informativo, con el reclamo si lo hubo | Solo informativo, con el reclamo si lo hubo |
 
-El QR se muestra únicamente en los estados en los que se puede escanear (RN-06). La tabla sigue las reglas RN-04 a RN-10.
+Cada código se muestra únicamente a quien corresponde y mientras sirve: el de cobro al vendedor (RN-19) y el de entrega a quien recibe la donación (RN-04, RN-06). Toda acción que no se puede deshacer pide una confirmación que dice qué pasa con la comisión.
 
 ## Referencias
 

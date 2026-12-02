@@ -2,7 +2,7 @@
 
 **Fecha:** 02/12/2026 · **Estado:** Definida por el autor · publicada el 02/12/2026
 
-> Reemplaza a la decisión [002](002-retencion-de-fondos.md). Los requerimientos, los casos de uso y las pruebas todavía describen la retención.
+> Reemplaza a la decisión [002](002-retencion-de-fondos.md).
 
 ## Contexto
 
@@ -117,4 +117,4 @@ Con esto, el plan B no hace falta.
 - El comprador pierde la protección de la retención. A cambio, paga el precio recién con el artículo a la vista.
 - Se reutilizan Checkout Pro, el webhook y las devoluciones, ahora para la comisión.
 - Hay que agregar la vinculación de la cuenta del vendedor, el QR de pago, la extensión del plazo, el aviso "No vino" y los reclamos, que resuelve el administrador desde su panel.
-- Al aprobarse, hay que actualizar los requerimientos, los casos de uso, los diagramas y el plan de pruebas.
+- Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas (capítulos 00 a 08 de la memoria).

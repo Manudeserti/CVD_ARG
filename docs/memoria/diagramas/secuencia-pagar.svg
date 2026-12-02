@@ -21,7 +21,7 @@
 <text x="990" y="51" text-anchor="middle" text-decoration="underline">:MercadoPago</text>
 <path d="M990 62V770" stroke="#111" stroke-dasharray="4 4"/>
 <rect x="150" y="650" width="370" height="70" fill="none" stroke="#111"/>
-<text x="514" y="714" text-anchor="end">* [cada 5 s, hasta que esté retenida]</text>
+<text x="514" y="714" text-anchor="end">* [cada 5 s, hasta que esté confirmada]</text>
 <rect x="225" y="90" width="10" height="250" fill="#fff" stroke="#111"/>
 <rect x="225" y="630" width="10" height="115" fill="#fff" stroke="#111"/>
 <rect x="415" y="120" width="10" height="195" fill="#fff" stroke="#111"/>
@@ -39,7 +39,7 @@
 <path d="M235 120H415" stroke="#111" marker-end="url(#llena)"/>
 <text x="325.0" y="115" text-anchor="middle">iniciar_pago(id)</text>
 <path d="M425 210H795" stroke="#111" marker-end="url(#llena)"/>
-<text x="610.0" y="205" text-anchor="middle">crear_preferencia(id, título, monto)</text>
+<text x="610.0" y="205" text-anchor="middle">crear_preferencia(id, título, comisión)</text>
 <path d="M805 240H985" stroke="#111" marker-end="url(#llena)"/>
 <text x="895.0" y="235" text-anchor="middle">crearPreferencia(preferencia)</text>
 <path d="M985 265H805" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
@@ -73,9 +73,9 @@
 <path d="M415 700H235" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
 <text x="325.0" y="695" text-anchor="middle">operaciones</text>
 <path d="M225 745H60" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
-<text x="145.0" y="740" text-anchor="middle">QR de entrega y contacto</text>
+<text x="145.0" y="740" text-anchor="middle">contacto del vendedor</text>
 <path d="M437 565H587L597 575V605H437Z M587 565V575H597" fill="#fff" stroke="#111"/>
 <text x="443" y="582" font-size="11">Si el pago está aprobado,</text>
-<text x="443" y="597" font-size="11">la registra como retenida.</text>
+<text x="443" y="597" font-size="11">la registra como confirmada.</text>
 <path d="M597 585.0L605 585" stroke="#111" stroke-dasharray="3 3"/>
 </svg>

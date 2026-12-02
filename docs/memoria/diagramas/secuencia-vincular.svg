@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 760" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<defs><marker id="llena" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#111"/></marker>
+<marker id="abierta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.1"/></marker></defs>
+<rect width="1150" height="760" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-width="1.4"><circle cx="50" cy="16" r="8"/><path d="M50 24V42M38 30H62M50 42L40 56M50 42L60 56"/></g>
+<text x="50" y="72" text-anchor="middle" text-decoration="underline">: Vendedor</text>
+<path d="M50 78V750" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="130" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="210" y="51" text-anchor="middle" text-decoration="underline">:PantallaDeCobros</text>
+<path d="M210 62V750" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="340" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="420" y="51" text-anchor="middle">cobro_router</text>
+<path d="M420 62V750" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="550" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="630" y="51" text-anchor="middle">pagos</text>
+<path d="M630 62V750" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="760" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="840" y="51" text-anchor="middle" text-decoration="underline">:Georef</text>
+<path d="M840 62V750" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="970" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1050" y="51" text-anchor="middle" text-decoration="underline">:MercadoPago</text>
+<path d="M1050 62V750" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="205" y="90" width="10" height="210" fill="#fff" stroke="#111"/>
+<rect x="205" y="375" width="10" height="360" fill="#fff" stroke="#111"/>
+<rect x="415" y="120" width="10" height="164" fill="#fff" stroke="#111"/>
+<rect x="415" y="405" width="10" height="305" fill="#fff" stroke="#111"/>
+<rect x="625" y="150" width="10" height="75" fill="#fff" stroke="#111"/>
+<rect x="625" y="244" width="10" height="26" fill="#fff" stroke="#111"/>
+<rect x="625" y="435" width="10" height="55" fill="#fff" stroke="#111"/>
+<rect x="625" y="515" width="10" height="55" fill="#fff" stroke="#111"/>
+<rect x="625" y="602" width="10" height="73" fill="#fff" stroke="#111"/>
+<rect x="835" y="175" width="10" height="25" fill="#fff" stroke="#111"/>
+<rect x="835" y="535" width="10" height="20" fill="#fff" stroke="#111"/>
+<rect x="1045" y="335" width="10" height="45" fill="#fff" stroke="#111"/>
+<rect x="1045" y="455" width="10" height="20" fill="#fff" stroke="#111"/>
+<rect x="1045" y="612" width="10" height="20" fill="#fff" stroke="#111"/>
+<rect x="1045" y="646" width="10" height="20" fill="#fff" stroke="#111"/>
+<path d="M50 90H205" stroke="#111" marker-end="url(#llena)"/>
+<text x="130.0" y="85" text-anchor="middle">vincular(lugar)</text>
+<path d="M215 120H415" stroke="#111" marker-end="url(#llena)"/>
+<text x="315.0" y="115" text-anchor="middle">empezar_vinculacion(lugar)</text>
+<path d="M425 150H625" stroke="#111" marker-end="url(#llena)"/>
+<text x="525.0" y="145" text-anchor="middle">ubicar(provincia, localidad)</text>
+<path d="M635 175H835" stroke="#111" marker-end="url(#llena)"/>
+<text x="735.0" y="170" text-anchor="middle">buscarLocalidad(lugar)</text>
+<path d="M835 200H635" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="735.0" y="195" text-anchor="middle">centro</text>
+<path d="M625 225H425" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="525.0" y="220" text-anchor="middle">centro</text>
+<path d="M425 248H625" stroke="#111" marker-end="url(#llena)"/>
+<text x="525.0" y="243" text-anchor="middle">url_autorizacion(state)</text>
+<path d="M625 268H425" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="525.0" y="263" text-anchor="middle">urlDeAutorización</text>
+<path d="M415 284H215" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="315.0" y="279" text-anchor="middle">urlDeAutorización</text>
+<path d="M205 300H50" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="130.0" y="295" text-anchor="middle">urlDeAutorización</text>
+<path d="M50 335H1045" stroke="#111" marker-end="url(#llena)"/>
+<text x="550.0" y="330" text-anchor="middle">autorizar()</text>
+<path d="M1045 378H215" stroke="#111" marker-end="url(#llena)"/>
+<text x="630.0" y="373" text-anchor="middle">volver(código, state)</text>
+<path d="M215 405H415" stroke="#111" marker-end="url(#llena)"/>
+<text x="315.0" y="400" text-anchor="middle">terminar_vinculacion(código, state)</text>
+<path d="M425 435H625" stroke="#111" marker-end="url(#llena)"/>
+<text x="525.0" y="430" text-anchor="middle">pedir_token(código)</text>
+<path d="M635 455H1045" stroke="#111" marker-end="url(#llena)"/>
+<text x="840.0" y="450" text-anchor="middle">cambiarCódigoPorToken(código)</text>
+<path d="M1045 475H635" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="840.0" y="470" text-anchor="middle">token</text>
+<path d="M625 490H425" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="525.0" y="485" text-anchor="middle">token</text>
+<path d="M425 515H625" stroke="#111" marker-end="url(#llena)"/>
+<text x="525.0" y="510" text-anchor="middle">ubicar(provincia, localidad)</text>
+<path d="M635 535H835" stroke="#111" marker-end="url(#llena)"/>
+<text x="735.0" y="530" text-anchor="middle">buscarLocalidad(lugar)</text>
+<path d="M835 555H635" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="735.0" y="550" text-anchor="middle">centro</text>
+<path d="M625 570H425" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="525.0" y="565" text-anchor="middle">centro</text>
+<path d="M425 602H625" stroke="#111" marker-end="url(#llena)"/>
+<text x="525.0" y="583" text-anchor="middle">crear_caja(token, idUsuario,</text>
+<text x="525.0" y="597" text-anchor="middle">provincia, localidad, centro)</text>
+<path d="M635 614H1045" stroke="#111" marker-end="url(#llena)"/>
+<text x="840.0" y="609" text-anchor="middle">crearSucursal(lugar, centro)</text>
+<path d="M1045 630H635" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="840.0" y="625" text-anchor="middle">sucursal</text>
+<path d="M635 648H1045" stroke="#111" marker-end="url(#llena)"/>
+<text x="840.0" y="643" text-anchor="middle">crearCaja(sucursal)</text>
+<path d="M1045 664H635" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="840.0" y="659" text-anchor="middle">caja</text>
+<path d="M625 675H425" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="525.0" y="670" text-anchor="middle">caja</text>
+<path d="M415 710H215" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="315.0" y="705" text-anchor="middle">vinculada</text>
+<path d="M205 735H50" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="130.0" y="730" text-anchor="middle">cuenta vinculada</text>
+<path d="M450 690H640L650 700V715H450Z M640 690V700H650" fill="#fff" stroke="#111"/>
+<text x="456" y="707" font-size="11">Guarda el token cifrado y la caja.</text>
+<path d="M450 702.5L425 700" stroke="#111" stroke-dasharray="3 3"/>
+</svg>

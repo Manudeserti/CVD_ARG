@@ -4,7 +4,7 @@
 
 ## Alcance
 
-Se verifican los requerimientos funcionales RF-01 a RF-13, las reglas de negocio RN-01 a RN-16 y los requerimientos no funcionales que se pueden medir. Se valida la plataforma publicada con el circuito real de pago en el entorno de pruebas de Mercado Pago. No se prueba el comportamiento con dinero real a escala, por la restricción R-02.
+Se verifican los requerimientos funcionales RF-01 a RF-19, las reglas de negocio RN-01 a RN-27 y los requerimientos no funcionales que se pueden medir. El pago de la comisión se valida en la plataforma publicada, con el entorno de pruebas de Mercado Pago. El cobro con QR se valida con pagos reales de bajo monto, por la restricción R-02. No se prueba el comportamiento con dinero real a escala.
 
 ## Tipos de prueba
 
@@ -12,8 +12,8 @@ Se verifican los requerimientos funcionales RF-01 a RF-13, las reglas de negocio
 |---|---|---|---|
 | Integración de API | Reglas de negocio, permisos y transacciones contra una base PostgreSQL real | pytest con FastAPI TestClient (`backend/tests/test_flujo.py`) | Sí |
 | Sistema (punta a punta) | Recorrido completo por la interfaz, con varios usuarios a la vez | playwright-core y Chrome (`frontend/e2e/flujo.mjs`) | Sí |
-| Integración externa | Pago, webhook y devolución contra Mercado Pago | Manual, sobre el sistema publicado | No |
-| Aceptación en dispositivos reales | Pago y escaneo con la cámara entre dos celulares | Manual | No |
+| Integración externa | Comisión, vinculación, cobro con QR, webhooks y devolución contra Mercado Pago | Manual, sobre el sistema publicado | No |
+| Aceptación en dispositivos reales | Pago con el QR de cobro y escaneo del código de entrega, con celulares | Manual | No |
 | Seguridad | Accesos no autorizados, firmas falsas y validación de archivos | Incluida en las pruebas de API | Sí |
 | Rendimiento | Tiempo de respuesta del catálogo | A definir | Pendiente |
 | Evaluación con usuarios | Que personas ajenas al desarrollo completen el circuito | Observación y cuestionario | Pendiente |
@@ -22,15 +22,15 @@ No se escribieron pruebas unitarias aisladas: casi toda la lógica está en tran
 
 ## Criterios de selección
 
-Se priorizan los escenarios en los que un error implica perder dinero o entregar un artículo sin garantía. Para cada regla se prueba el camino válido y al menos un camino prohibido: quién no puede hacerlo, en qué estado no se puede y qué dato no se acepta. También se incluyen los reintentos y los casos fuera de orden que produce un sistema de pagos, como avisos repetidos o pagos tardíos.
+Se priorizan los escenarios en los que un error implica perder dinero o entregar un artículo sin garantía. Para cada regla se prueba el camino válido y al menos un camino prohibido: quién no puede hacerlo, en qué estado no se puede y qué dato no se acepta. También se incluyen los reintentos y los casos fuera de orden que produce un sistema de pagos, como avisos repetidos, pagos dobles o pagos tardíos.
 
 ## Entornos
 
 | Entorno | Componentes | Uso |
 |---|---|---|
 | Local de pruebas | PostgreSQL en Docker (puerto 5433), backend y frontend locales; Mercado Pago y Storage simulados | Pruebas automáticas. Se puede borrar sin riesgo |
-| Publicado | Vercel, Supabase y Mercado Pago sandbox | Pruebas manuales de pago y escaneo |
-| Dinero real | Cuenta de Mercado Pago real, solo llamadas puntuales | Verificar la devolución, que el sandbox no permite probar (capítulo 04) |
+| Publicado | Vercel, Supabase y entorno de pruebas de Mercado Pago | Pruebas manuales de la comisión y del escaneo |
+| Dinero real | Cuentas reales de Mercado Pago, en operaciones puntuales de $ 100 | Verificar lo que el entorno de pruebas no permitió: la devolución y el cobro con QR (capítulo 04) |
 | Dispositivos | Chrome en PC y dos celulares reales | Cámara, interfaz y flujo entre dos personas |
 
 Las pruebas automáticas nunca se apuntan a la base de producción, porque limpian todos sus datos.
@@ -51,30 +51,30 @@ Referencias: `API` es una función de `test_flujo.py`, `E2E` es el recorrido de 
 | CP-01 | Registrarse e ingresar | Se crea la cuenta y vuelve a la pantalla de origen; el correo no distingue mayúsculas | RF-01 | E2E; API `test_login_se_bloquea_temporalmente` | Automatizado |
 | CP-02 | Cinco contraseñas incorrectas | Bloqueo con 429 y desbloqueo al pasar el plazo | RNF-03 | API `test_login_se_bloquea_temporalmente` | Automatizado |
 | CP-03 | Datos inválidos | Contraseña demasiado larga, precio inválido e institución inexistente devuelven error del pedido | RF-01, RF-02 | API `test_validaciones_de_datos` | Automatizado |
-| CP-04 | Publicar una venta con foto y colegio | La publicación aparece como publicada | RF-02 | E2E | Automatizado |
+| CP-04 | Publicar una venta con foto y colegio | La publicación aparece como publicada | RF-02, RN-17 | E2E | Automatizado |
 | CP-05 | Precio según el tipo | La API y la restricción de la base rechazan combinaciones inválidas | RN-01, RN-13 | API `test_validaciones_de_datos` | Automatizado |
 | CP-06 | Reglas de las fotos | Rechaza fotos ajenas, formatos no permitidos, rutas manipuladas y más de 5 | RN-14 | API `test_fotos_de_publicaciones` | Automatizado |
 | CP-07 | Filtros del catálogo sin sesión | Devuelve solo lo que corresponde y no muestra lo reservado | RF-03, RN-16 | API `test_catalogo_filtros_y_baja`; E2E | Automatizado |
 | CP-08 | Carga por bloques | Bloques sin repetidos ni faltantes; el scroll trae el siguiente | RF-03 | API `test_catalogo_paginado`; E2E | Automatizado |
 | CP-09 | Dar de baja | Solo el dueño, y nunca con una operación en curso | RF-04, RN-11 | API `test_catalogo_filtros_y_baja` | Automatizado |
-| CP-10 | Reservar una venta | Operación `pendiente`, comisión del 5 % y artículo reservado | RF-05, RF-06 | API `test_venta_completa` | Automatizado |
+| CP-10 | Reservar una venta | Operación `pendiente`, comisión del 5 % y artículo reservado | RF-05 | API `test_venta_completa` | Automatizado |
 | CP-11 | Reservar algo ya reservado | La segunda reserva se rechaza | RN-03 | API `test_venta_completa` | Automatizado |
-| CP-12 | Pagar | Solo el comprador obtiene el enlace; no se paga dos veces | RF-06 | API `test_venta_completa` | Automatizado |
+| CP-12 | Pagar la comisión | Solo el comprador obtiene el enlace, y es por la comisión; no se paga dos veces; la operación queda `confirmado` | RF-06 | API `test_venta_completa`; E2E | Automatizado |
 | CP-13 | Aviso de pago falso o repetido | Firma inválida con 401; el repetido no cambia nada | RNF-07 | API `test_webhook_rechaza_firmas_falsas_y_es_idempotente` | Automatizado |
-| CP-14 | Pago de una reserva ya cancelada | Se devuelve solo y queda `reembolsado` | RF-06, RF-09 | API `test_pago_tardio_de_una_reserva_vencida_se_devuelve` | Automatizado |
-| CP-15 | Compra completa en sandbox | El pago queda `retenido` en la base | RF-06 | Manual | Ejecutado el 09/11/2026 |
-| CP-16 | Visibilidad del QR | Solo lo ve el comprador, y sin pago no aparece | RN-04 | API `test_venta_completa`, `test_historial_trae_datos_del_articulo`; E2E | Automatizado |
-| CP-17 | Escanear | Solo el vendedor y solo con el pago retenido; el artículo queda vendido | RF-07, RN-05, RN-06 | API `test_venta_completa` | Automatizado |
-| CP-18 | Escaneo con la cámara | El celular del vendedor lee el QR del comprador y confirma | RF-07, RNF-09 | Manual | Ejecutado el 09/11/2026 |
-| CP-19 | Actualización de la pantalla del QR | Aparece la entrega confirmada sin recargar | RF-07 | E2E; Manual en dos celulares | E2E automatizado; manual en dos celulares hecho |
-| CP-20 | Datos de contacto | Solo las partes, y en las ventas recién con el pago retenido | RF-08, RN-10 | API `test_venta_completa`, `test_donacion_sin_pago` | Automatizado |
-| CP-21 | Cancelar con pago retenido | Devuelve el dinero, el artículo vuelve y el QR deja de servir | RF-09, RN-08 | API `test_cancelacion_reembolsa_y_devuelve_el_articulo_al_catalogo` | Automatizado |
-| CP-22 | Cancelar después de escanear | Se rechaza | RN-07 | API `test_venta_completa` | Automatizado |
+| CP-14 | Comisión pagada de una reserva ya cancelada | Se devuelve sola y queda `reembolsado` | RF-06, RF-09, RN-27 | API `test_pago_tardio_de_una_reserva_vencida_se_devuelve` | Automatizado |
+| CP-15 | Pagar la comisión con cuentas de prueba, en el sistema publicado | La operación queda `confirmado` y Mercado Pago no ofrece pagar en efectivo | RF-06, RN-18 | Manual | Ejecutado el 02/12/2026 |
+| CP-16 | Visibilidad del código de entrega | Solo lo ve quien recibe una donación; en las ventas no existe | RN-04 | API `test_venta_completa`, `test_donacion_sin_pago`, `test_historial_trae_datos_del_articulo`; E2E | Automatizado |
+| CP-17 | Escanear el código de entrega | Solo quien dona; el artículo queda entregado | RF-07, RN-05, RN-06 | API `test_donacion_sin_pago`; E2E | Automatizado |
+| CP-18 | Escaneo con la cámara | Un celular lee el código del otro y confirma la entrega | RF-07, RNF-09 | Manual | Ejecutado el 09/11/2026 con una venta, en el circuito anterior; la lectura con la cámara no cambió |
+| CP-19 | Actualización de la pantalla | Aparece el cierre de la operación sin recargar, al pagar el QR de cobro o al escanear la entrega | RF-07, RF-15 | E2E; Manual en dos celulares | E2E automatizado; manual hecho |
+| CP-20 | Datos de contacto | Solo las partes, y en las ventas recién con la comisión pagada | RF-08, RN-10 | API `test_venta_completa`, `test_donacion_sin_pago` | Automatizado |
+| CP-21 | Cancelar con la comisión pagada | Se devuelve solo si cancela el vendedor; el artículo vuelve al catálogo y quien se arrepintió no puede reclamar | RF-09, RN-08 | API `test_la_comision_se_devuelve_solo_si_cancela_el_vendedor` | Automatizado |
+| CP-22 | Cancelar, reclamar o extender una venta ya cobrada | Se rechaza | RN-07 | API `test_venta_completa` | Automatizado |
 | CP-23 | Devolución contra Mercado Pago | La misma llamada del backend devuelve el pago | RF-09 | Manual con dinero real (capítulo 04) | Ejecutado el 03/11/2026 |
-| CP-24 | Vencimientos | Respeta los plazos de 24 horas, 7 y 4 días; solo el cron puede ejecutarlo | RF-10, RN-09 | API `test_vencimientos` | Automatizado |
-| CP-25 | Donación completa | Sin pago ni comisión, con QR y contacto desde la reserva | RF-05, RN-06 | API `test_donacion_sin_pago`; E2E | Automatizado |
+| CP-24 | Vencimientos | Respeta los plazos de 24 horas, 7 y 4 días; con la comisión pagada no devuelve y deja el artículo en pausa; espera si hay un código reciente; solo el cron puede ejecutarlo | RF-10, RN-09, RN-26 | API `test_vencimientos` | Automatizado |
+| CP-25 | Donación completa | Sin pago ni comisión, con código de entrega y contacto desde la reserva | RF-05, RF-07, RN-06 | API `test_donacion_sin_pago`; E2E | Automatizado |
 | CP-26 | Tope de donaciones | La cuarta se rechaza y cancelar libera un lugar; las ventas no tienen tope | RN-12 | API `test_tope_de_donaciones_pendientes` | Automatizado |
-| CP-27 | Historial | Muestra los datos del artículo y oculta el QR al vendedor | RF-11 | API `test_historial_trae_datos_del_articulo` | Automatizado |
+| CP-27 | Historial | Muestra los datos del artículo y oculta el código de entrega a quien dona | RF-11 | API `test_historial_trae_datos_del_articulo` | Automatizado |
 | CP-28 | Gestionar instituciones | Solo el administrador; no se borra una con publicaciones | RF-12 | API `test_catalogo_filtros_y_baja`, `test_validaciones_de_datos` | Automatizado |
 | CP-29 | Colegios a pedido | Aceptar, duplicado, rechazar, elegir otro y baja mientras espera | RF-13, RN-15 | API `test_colegios_a_pedido`; E2E | Automatizado |
 | CP-30 | Control de acceso | Sin sesión 401, sin permiso 403; origen ajeno bloqueado; sesión vencida lleva a ingresar | RNF-02, RNF-04, RN-16 | API `test_fotos_de_publicaciones`, `test_cors_permite_solo_el_frontend`; E2E | Automatizado |
@@ -85,25 +85,48 @@ Referencias: `API` es una función de `test_flujo.py`, `E2E` es el recorrido de 
 | CP-35 | Tiempo de respuesta del catálogo | Menos de 3 segundos con 100 publicaciones | RNF-10 | Medición sobre el sistema publicado | Pendiente |
 | CP-36 | Prueba con usuarios | Personas ajenas al desarrollo completan una compra y una donación | OE-8 | Manual | Pendiente |
 | CP-37 | Cuenta desde la bienvenida | "Registrarse" y "Ya tengo cuenta" abren la pestaña que corresponde; "atrás" y "Volver al inicio" vuelven al buscador sin perder la ubicación; al terminar se llega al catálogo con esa ubicación; con reducción de movimiento el cambio es directo | RF-01, RN-16 | E2E | Ejecutado el 01/12/2026 en celular, tablet y PC; falta sumarlo a `flujo.mjs` |
+| CP-38 | Vincular la cuenta | Solo termina el pedido quien lo empezó, el pedido no se puede falsificar y las credenciales quedan cifradas; sin cuenta no se publica una venta | RF-14, RN-17, RNF-12 | API `test_para_vender_hay_que_vincular_la_cuenta`; E2E | Automatizado |
+| CP-39 | Vincular una cuenta real en modo de prueba | Se rechaza | R-02 | API `test_en_prueba_no_se_vinculan_cuentas_reales` | Automatizado |
+| CP-40 | Reservar a un vendedor sin cuenta vinculada | Se rechaza | RF-05, RN-17 | API `test_no_se_reserva_si_el_vendedor_no_tiene_cuenta` | Automatizado |
+| CP-41 | Credencial del vendedor por vencer | Se renueva sola y se guarda la nueva | RF-14 | API `test_el_token_del_vendedor_se_renueva_antes_de_vencer` | Automatizado |
+| CP-42 | Cobrar una venta con QR | Solo el vendedor genera el código, con la comisión pagada y por el precio completo; pedirlo de nuevo devuelve el mismo; al pagarse, la venta queda `concretado` | RF-15, RN-19, RN-20 | API `test_venta_completa`; E2E | Automatizado |
+| CP-43 | Código de cobro vencido | Se genera otro, salvo que el anterior se haya pagado sin que llegara el aviso: en ese caso se cierra la venta | RF-15, RN-19 | API `test_qr_vencido_se_genera_de_nuevo_salvo_que_ya_se_haya_pagado` | Automatizado |
+| CP-44 | Pago de otra operación o por otro monto | No cierra la venta | RN-20, RNF-07 | API `test_el_cobro_tiene_que_ser_de_esa_operacion_y_por_ese_monto` | Automatizado |
+| CP-45 | Cancelar con un código de cobro a la vista | Se anula el código; si lo están pagando, la cancelación se rechaza y no cambia nada | RF-09, RN-26 | API `test_no_se_cancela_con_un_pago_de_qr_en_curso` | Automatizado |
+| CP-46 | Extender el plazo | Suma 7 días, una sola vez | RF-16, RN-21 | API `test_extender_una_sola_vez`; E2E | Automatizado |
+| CP-47 | Avisar que el comprador no fue | Solo el vendedor; el artículo vuelve al catálogo y el comprador puede reclamar durante 48 horas | RF-17, RN-22, RN-23 | API `test_no_vino_y_reclamo_dentro_de_las_48_horas` | Automatizado |
+| CP-48 | Reclamo que el vendedor confirma | Se devuelve la comisión, el artículo queda en pausa y el dueño lo vuelve a publicar | RF-18, RF-19, RN-24, RN-25 | API `test_reclamo_que_el_vendedor_confirma` | Automatizado |
+| CP-49 | Reclamo que decide el administrador | Le llega si el vendedor lo negó o no respondió en 48 horas; puede devolver o rechazar, pero no en su propia operación | RF-18, RN-24 | API `test_reclamo_que_decide_el_administrador`; E2E | Automatizado |
+| CP-50 | Pagar dos veces la comisión | Se devuelve el segundo pago y un aviso repetido no devuelve el primero | RF-06, RN-27 | API `test_pagar_dos_veces_la_comision_devuelve_la_segunda` | Automatizado |
+| CP-51 | Cobro real en el sistema publicado | Se vincula una cuenta real, se paga el QR de $ 100 con otra cuenta y la venta se cierra sola | RF-14, RF-15 | Manual con dinero real (capítulo 04) | Ejecutado el 02/12/2026 |
+| CP-52 | Cobro con un vendedor de prueba vinculado, en el sistema publicado | Se genera el código | RF-15 | Manual | **Falló** el 02/12/2026: Mercado Pago no creó la orden, por una causa sin confirmar (R-02, capítulo 04) |
+
+La última ejecución de las pruebas de API fue el 02/12/2026: pasaron las 27.
 
 ## Matriz de trazabilidad
 
 | Requerimiento | Caso de uso | Diseño | Implementación | Pruebas |
 |---|---|---|---|---|
 | RF-01 | CU-01, CU-02 | Autenticación JWT | `usuario_router`, `security.py`, `Cuenta.tsx`, `Bienvenida.tsx` | CP-01, CP-02, CP-03, CP-37 |
-| RF-02 | CU-04 | Publicación con discriminador de tipo | `publicacion_router`, `fotos.py`, `Publicar.tsx` | CP-03, CP-04, CP-05, CP-06 |
+| RF-02 | CU-04 | Publicación con discriminador de tipo (figura 2.1) | `publicacion_router`, `fotos.py`, `Publicar.tsx` | CP-03, CP-04, CP-05, CP-06 |
 | RF-03 | CU-03 | Catálogo paginado | `publicacion_router`, `Catalogo.tsx`, `ubicacion.tsx` | CP-07, CP-08 |
-| RF-04 | CU-06 | Estados de la publicación | `publicacion_router`, `MisPublicaciones.tsx` | CP-09 |
-| RF-05 | CU-07 | Reserva con bloqueo de fila | `transaccion_router`, `Detalle.tsx` | CP-10, CP-11, CP-25 |
-| RF-06 | CU-08 | Gateway de pagos y webhook | `pagos.py`, `pago_router`, `Transaccion.tsx` | CP-10, CP-12, CP-14, CP-15 |
-| RF-07 | CU-10, CU-11 | Máquina de estados y QR | `transaccion_router`, `Transaccion.tsx`, `Escanear.tsx` | CP-17, CP-18, CP-19 |
+| RF-04 | CU-06 | Estados de la publicación (figura 7.4) | `publicacion_router`, `MisPublicaciones.tsx` | CP-09 |
+| RF-05 | CU-07 | Reserva con bloqueo de fila | `transaccion_router`, `Detalle.tsx` | CP-10, CP-11, CP-25, CP-40 |
+| RF-06 | CU-08 | Gateway de pagos y webhook (figura 3.2) | `pagos.py`, `pago_router`, `Transaccion.tsx` | CP-12, CP-14, CP-15, CP-50 |
+| RF-07 | CU-10, CU-11 | Máquina de estados y código de entrega (figura 2.2) | `transaccion_router`, `Transaccion.tsx`, `Escanear.tsx` | CP-17, CP-18, CP-19, CP-25 |
 | RF-08 | CU-09 | Control de acceso por estado | `transaccion_router`, `Transaccion.tsx` | CP-20 |
-| RF-09 | CU-12 | Primero Mercado Pago, después la base | `transaccion_router`, `pagos.py` | CP-14, CP-21, CP-23 |
-| RF-10 | CU-14 | Tarea programada | `transaccion_router`, `vercel.json` | CP-24 |
+| RF-09 | CU-12, CU-24, CU-25 | Primero Mercado Pago, después la base (figura 3.4) | `transaccion_router`, `pagos.py` | CP-14, CP-21, CP-23, CP-45 |
+| RF-10 | CU-14 | Tarea programada (figura 2.2) | `transaccion_router`, `vercel.json` | CP-24 |
 | RF-11 | CU-13 | Historial con datos del artículo | `transaccion_router`, `Transacciones.tsx` | CP-27 |
 | RF-12 | CU-15 | Rol de administrador | `institucion_router` | CP-28 |
-| RF-13 | CU-05, CU-16 | Solicitudes y estados de espera | `institucion_router`, `publicacion_router`, `Solicitudes.tsx` | CP-29 |
+| RF-13 | CU-05, CU-16 | Solicitudes y estados de espera (figura 7.4) | `institucion_router`, `publicacion_router`, `Solicitudes.tsx` | CP-29 |
+| RF-14 | CU-17 | OAuth y credencial cifrada (figura 3.1) | `cobro_router`, `cuentas.py`, `pagos.py`, `Cobros.tsx` | CP-38, CP-39, CP-41, CP-51 |
+| RF-15 | CU-18 | Código de cobro y webhook (figura 3.3) | `transaccion_router`, `pago_router`, `pagos.py`, `Transaccion.tsx` | CP-19, CP-42, CP-43, CP-44, CP-51, CP-52 |
+| RF-16 | CU-19 | Plazo guardado en la operación (figura 2.1) | `transaccion_router`, `Transaccion.tsx` | CP-46 |
+| RF-17 | CU-20, CU-25 | Estado `no_vino` (figura 2.2) | `transaccion_router`, `Transaccion.tsx` | CP-47 |
+| RF-18 | CU-21 a CU-25 | Estado `en_reclamo` y tabla de reclamos (figuras 2.1 y 2.2) | `transaccion_router`, `reclamo_router`, `Transaccion.tsx`, `Reclamos.tsx` | CP-47, CP-48, CP-49 |
+| RF-19 | CU-06 | Estado `pausada` (figura 7.4) | `publicacion_router`, `MisPublicaciones.tsx` | CP-48 |
 
 ## Pendientes antes del cierre
 
-Los casos CP-32 a CP-34 son pruebas automáticas chicas para agregar, y CP-37 se tiene que sumar al recorrido de `flujo.mjs`. CP-35 necesita definir la meta con el director. CP-36 es la validación con usuarios: conviene decidir su alcance pronto, porque depende de otras personas.
+CP-52 no impide operar con cuentas reales (CP-51), pero en el sistema publicado solo se pueden vincular cuentas de prueba, así que para mostrar un cobro hay que habilitar las reales en ese momento. Los casos CP-32 a CP-34 son pruebas automáticas chicas para agregar, y CP-37 se tiene que sumar al recorrido de `flujo.mjs`. CP-35 necesita definir la meta con el director. CP-36 es la validación con usuarios: conviene decidir su alcance pronto, porque depende de otras personas.

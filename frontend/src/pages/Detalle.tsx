@@ -1,8 +1,52 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api, mensajeDe, type Publicacion, type Transaccion } from '../api'
 import { useSesion } from '../sesion'
-import { Cargando, claseBoton, claseTarjeta, detalleDe, Foto, Mensaje, precioTexto, useInstituciones } from '../ui'
+import { Cargando, claseBoton, claseTarjeta, detalleDe, Foto, Icono, Mensaje, precioTexto, useInstituciones } from '../ui'
+
+const claseFlecha = 'absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-tinta shadow-md'
+
+/** Fotos que se pasan deslizando; con más de una, flechas y puntos indican que hay más. */
+function Carrusel({ urls, titulo }: { urls: string[]; titulo: string }) {
+  const lista = useRef<HTMLDivElement>(null)
+  const [actual, setActual] = useState(0)
+  const fotos = urls.length ? urls : [null]
+  // Distancia entre una foto y la siguiente (ancho más el espacio entre fotos)
+  const paso = (el: HTMLElement) => (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft
+  const irA = (i: number) => lista.current!.scrollTo({ left: i * paso(lista.current!), behavior: 'smooth' })
+
+  return (
+    <div className="relative min-w-0">
+      <div
+        ref={lista}
+        onScroll={fotos.length > 1 ? (e) => setActual(Math.round(e.currentTarget.scrollLeft / paso(e.currentTarget))) : undefined}
+        className="flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none]"
+      >
+        {fotos.map((url, i) => (
+          <Foto key={url ?? i} url={url} indice={i} alt={`Foto ${i + 1} de ${titulo}`} className="h-72 w-full shrink-0 snap-center rounded-[20px] md:h-[28rem] lg:h-[32rem]" />
+        ))}
+      </div>
+      {fotos.length > 1 && (
+        <>
+          {actual > 0 && (
+            <button type="button" aria-label="Foto anterior" onClick={() => irA(actual - 1)} className={`${claseFlecha} left-2`}>
+              <Icono d="M15 18l-6-6 6-6" />
+            </button>
+          )}
+          {actual < fotos.length - 1 && (
+            <button type="button" aria-label="Foto siguiente" onClick={() => irA(actual + 1)} className={`${claseFlecha} right-2`}>
+              <Icono d="M9 18l6-6-6-6" />
+            </button>
+          )}
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/40 px-2.5 py-1.5" aria-hidden="true">
+            {fotos.map((_, i) => <span key={i} className={`size-2 rounded-full ${i === actual ? 'bg-white' : 'bg-white/45'}`} />)}
+          </div>
+          <span className="sr-only" aria-live="polite">Foto {actual + 1} de {fotos.length}</span>
+        </>
+      )}
+    </div>
+  )
+}
 
 export default function Detalle() {
   const { id } = useParams()
@@ -41,11 +85,7 @@ export default function Detalle() {
 
   return (
     <div className="mx-auto grid w-full max-w-xl gap-3.5 md:max-w-6xl md:grid-cols-2 md:items-start md:gap-8">
-      <div className="flex min-w-0 snap-x gap-2 overflow-x-auto">
-        {(pub.imagenes_urls.length ? pub.imagenes_urls : [null]).map((url, i) => (
-          <Foto key={url ?? i} url={url} indice={i} alt={`Foto ${i + 1} de ${pub.titulo}`} className="h-72 w-full shrink-0 snap-center rounded-[20px] md:h-[28rem] lg:h-[32rem]" />
-        ))}
-      </div>
+      <Carrusel urls={pub.imagenes_urls} titulo={pub.titulo} />
       <div className="flex flex-col gap-3.5 md:sticky md:top-24">
         <section className={`${claseTarjeta} flex flex-col gap-2 p-4 lg:p-6`}>
           <h1 className="font-mano text-[40px] leading-[1.05] lg:text-[52px]">{pub.titulo}</h1>

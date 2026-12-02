@@ -317,8 +317,8 @@ El nivel de cada caso distingue los **objetivos de usuario**, que son tareas com
 
 | Código | Resumen |
 |---|---|
-| CU-01 | El Visitante carga sus datos. El Sistema valida el correo y la contraseña (8 caracteres o más), crea la cuenta e inicia la sesión. |
-| CU-02 | *Subfunción.* El Visitante se identifica con correo y contraseña y el Sistema le abre una sesión de 2 horas. Después de 5 intentos fallidos, la cuenta se bloquea 15 minutos (RNF-02, RNF-03). |
+| CU-01 | El Visitante carga sus datos, desde la bienvenida (Registrarse) o cuando una acción le pide cuenta. El Sistema valida el correo y la contraseña (8 caracteres o más), crea la cuenta e inicia la sesión. Si empezó en la bienvenida, sigue en el catálogo con la ubicación elegida; si no, vuelve a la acción que se la pidió. |
+| CU-02 | *Subfunción.* El Visitante se identifica con correo y contraseña, desde la bienvenida (Ya tengo cuenta) o cuando una acción le pide cuenta, y el Sistema le abre una sesión de 2 horas. Después de 5 intentos fallidos, la cuenta se bloquea 15 minutos (RNF-02, RNF-03). Al terminar sigue igual que en CU-01. |
 | CU-06 | El Vendedor ve sus publicaciones y su estado. Da de baja las que no tienen una operación en curso (RN-11) y elige otro colegio si su solicitud fue rechazada. |
 | CU-09 | *Subfunción.* Cada parte ve el nombre, el correo y el teléfono de la otra: en las ventas, con el pago retenido; en las donaciones, desde la reserva (RN-10). |
 | CU-10 | *Subfunción de CU-11.* El Comprador ve su QR en los estados en los que se puede leer. La vista se actualiza sola cuando el Vendedor lo lee. |

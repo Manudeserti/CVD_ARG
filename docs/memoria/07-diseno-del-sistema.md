@@ -91,7 +91,7 @@ El diagrama de estados de la operación está en el capítulo 02, y los de secue
 Sigue la misma notación que el de la operación: evento, `[condición de guarda]` y `/ acción`. Los estados llevan el nombre del valor de `estado` en la base.
 
 - **Superestado `SinReserva`:** agrupa los tres estados en los que la publicación no tiene una operación en curso. Desde cualquiera de ellos el dueño puede darla de baja (RN-11). Larman (2003, fig. 29.5) usa estados anidados para esto: los subestados heredan la transición del superestado, y una sola flecha `darDeBaja` reemplaza a tres.
-- **Rombo después de `publicar`:** es una bifurcación. La publicación empieza en `Disponible` o en `PendienteDeColegio`, según si el colegio estaba en la lista.
+- **`publicar` tiene dos transiciones, cada una con su guarda:** la publicación empieza en `Disponible` o en `PendienteDeColegio`, según si el colegio estaba en la lista.
 - **`cancelar`** cubre tanto la cancelación de una parte como el vencimiento de un plazo, igual que en el diagrama de la operación.
 
 ## Diseño de datos

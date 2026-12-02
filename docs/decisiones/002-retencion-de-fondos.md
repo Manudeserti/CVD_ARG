@@ -1,6 +1,6 @@
 # 002 · Retención de fondos
 
-**Fecha:** 02/11/2026 · **Estado:** Aceptada para el prototipo · a revisar con el director
+**Fecha:** 02/11/2026 · **Estado:** Aceptada para el prototipo · a revisar con el director · cambio propuesto en la decisión [004](004-comision-por-adelantado.md)
 
 ## Contexto
 

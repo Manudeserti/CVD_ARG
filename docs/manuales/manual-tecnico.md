@@ -18,6 +18,11 @@
 | `SUPABASE_SERVICE_KEY` | Clave secreta de Supabase (`sb_secret_...`). Solo va en el backend, nunca en el frontend | Supabase → Project Settings (engranaje) → API Keys → Secret keys |
 | `MP_ACCESS_TOKEN` | Credencial privada de Mercado Pago | Mercado Pago Developers → Tus integraciones → la aplicación → Credenciales de prueba |
 | `MP_WEBHOOK_SECRET` | Clave para verificar la firma de los webhooks | Mercado Pago Developers → la aplicación → Webhooks → Configurar notificaciones |
+| `MP_QR_CLIENT_ID` | Número de la aplicación de Mercado Pago para los QR de cobro | La aplicación `CVD QR` → Detalles |
+| `MP_QR_CLIENT_SECRET` | Clave privada de esa aplicación | La aplicación `CVD QR` → Credenciales |
+| `MP_QR_WEBHOOK_SECRET` | Clave para verificar los avisos de los QR | La aplicación `CVD QR` → Webhooks |
+| `MP_QR_PRUEBA` | Con valor `1`, pide credenciales de prueba al vincular una cuenta. En producción no se define | — |
+| `CLAVE_CIFRADO` | Cifra los tokens de los vendedores. Si se cambia, todos tienen que vincularse de nuevo | Se genera igual que `SECRET_KEY` |
 | `BACKEND_URL` | URL pública del backend, sin barra final | Vercel, después del primer despliegue |
 | `FRONTEND_URL` | URL pública del frontend (opcional hasta que exista) | Vercel |
 | `CRON_SECRET` | Autoriza la tarea programada diaria | Se genera igual que `SECRET_KEY` |
@@ -84,6 +89,15 @@ Prueba de navegador del recorrido completo: necesita Chrome, la base de prueba d
 2. En Vercel: Add New → Project → el mismo repositorio, con **Root Directory** `frontend`. Vercel detecta Vite.
 3. Cargar `VITE_API_URL` con la URL del backend, sin barra final, y desplegar.
 4. En el proyecto del backend, cargar `FRONTEND_URL` con la URL del frontend, sin barra final, y volver a desplegar. Habilita CORS y la vuelta desde Mercado Pago.
+
+## Mercado Pago: QR de cobro (sin probar contra Mercado Pago)
+
+Solo para la rama `comision-adelantada` ([decisión 004](../decisiones/004-comision-por-adelantado.md)).
+
+1. Si la base ya existía, ejecutar una sola vez `backend/database/migraciones/2026-12-comision-adelantada.sql`.
+2. Crear una aplicación `CVD QR` (producto: Código QR) y cargar las variables `MP_QR_*` y `CLAVE_CIFRADO`.
+3. En la aplicación, cargar como URL de redirección `{FRONTEND_URL}/cobros`, exactamente igual, y dejar PKCE desactivado.
+4. En Webhooks, configurar `{BACKEND_URL}/api/pagos/webhook-qr` con el evento **Order (Mercado Pago)**.
 
 ## Mercado Pago (sandbox)
 

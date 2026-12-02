@@ -1,8 +1,8 @@
 # 004 · Comisión por adelantado y pago en el encuentro
 
-**Fecha:** 02/12/2026 · **Estado:** Definida por el autor · falta la conformidad del director · implementada en la rama `comision-adelantada`, sin desplegar
+**Fecha:** 02/12/2026 · **Estado:** Definida por el autor · implementada en la rama `comision-adelantada`, sin desplegar
 
-> Hasta que se apruebe, la versión publicada sigue la decisión [002](002-retencion-de-fondos.md). Los requerimientos, los casos de uso y las pruebas todavía describen la retención.
+> Hasta que se publique este cambio, la versión en línea sigue la decisión [002](002-retencion-de-fondos.md). Los requerimientos, los casos de uso y las pruebas todavía describen la retención.
 
 ## Contexto
 
@@ -93,7 +93,8 @@ Los vencimientos se revisan una vez por día, así que pueden aplicarse hasta un
 
 - Cómo se formaliza el cambio: la retención figura en el objetivo del protocolo.
 - Qué ubicación cargar en la sucursal que exige el QR presencial. Se propone el centro de la localidad del vendedor, sin su domicilio. Falta consultar a Mercado Pago; en el prototipo se usan cuentas de prueba.
-- Que el QR presencial funcione con cuentas de prueba: hasta ahora se probó con Mercado Pago simulado.
+- Vincular la cuenta de un vendedor y recibir los avisos de Mercado Pago. El QR ya se pagó con cuentas de prueba el 02/12/2026.
+- Repetir el cobro del QR con dinero real.
 
 ## Prueba realizada
 

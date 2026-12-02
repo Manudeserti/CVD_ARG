@@ -249,15 +249,15 @@
 
 ## 02/12/2026 · 6,0 h (sin contar la reunión)
 
-- **Actividad realizada:** reunión con el director; evaluación de formas de cobrar sin retener dinero; definición de las reglas de la comisión; primera versión en la rama `comision-adelantada`, probada con Mercado Pago simulado.
-- **Decisión adoptada** (falta la conformidad del director):
+- **Actividad realizada:** reunión con el director; evaluación de formas de cobrar sin retener dinero; definición de las reglas de la comisión; primera versión en la rama `comision-adelantada`, probada con Mercado Pago simulado; pago de un QR de $ 1.000 desde el celular, con cuentas de prueba de Mercado Pago.
+- **Decisión adoptada** (el director dejó la decisión y la gestión del riesgo a cargo del autor):
   1. Reemplazar la retención del pago: al reservar se paga solo la comisión, y el precio se paga en el encuentro con un QR de la cuenta de Mercado Pago del vendedor.
   2. 24 horas para pagar la comisión. Al pagarla se ven los contactos y las partes arreglan el encuentro entre ellas; la aplicación no guarda la fecha.
   3. La comisión se devuelve solo si falla el vendedor. Si no se ponen de acuerdo, decide el administrador.
   4. 7 días para encontrarse y 7 más una sola vez.
   5. El pago con el QR cierra la venta. Las donaciones siguen con el código de entrega.
   6. Si el QR presencial falla en la prueba del 05/12, se usa un link de pago dibujado como QR.
-  7. Trabajar en una rama aparte, sin publicar, hasta que responda el director.
+  7. Trabajar en una rama aparte, sin publicar, hasta probarlo con Mercado Pago real.
   8. Dejar de actualizar la EDT.
   9. No aceptar efectivo para pagar la comisión.
 - **Justificación:**
@@ -267,9 +267,9 @@
   4. Plazos cortos, para que las operaciones sean ágiles.
   5. El comprador revisa el artículo antes de pagar, así que un segundo escaneo no agrega nada.
   6. Ese QR lo leyeron la cámara del celular y la aplicación de Mercado Pago.
-  7. El cambio afecta el objetivo del protocolo.
+  7. Lo que hoy funciona no cambia hasta comprobar que el cobro nuevo anda.
   8. La cátedra no la pide y el director ya la recibió el 27/11.
   9. Se acredita tarde: alguien podría pagar y perder la reserva por la demora.
 - **Alternativas descartadas:** reserva de valores (solo con tarjeta de crédito); que el vendedor indique cómo cobrar (queda como último respaldo); fecha de encuentro en la aplicación; devolución según el motivo que elija quien cancela; plazos de 15 días.
-- **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores.
-- **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Si el director lo aprueba, cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. Falta probarlo con Mercado Pago real.
+- **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, pagada y con la venta cerrada; `backend/prueba_qr/prueba.py`.
+- **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. Falta probar la vinculación de la cuenta, los avisos de Mercado Pago y un pago con dinero real.

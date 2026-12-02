@@ -43,9 +43,8 @@ publicacion = svg(1100, 480,
     estados=[('PendienteDeColegio', 230, 180, 390, 220), ('Borrador', 230, 300, 390, 340), ('Disponible', 510, 80, 650, 120),
              ('Reservado', 770, 80, 910, 120), ('Vendido', 770, 220, 910, 260), ('Baja', 370, 420, 510, 460)],
     transiciones=[
-        ('M57 200H121', [(89, 192, 'publicar', 'middle')]),
-        ('M138 200H229', [(184, 193, '[colegio nuevo]', 'middle')]),
-        ('M130 192V100H509', [(330, 93, '[colegio en la lista]', 'middle')]),
+        ('M57 200H229', [(172, 180, 'publicar', 'end'), (172, 193, '[colegio nuevo]', 'end')]),
+        ('M50 193V100H509', [(330, 93, 'publicar [colegio en la lista]', 'middle')]),
         ('M390 190L529 121', [(440, 192, 'resolverSolicitud'), (440, 206, '[aceptada o duplicada]')]),
         ('M310 220V299', [(318, 265, 'resolverSolicitud [rechazada]')]),
         ('M390 320H580V121', [(470, 313, 'elegirColegio', 'middle')]),
@@ -54,12 +53,11 @@ publicacion = svg(1100, 480,
         ('M840 120V219', [(850, 175, 'confirmarEntrega')]),
         ('M440 370V419', [(450, 400, 'darDeBaja')]),
     ],
-    # superestado SinReserva: sus tres subestados heredan darDeBaja (Larman, fig. 29.5); "publicar" llega a una
-    # bifurcación (rombo) que elige el subestado según el colegio
+    # superestado SinReserva: sus tres subestados heredan darDeBaja (Larman, fig. 29.5); "publicar" son dos
+    # transiciones con guarda (fig. 29.4) que eligen el subestado según el colegio
     extras=inicial(50, 200)
     + '<rect x="180" y="40" width="520" height="330" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>'
-    + '<text x="196" y="62" font-weight="700">SinReserva</text>'
-    + '<path d="M130 192L138 200L130 208L122 200Z" fill="#fff" stroke="#111"/>')
+    + '<text x="196" y="62" font-weight="700">SinReserva</text>')
 
 open(f'{DESTINO}/estados-operacion.svg', 'w', encoding='utf-8').write(operacion)
 open(f'{DESTINO}/estados-publicacion.svg', 'w', encoding='utf-8').write(publicacion)

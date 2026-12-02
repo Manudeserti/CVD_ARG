@@ -66,7 +66,7 @@ Referencias: `API` es una función de `test_flujo.py`, `E2E` es el recorrido de 
 | CP-16 | Visibilidad del QR | Solo lo ve el comprador, y sin pago no aparece | RN-04 | API `test_venta_completa`, `test_historial_trae_datos_del_articulo`; E2E | Automatizado |
 | CP-17 | Escanear | Solo el vendedor y solo con el pago retenido; el artículo queda vendido | RF-07, RN-05, RN-06 | API `test_venta_completa` | Automatizado |
 | CP-18 | Escaneo con la cámara | El celular del vendedor lee el QR del comprador y confirma | RF-07, RNF-09 | Manual | Ejecutado el 09/11/2026 |
-| CP-19 | Actualización de la pantalla del QR | Aparece la entrega confirmada sin recargar | RF-07 | E2E; Manual en dos celulares | E2E automatizado; manual pendiente |
+| CP-19 | Actualización de la pantalla del QR | Aparece la entrega confirmada sin recargar | RF-07 | E2E; Manual en dos celulares | E2E automatizado; manual en dos celulares hecho |
 | CP-20 | Datos de contacto | Solo las partes, y en las ventas recién con el pago retenido | RF-08, RN-10 | API `test_venta_completa`, `test_donacion_sin_pago` | Automatizado |
 | CP-21 | Cancelar con pago retenido | Devuelve el dinero, el artículo vuelve y el QR deja de servir | RF-09, RN-08 | API `test_cancelacion_reembolsa_y_devuelve_el_articulo_al_catalogo` | Automatizado |
 | CP-22 | Cancelar después de escanear | Se rechaza | RN-07 | API `test_venta_completa` | Automatizado |
@@ -84,12 +84,13 @@ Referencias: `API` es una función de `test_flujo.py`, `E2E` es el recorrido de 
 | CP-34 | Error interno | La respuesta no contiene detalles técnicos | RNF-05 | API | Pendiente |
 | CP-35 | Tiempo de respuesta del catálogo | Menos de 3 segundos con 100 publicaciones | RNF-10 | Medición sobre el sistema publicado | Pendiente |
 | CP-36 | Prueba con usuarios | Personas ajenas al desarrollo completan una compra y una donación | OE-8 | Manual | Pendiente |
+| CP-37 | Cuenta desde la bienvenida | "Registrarse" y "Ya tengo cuenta" abren la pestaña que corresponde; "atrás" y "Volver al inicio" vuelven al buscador sin perder la ubicación; al terminar se llega al catálogo con esa ubicación; con reducción de movimiento el cambio es directo | RF-01, RN-16 | E2E | Ejecutado el 01/12/2026 en celular, tablet y PC; falta sumarlo a `flujo.mjs` |
 
 ## Matriz de trazabilidad
 
 | Requerimiento | Caso de uso | Diseño | Implementación | Pruebas |
 |---|---|---|---|---|
-| RF-01 | CU-01, CU-02 | Autenticación JWT | `usuario_router`, `security.py`, `Cuenta.tsx` | CP-01, CP-02, CP-03 |
+| RF-01 | CU-01, CU-02 | Autenticación JWT | `usuario_router`, `security.py`, `Cuenta.tsx`, `Bienvenida.tsx` | CP-01, CP-02, CP-03, CP-37 |
 | RF-02 | CU-04 | Publicación con discriminador de tipo | `publicacion_router`, `fotos.py`, `Publicar.tsx` | CP-03, CP-04, CP-05, CP-06 |
 | RF-03 | CU-03 | Catálogo paginado | `publicacion_router`, `Catalogo.tsx`, `ubicacion.tsx` | CP-07, CP-08 |
 | RF-04 | CU-06 | Estados de la publicación | `publicacion_router`, `MisPublicaciones.tsx` | CP-09 |
@@ -105,4 +106,4 @@ Referencias: `API` es una función de `test_flujo.py`, `E2E` es el recorrido de 
 
 ## Pendientes antes del cierre
 
-Los casos CP-32 a CP-34 son pruebas automáticas chicas para agregar. CP-35 necesita definir la meta con el director. CP-36 es la validación con usuarios: conviene decidir su alcance pronto, porque depende de otras personas.
+Los casos CP-32 a CP-34 son pruebas automáticas chicas para agregar, y CP-37 se tiene que sumar al recorrido de `flujo.mjs`. CP-35 necesita definir la meta con el director. CP-36 es la validación con usuarios: conviene decidir su alcance pronto, porque depende de otras personas.

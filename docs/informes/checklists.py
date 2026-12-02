@@ -23,22 +23,22 @@ PRIMERO = [
         "borrador con contexto, motivación, problema y alcance, basado en el protocolo y la encuesta.",
         "versión final con las correcciones del director.",
         CAUSA, "no afecta otras tareas ni la fecha de entrega.",
-        "reescribir el borrador e incorporar las observaciones del director.", "26/11/2026.")),
+        "reescribir el borrador e incorporar las observaciones del director.", "09/12/2026.")),
     ("Objetivos", P, j(
         "objetivo general definido en el protocolo y borrador de ocho objetivos específicos.",
         "validar los objetivos específicos con el director.",
         CAUSA, "los requerimientos ya están vinculados a esta propuesta y podrían ajustarse.",
-        "ajustarlos con las observaciones del director.", "26/11/2026.")),
+        "ajustarlos con las observaciones del director.", "09/12/2026.")),
     ("Marco teórico o estado del arte", P, j(
         "comparación con soluciones existentes (Colmena Escolar y ScoolApp) en el protocolo, encuesta con 381 respuestas, relevamiento normativo de la retención de fondos (BCRA, UIF, Ley 24.240) y documentación técnica oficial de Mercado Pago. Las decisiones técnicas se registraron con las alternativas evaluadas, y el diseño sigue la notación UML de Larman.",
         "falta la bibliografía académica y la redacción de las dos secciones con citas en APA 7. Marco teórico: economía circular, mercados entre particulares y confianza, retención de fondos, pasarelas de pago, códigos QR y seguridad de la API. Estado del arte: ampliar la comparación con otras alternativas (grupos de WhatsApp, Marketplace, plataformas de ropa usada) en una tabla con tecnología, limitaciones y diferencial.",
         CAUSA, "no demora la implementación, ya avanzada. La bibliografía se usa para fundamentar las decisiones registradas y, si alguna fuente lo indica, revisarlas.",
-        "seleccionar y leer las fuentes desde el 18/11, vincular cada concepto con el diseño, la implementación y las pruebas, y revisar el avance con el director.", "30/11/2026.")),
+        "seleccionar y leer las fuentes desde el 18/11, vincular cada concepto con el diseño, la implementación y las pruebas, y revisar el avance con el director.", "13/12/2026.")),
     ("Metodología", P, j(
         "borrador con las metodologías de relevamiento, desarrollo y validación.",
         "versión final con las correcciones del director.",
         CAUSA, "no afecta otras tareas ni la fecha de entrega.",
-        "reescribir el borrador e incorporar las observaciones del director.", "26/11/2026.")),
+        "reescribir el borrador e incorporar las observaciones del director.", "09/12/2026.")),
     ("Requerimientos preliminares", T, None),
     GANTT,
 ]
@@ -49,19 +49,19 @@ SEGUNDO = [
         "validación con el director y definición de la meta de tiempo de respuesta (RNF-10).",
         CAUSA + " Los requerimientos ya estaban definidos en el protocolo y en la encuesta; su formalización en casos de uso se completó después del código.",
         "no afecta la implementación ni la fecha de entrega.",
-        "incorporar las observaciones del director.", "26/11/2026.")),
+        "incorporar las observaciones del director.", "09/12/2026.")),
     ("Diseño del sistema", P, j(
         "arquitectura en capas, diagramas de despliegue (con componentes) y de paquetes, modelo del dominio, modelo de datos, diagramas de estados (incluida la navegación) y de secuencia, seguridad y patrones. Los diagramas se rehicieron según la notación UML de Larman.",
         "validación con el director y definir si se agrega un diagrama de clases de diseño.",
         CAUSA + " Las decisiones de diseño se tomaron al implementar, evaluando alternativas, y quedaron registradas; los diagramas UML se formalizaron después.",
         "no afecta la implementación ni la fecha de entrega.",
-        "incorporar las observaciones del director.", "26/11/2026.")),
+        "incorporar las observaciones del director.", "09/12/2026.")),
     ("Implementación", T, None),
     ("Plan de pruebas", P, j(
         "estrategia, tipos de prueba, entornos, criterios de aceptación, 36 casos de prueba y matriz de trazabilidad con los requerimientos. Hay pruebas automáticas de API y de punta a punta, y verificaciones manuales de pago y escaneo.",
         "tres casos automáticos por agregar (CP-32 a CP-34), medición de tiempos (CP-35) y prueba con usuarios (CP-36).",
         CAUSA, "se acorta el tiempo disponible para la validación, sin mover la fecha de entrega.",
-        "completar los casos pendientes y acordar con el director el alcance de la prueba con usuarios.", "05/12/2026.")),
+        "completar los casos pendientes y acordar con el director el alcance de la prueba con usuarios.", "12/12/2026.")),
     GANTT,
 ]
 
@@ -92,7 +92,7 @@ def generar(titulo, nota, filas, archivo):
     datos = doc.add_table(rows=2, cols=5); datos.style = "Table Grid"
     for i, (t, v) in enumerate([
         ("Estudiante", "Manuel Deserti"), ("Director", "Cristian Ariel Remon"), ("Codirector", "No tiene"),
-        ("Tipo de TF", "Tipo 1: Proyecto de Ingeniería"), ("Fecha", "__/__/2026"),
+        ("Tipo de TF", "Tipo 1: Proyecto de Ingeniería"), ("Fecha", "02/12/2026"),
     ]):
         poner(datos.cell(0, i), t, negrita=True); sombra(datos.cell(0, i)); poner(datos.cell(1, i), v)
     doc.add_paragraph()

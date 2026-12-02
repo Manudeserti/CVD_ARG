@@ -86,6 +86,7 @@ Los vencimientos se revisan una vez por día, así que pueden aplicarse hasta un
 
 - Las partes pueden ponerse de acuerdo: pagan en efectivo y el vendedor cancela o confirma el reclamo. Solo se evitaría no devolviendo nunca, y eso castigaría al comprador cuando falla el vendedor.
 - Al vendedor que falta no le cuesta dinero.
+- Mercado Pago le descuenta al vendedor. En el cobro real de $ 100 se acreditaron $ 96,03: $ 0,97 de cargo de Mercado Pago y $ 3,00 de retención de Ingresos Brutos (SIRTAC, cuenta no inscripta en Buenos Aires). Puede variar según el vendedor.
 - Alguien tiene que revisar los reclamos.
 - En las compras a distancia hay un derecho de arrepentimiento de 10 días, y estas reglas no prevén devolver la comisión por arrepentirse. Hay que resolverlo antes de operar con público real. Es un relevamiento general, no asesoramiento legal.
 
@@ -93,8 +94,7 @@ Los vencimientos se revisan una vez por día, así que pueden aplicarse hasta un
 
 - Cómo se formaliza el cambio: la retención figura en el objetivo del protocolo.
 - Qué ubicación cargar en la sucursal que exige el QR presencial. Se propone el centro de la localidad del vendedor, sin su domicilio. Falta consultar a Mercado Pago; en el prototipo se usan cuentas de prueba.
-- Vincular la cuenta de un vendedor y recibir los avisos de Mercado Pago. El QR ya se pagó con cuentas de prueba el 02/12/2026.
-- Repetir el cobro del QR con dinero real.
+- Vincular la cuenta de un vendedor y recibir los avisos de Mercado Pago. El QR ya se pagó el 02/12/2026, con cuentas de prueba y con $ 100 reales.
 
 ## Prueba realizada
 

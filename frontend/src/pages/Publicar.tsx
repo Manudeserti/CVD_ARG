@@ -124,7 +124,7 @@ export default function Publicar() {
         <label className={claseEtiqueta}>
           Precio
           <input className={claseCampo} type="number" inputMode="decimal" min="1" step="0.01" required {...campo('precio')} />
-          <span className="font-normal text-suave">Es lo que cobrás vos. El comprador paga aparte la comisión de CVD (5 %).</span>
+          <span className="font-normal text-suave">El comprador te paga este precio y, aparte, le paga a CVD una comisión del 5 %. Mercado Pago puede descontarte cargos e impuestos de lo que cobres.</span>
         </label>
       )}
 

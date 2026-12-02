@@ -249,7 +249,7 @@
 
 ## 02/12/2026 · 6,0 h (sin contar la reunión)
 
-- **Actividad realizada:** reunión con el director; evaluación de formas de cobrar sin retener dinero; definición de las reglas de la comisión; primera versión en la rama `comision-adelantada`, probada con Mercado Pago simulado; pago de un QR de $ 1.000 desde el celular, con cuentas de prueba de Mercado Pago.
+- **Actividad realizada:** reunión con el director; evaluación de formas de cobrar sin retener dinero; definición de las reglas de la comisión; primera versión en la rama `comision-adelantada`, probada con Mercado Pago simulado; pago de un QR de $ 1.000 desde el celular, con cuentas de prueba de Mercado Pago; después, un cobro real de $ 100.
 - **Decisión adoptada** (el director dejó la decisión y la gestión del riesgo a cargo del autor):
   1. Reemplazar la retención del pago: al reservar se paga solo la comisión, y el precio se paga en el encuentro con un QR de la cuenta de Mercado Pago del vendedor.
   2. 24 horas para pagar la comisión. Al pagarla se ven los contactos y las partes arreglan el encuentro entre ellas; la aplicación no guarda la fecha.
@@ -271,5 +271,5 @@
   8. La cátedra no la pide y el director ya la recibió el 27/11.
   9. Se acredita tarde: alguien podría pagar y perder la reserva por la demora.
 - **Alternativas descartadas:** reserva de valores (solo con tarjeta de crédito); que el vendedor indique cómo cobrar (queda como último respaldo); fecha de encuentro en la aplicación; devolución según el motivo que elija quien cancela; plazos de 15 días.
-- **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, pagada y con la venta cerrada; `backend/prueba_qr/prueba.py`.
-- **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. Falta probar la vinculación de la cuenta, los avisos de Mercado Pago y un pago con dinero real.
+- **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, y orden real `ORD01M8W1RP0WCZXAY122WA0AND1M`, pagadas y con la venta cerrada; `backend/prueba_qr/prueba.py`.
+- **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. Falta probar la vinculación de la cuenta y los avisos de Mercado Pago.

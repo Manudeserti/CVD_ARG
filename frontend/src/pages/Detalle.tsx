@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api, mensajeDe, type Publicacion, type Transaccion } from '../api'
 import { useSesion } from '../sesion'
-import { Cargando, claseBoton, claseTarjeta, detalleDe, Foto, Icono, Mensaje, precioTexto, useInstituciones } from '../ui'
+import { AvisoComision, Cargando, claseBoton, claseTarjeta, detalleDe, Foto, Icono, Mensaje, precioTexto, useInstituciones } from '../ui'
 
 const claseFlecha = 'absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-tinta shadow-md'
 
@@ -93,15 +93,15 @@ export default function Detalle() {
           <div className="font-mano text-[34px] leading-none lg:text-[44px]">{precioTexto(pub.tipo, pub.precio)}</div>
           {pub.descripcion && <p className="leading-relaxed whitespace-pre-line">{pub.descripcion}</p>}
         </section>
+        {pub.tipo === 'venta' && pub.estado === 'disponible' && !esMia && (
+          <AvisoComision precio={pub.precio} comision={(Number(pub.precio) * 0.05).toFixed(2)} />
+        )}
         <Mensaje>{error}</Mensaje>
         {pub.estado !== 'disponible'
           ? <Mensaje tipo="info">Este artículo ya no está disponible.</Mensaje>
           : esMia
             ? <Mensaje tipo="info">Esta publicación es tuya.</Mensaje>
             : <button type="button" className={claseBoton} disabled={enviando} onClick={reservar}>{pub.tipo === 'venta' ? 'Reservar' : 'Pedir esta donación'}</button>}
-        {pub.tipo === 'venta' && pub.estado === 'disponible' && !esMia && (
-          <p className="text-center text-sm text-suave italic">Tu plata queda retenida hasta que recibís el artículo.</p>
-        )}
       </div>
     </div>
   )

@@ -11,8 +11,8 @@ const marcarVista = () => localStorage.setItem(CLAVE, 'si')
 
 const PASOS = [
   ['Elegí', 'Buscá por colegio, ciudad o talle el uniforme o útil que necesitás.'],
-  ['Pagá seguro', 'Tu plata queda retenida hasta que tengas el artículo.'],
-  ['Encontrate', 'Al recibirlo, el vendedor escanea tu código y listo. Las donaciones no se pagan.'],
+  ['Reservá', 'Pagás solo una comisión chica y ves los datos del vendedor. Las donaciones no se pagan.'],
+  ['Encontrate', 'Revisás el artículo y recién ahí se lo pagás al vendedor, escaneando su código.'],
 ]
 
 /** En PC van dentro del cartel azul, para que la otra mitad quede solo con los desplegables. */

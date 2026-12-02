@@ -4,11 +4,13 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import './index.css'
 import Bienvenida, { yaVioBienvenida } from './pages/Bienvenida'
 import Catalogo from './pages/Catalogo'
+import Cobros from './pages/Cobros'
 import Detalle from './pages/Detalle'
 import Escanear from './pages/Escanear'
 import { Ingresar, Registro } from './pages/Cuenta'
 import MisPublicaciones from './pages/MisPublicaciones'
 import Publicar from './pages/Publicar'
+import Reclamos from './pages/Reclamos'
 import Solicitudes from './pages/Solicitudes'
 import Transaccion from './pages/Transaccion'
 import Transacciones from './pages/Transacciones'
@@ -47,6 +49,8 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/mis-publicaciones" element={<Privada motivo="Para ver tus artículos necesitás una cuenta."><MisPublicaciones /></Privada>} />
             <Route path="/transacciones" element={<Privada motivo="Para ver tus operaciones necesitás una cuenta."><Transacciones /></Privada>} />
             <Route path="/transacciones/:id" element={<Privada motivo="Para ver esta operación necesitás una cuenta."><Transaccion /></Privada>} />
+            <Route path="/cobros" element={<Privada motivo="Para vincular tu cuenta de Mercado Pago necesitás una cuenta."><Cobros /></Privada>} />
+            <Route path="/admin/reclamos" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Reclamos /></Privada>} />
             <Route path="/admin/solicitudes" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Solicitudes /></Privada>} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,4 +1,5 @@
 import logging
+from contextlib import contextmanager
 import psycopg2
 import os
 from dotenv import load_dotenv
@@ -21,3 +22,24 @@ def error_interno(mensaje: str, status_code: int = 500) -> HTTPException:
     """
     logging.getLogger("cvd").exception(mensaje)
     return HTTPException(status_code=status_code, detail=mensaje)
+
+
+@contextmanager
+def cursor_db(mensaje_error: str):
+    """
+    Abre una transacción SQL y entrega el cursor: confirma al salir y deshace todo ante cualquier error.
+    """
+    conexion = get_db_connection()
+    cursor = conexion.cursor()
+    try:
+        yield cursor
+        conexion.commit()
+    except HTTPException:
+        conexion.rollback()
+        raise
+    except Exception:
+        conexion.rollback()
+        raise error_interno(mensaje_error)
+    finally:
+        cursor.close()
+        conexion.close()

@@ -1,9 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { api, mensajeDe, type Tipo } from '../api'
 import { subirFoto } from '../fotos'
 import { SelectorColegio, SIN_LUGAR, type Lugar } from '../ubicacion'
-import { claseBoton, claseCampo, claseEtiqueta, Icono, Mensaje, Titulo, useInstituciones } from '../ui'
+import { claseBoton, claseCampo, claseEtiqueta, Icono, Mensaje, Titulo, useCuentaVinculada, useInstituciones } from '../ui'
 import { CATEGORIAS, TALLES } from './Catalogo'
 
 const MAX_FOTOS = 5
@@ -19,6 +19,7 @@ export default function Publicar() {
   const [colegio, setColegio] = useState<number | null>(null)
   const [pidiendoAlta, setPidiendoAlta] = useState(false)
   const [nombreNuevo, setNombreNuevo] = useState('')
+  const [vinculada] = useCuentaVinculada()
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
 
@@ -116,11 +117,14 @@ export default function Publicar() {
         </div>
       </div>
 
+      {tipo === 'venta' && vinculada === false && (
+        <Mensaje tipo="info">Para vender, primero <Link to="/cobros" className="font-semibold underline">vinculá tu cuenta de Mercado Pago</Link>.</Mensaje>
+      )}
       {tipo === 'venta' && (
         <label className={claseEtiqueta}>
           Precio
           <input className={claseCampo} type="number" inputMode="decimal" min="1" step="0.01" required {...campo('precio')} />
-          <span className="font-normal text-suave">La plataforma cobra una comisión del 5 %.</span>
+          <span className="font-normal text-suave">Es lo que cobrás vos. El comprador paga aparte la comisión de CVD (5 %).</span>
         </label>
       )}
 
@@ -159,7 +163,7 @@ export default function Publicar() {
       )}
 
       <Mensaje>{error}</Mensaje>
-      <button className={claseBoton} disabled={enviando || subiendo}>{pidiendoAlta ? 'Publicar y pedir el alta' : 'Publicar'}</button>
+      <button className={claseBoton} disabled={enviando || subiendo || (tipo === 'venta' && vinculada === false)}>{pidiendoAlta ? 'Publicar y pedir el alta' : 'Publicar'}</button>
       </div>
     </form>
   )

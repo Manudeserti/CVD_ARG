@@ -3,7 +3,7 @@
 -- Verificar contra Supabase (Table Editor o pg_dump --schema-only) cuando el proyecto esté activo.
 -- Los tests lo usan para crear una base limpia, así que tiene que poder correrse de cero.
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto; -- gen_random_uuid()
+CREATE EXTENSION IF NOT EXISTS pgcrypto; -- gen_random_uuid() y cifrado de los tokens de Mercado Pago
 
 CREATE TABLE instituciones (
     id              SERIAL PRIMARY KEY,
@@ -37,7 +37,7 @@ CREATE TABLE publicaciones (
     talle              VARCHAR(10),
     tipo               VARCHAR(10) NOT NULL CHECK (tipo IN ('venta', 'donacion')),
     precio             NUMERIC(10, 2) NOT NULL DEFAULT 0,
-    estado             VARCHAR(20) NOT NULL DEFAULT 'disponible' CHECK (estado IN ('disponible', 'reservado', 'vendido', 'baja', 'pendiente_colegio', 'borrador')),
+    estado             VARCHAR(20) NOT NULL DEFAULT 'disponible' CHECK (estado IN ('disponible', 'reservado', 'vendido', 'baja', 'pendiente_colegio', 'borrador', 'pausada')),
     aviso              TEXT, -- Mensaje para el dueño cuando se resuelve el alta de su colegio
     imagenes_urls      TEXT[] NOT NULL DEFAULT '{}',
     fecha_publicacion  TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -54,11 +54,39 @@ CREATE TABLE transacciones_escrow (
     vendedor_id          UUID NOT NULL REFERENCES usuarios(id),
     monto                NUMERIC(10, 2) NOT NULL,
     comision_plataforma  NUMERIC(10, 2) NOT NULL DEFAULT 0,
-    id_pago_externo      TEXT,
-    estado_pago          VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado_pago IN ('pendiente', 'retenido', 'liberado', 'cancelado', 'reembolsado')),
+    id_pago_externo      TEXT, -- Pago de la comisión
+    estado_pago          VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado_pago IN ('pendiente', 'confirmado', 'concretado', 'cancelado', 'reembolsado', 'vencido', 'no_vino', 'en_reclamo')),
     qr_token             UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),
     fecha_creacion       TIMESTAMPTZ NOT NULL DEFAULT now(),
-    fecha_liberacion     TIMESTAMPTZ
+    fecha_cierre         TIMESTAMPTZ,
+    vence_el             TIMESTAMPTZ NOT NULL,
+    extendida            BOOLEAN NOT NULL DEFAULT false,
+    -- Último QR de cobro del vendedor (orden de Mercado Pago)
+    orden_id             TEXT,
+    orden_qr             TEXT,
+    orden_vence          TIMESTAMPTZ
+);
+
+-- Cuenta de Mercado Pago del vendedor. Los tokens van cifrados con CLAVE_CIFRADO, que no está en la base.
+CREATE TABLE cuentas_mp (
+    usuario_id        UUID PRIMARY KEY REFERENCES usuarios(id),
+    access_token      BYTEA NOT NULL,
+    refresh_token     BYTEA,
+    token_vence       TIMESTAMPTZ NOT NULL,
+    caja_id           VARCHAR(40) NOT NULL,
+    fecha_vinculacion TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE reclamos (
+    id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    transaccion_id   UUID NOT NULL UNIQUE REFERENCES transacciones_escrow(id),
+    motivo           VARCHAR(20) NOT NULL CHECK (motivo IN ('vendedor_no_fue', 'no_responde', 'no_era_lo_publicado')),
+    detalle          TEXT NOT NULL,
+    respuesta        TEXT, -- Descargo del vendedor; si lo confirma, se resuelve sin descargo
+    devuelta         BOOLEAN,
+    fecha_creacion   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    fecha_respuesta  TIMESTAMPTZ,
+    fecha_resolucion TIMESTAMPTZ
 );
 
 CREATE TABLE solicitudes_institucion (
@@ -79,4 +107,6 @@ ALTER TABLE instituciones ENABLE ROW LEVEL SECURITY;
 ALTER TABLE usuarios ENABLE ROW LEVEL SECURITY;
 ALTER TABLE publicaciones ENABLE ROW LEVEL SECURITY;
 ALTER TABLE transacciones_escrow ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cuentas_mp ENABLE ROW LEVEL SECURITY;
+ALTER TABLE reclamos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE solicitudes_institucion ENABLE ROW LEVEL SECURITY;

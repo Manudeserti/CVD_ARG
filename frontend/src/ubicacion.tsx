@@ -106,6 +106,23 @@ export function SelectorUbicacion({ instituciones, valor, cambiar }: { instituci
   )
 }
 
+/** Provincia y localidad. */
+export function SelectorLugar({ lugar, setLugar }: { lugar: Lugar; setLugar: (l: Lugar) => void }) {
+  const localidades = useLocalidades()
+  return (
+    <>
+      <label className={claseEtiqueta}>
+        Provincia
+        <select className={claseCampo} required value={lugar.provincia} onChange={(e) => setLugar({ provincia: e.target.value, ciudad: '' })}>
+          <option value="">Elegí una</option>
+          {Object.keys(localidades).map((p) => <option key={p}>{p}</option>)}
+        </select>
+      </label>
+      <CampoLocalidad key={lugar.provincia} libre opciones={localidades[lugar.provincia] ?? []} deshabilitado={!lugar.provincia} valor={lugar.ciudad} cambiar={(ciudad) => setLugar({ ...lugar, ciudad })} />
+    </>
+  )
+}
+
 /** Para publicar: provincia, localidad y los colegios de ese lugar. */
 export function SelectorColegio({ instituciones, lugar, setLugar, colegio, setColegio }: {
   instituciones: Institucion[]
@@ -114,7 +131,6 @@ export function SelectorColegio({ instituciones, lugar, setLugar, colegio, setCo
   colegio: number | null
   setColegio: (id: number) => void
 }) {
-  const localidades = useLocalidades()
   const [busqueda, setBusqueda] = useState('')
   const delLugar = instituciones.filter((i) => i.provincia === lugar.provincia && normal(i.ciudad) === normal(lugar.ciudad))
   // El elegido sigue a la vista aunque la búsqueda ya no lo incluya
@@ -127,14 +143,7 @@ export function SelectorColegio({ instituciones, lugar, setLugar, colegio, setCo
 
   return (
     <>
-      <label className={claseEtiqueta}>
-        Provincia
-        <select className={claseCampo} required value={lugar.provincia} onChange={(e) => cambiarLugar({ provincia: e.target.value, ciudad: '' })}>
-          <option value="">Elegí una</option>
-          {Object.keys(localidades).map((p) => <option key={p}>{p}</option>)}
-        </select>
-      </label>
-      <CampoLocalidad key={lugar.provincia} libre opciones={localidades[lugar.provincia] ?? []} deshabilitado={!lugar.provincia} valor={lugar.ciudad} cambiar={(ciudad) => cambiarLugar({ ...lugar, ciudad })} />
+      <SelectorLugar lugar={lugar} setLugar={cambiarLugar} />
       {delLugar.length > 0 && (
         <fieldset className="flex flex-col gap-1.5">
           <legend className="mb-1 text-[13px] font-medium">Colegio</legend>

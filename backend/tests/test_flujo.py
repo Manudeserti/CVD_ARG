@@ -13,6 +13,7 @@ import hmac
 import os
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 from uuid import uuid4
 
 import httpx
@@ -28,6 +29,10 @@ os.environ["DATABASE_URL"] = TEST_DB
 os.environ["SECRET_KEY"] = "clave-solo-para-tests-de-32-bytes-o-mas"
 os.environ["MP_WEBHOOK_SECRET"] = "secreto-webhook-de-prueba"
 os.environ["CRON_SECRET"] = "secreto-cron-de-prueba"
+os.environ["MP_QR_WEBHOOK_SECRET"] = "secreto-webhook-qr-de-prueba"
+os.environ["MP_QR_CLIENT_ID"] = "123"
+os.environ["CLAVE_CIFRADO"] = "clave-de-cifrado-solo-para-tests"
+os.environ["FRONTEND_URL"] = "https://frontend.test"
 BACKEND = Path(__file__).parents[1]
 sys.path.insert(0, str(BACKEND))
 
@@ -42,23 +47,54 @@ CRON = {"Authorization": f"Bearer {os.environ['CRON_SECRET']}"}
 class MercadoPagoFalso:
     """Reemplaza las llamadas a la API de Mercado Pago y registra lo que se le pidió."""
     def __init__(self):
+        self.montos = {}       # transacción -> monto de la preferencia
         self.pagos = {}        # pago_id -> respuesta de GET /v1/payments
         self.reembolsos = []   # pago_id de cada devolución
+        self.ordenes = {}      # orden_id -> respuesta de GET /v1/orders (QR de cobro)
+        self.falla_devolver = False
+        self.renovaciones = 0
 
     def crear_preferencia(self, transaccion_id, titulo, monto):
+        self.montos[transaccion_id] = monto
         return f"https://mercadopago.test/checkout?ref={transaccion_id}"
 
     def obtener_pago(self, pago_id):
         return self.pagos[pago_id]
 
     def reembolsar(self, pago_id, clave_idempotencia):
+        if self.falla_devolver:
+            raise RuntimeError("401 devolución rechazada")
         self.reembolsos.append(pago_id)
+
+    def pedir_token(self, **datos):
+        self.renovaciones += "refresh_token" in datos
+        return {"access_token": f"token-{uuid4().hex}", "refresh_token": "renovar", "expires_in": 15552000, "user_id": 77}
+
+    def ubicar(self, provincia, localidad):
+        return None if localidad == "Inexistente" else {"lat": -38, "lon": -57.5}
+
+    def crear_caja(self, token, mp_user_id, provincia, localidad, centro):
+        return "CAJA1"
+
+    def crear_orden_qr(self, token, caja_id, transaccion_id, monto):
+        orden_id = f"ORD{len(self.ordenes)}"
+        self.ordenes[orden_id] = {"status": "created", "external_reference": f"{transaccion_id}_abc", "total_amount": f"{monto:.2f}"}
+        return orden_id, f"qr-{orden_id}"
+
+    def obtener_orden(self, token, orden_id):
+        return self.ordenes[orden_id]
+
+    def cancelar_orden(self, token, orden_id):
+        if self.ordenes[orden_id]["status"] != "created":
+            raise RuntimeError("409 orden ya pagada")
+        self.ordenes[orden_id]["status"] = "canceled"
 
 
 @pytest.fixture(autouse=True)
 def mp(monkeypatch):
     falso = MercadoPagoFalso()
-    for nombre in ("crear_preferencia", "obtener_pago", "reembolsar"):
+    for nombre in ("crear_preferencia", "obtener_pago", "reembolsar", "pedir_token", "ubicar",
+                   "crear_caja", "crear_orden_qr", "obtener_orden", "cancelar_orden"):
         monkeypatch.setattr(pagos, nombre, getattr(falso, nombre))
     return falso
 
@@ -98,7 +134,18 @@ def institucion(provincia="Buenos Aires", ciudad="Mar del Plata"):
     )[0][0]
 
 
+def vincular(headers):
+    """El vendedor vincula su cuenta de Mercado Pago."""
+    r = client.post("/api/cobros/vincular", headers=headers, json={"provincia": "Buenos Aires", "localidad": "Mar del Plata"})
+    assert r.status_code == 200, r.text
+    state = parse_qs(urlparse(r.json()["url"]).query)["state"][0]
+    r = client.post("/api/cobros/autorizacion", headers=headers, json={"code": "TG-1", "state": state})
+    assert r.status_code == 200, r.text
+
+
 def publicar(headers, tipo="venta", precio=10000, institucion_id=None):
+    if tipo == "venta" and not client.get("/api/cobros/", headers=headers).json()["vinculada"]:
+        vincular(headers)
     r = client.post("/api/publicaciones/", headers=headers, json={
         "titulo": "Buzo del colegio", "categoria": "indumentaria", "talle": "10",
         "tipo": tipo, "precio": precio, "institucion_id": institucion_id
@@ -131,6 +178,42 @@ def pagar(mp, transaccion_id):
     return pago_id
 
 
+def accion(nombre, headers, transaccion_id, datos=None):
+    return client.post(f"/api/transacciones/{transaccion_id}/{nombre}", headers=headers, json=datos)
+
+
+def avisar_qr(mp, orden_id, secreto=None, referencia=None):
+    """Webhook del QR de cobro. El id se firma en minúsculas, como indica Mercado Pago."""
+    ts, request_id = "1700000000", uuid4().hex
+    manifest = f"id:{orden_id.lower()};request-id:{request_id};ts:{ts};"
+    firma = hmac.new((secreto or os.environ["MP_QR_WEBHOOK_SECRET"]).encode(), manifest.encode(), hashlib.sha256).hexdigest()
+    return client.post(
+        f"/api/pagos/webhook-qr?data.id={orden_id}&type=order",
+        headers={"x-signature": f"ts={ts},v1={firma}", "x-request-id": request_id},
+        json={"data": {"id": orden_id, "external_reference": referencia or mp.ordenes[orden_id]["external_reference"]}}
+    )
+
+
+def ultima_orden(mp):
+    return list(mp.ordenes)[-1]
+
+
+def estado_de(transaccion):
+    return sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (transaccion["id"],))[0][0]
+
+
+def reservar_y_pagar_comision(mp):
+    """Devuelve (vendedor, comprador, publicación, operación, pago de la comisión)."""
+    _, vendedor = usuario()
+    _, comprador = usuario()
+    pub = publicar(vendedor)
+    compra = comprar(comprador, pub).json()
+    return vendedor, comprador, pub, compra, pagar(mp, compra["id"])
+
+
+RECLAMO = {"motivo": "no_era_lo_publicado", "detalle": "El buzo tenía un agujero en la manga."}
+
+
 def estado_publicacion(publicacion_id):
     return sql("SELECT estado FROM publicaciones WHERE id = %s", (publicacion_id,))[0][0]
 
@@ -145,62 +228,251 @@ def test_venta_completa(mp):
     assert r.status_code == 201
     compra = r.json()
     assert compra["comision_plataforma"] == "500.00"
-    assert compra["qr_token"]
+    assert compra["qr_token"] is None # El código de entrega es solo de las donaciones
 
     # Nadie más puede comprar un artículo reservado
     assert comprar(otro, pub).status_code == 400
 
-    # El vendedor nunca ve el QR del comprador
-    historial = client.get("/api/transacciones/mis-transacciones", headers=vendedor).json()
-    assert historial[0]["qr_token"] is None
-
-    # Sin pago confirmado: ni escaneo ni datos de contacto
-    liberar = {"qr_token": compra["qr_token"]}
-    assert client.post("/api/transacciones/liberar", headers=vendedor, json=liberar).status_code == 400
+    # Sin la comisión pagada: ni QR de cobro ni datos de contacto
+    assert accion("qr", vendedor, compra["id"]).status_code == 400
     assert client.get(f"/api/transacciones/{compra['id']}/contacto", headers=comprador).status_code == 400
 
-    # Solo el comprador obtiene el link de pago
-    assert client.post(f"/api/transacciones/{compra['id']}/pago", headers=vendedor).status_code == 403
-    r = client.post(f"/api/transacciones/{compra['id']}/pago", headers=comprador)
+    # Solo el comprador obtiene el link de pago, y es por la comisión
+    assert accion("pago", vendedor, compra["id"]).status_code == 403
+    r = accion("pago", comprador, compra["id"])
     assert r.status_code == 200 and compra["id"] in r.json()["url_pago"]
+    assert str(mp.montos[compra["id"]]) == "500.00"
 
     pago_id = pagar(mp, compra["id"])
-    assert sql("SELECT estado_pago, id_pago_externo FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0] == ("retenido", pago_id)
+    assert sql("SELECT estado_pago, id_pago_externo FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0] == ("confirmado", pago_id)
+    assert accion("pago", comprador, compra["id"]).status_code == 400
 
-    # Una vez pagada, no se puede volver a pagar
-    assert client.post(f"/api/transacciones/{compra['id']}/pago", headers=comprador).status_code == 400
-
-    contacto = client.get(f"/api/transacciones/{compra['id']}/contacto", headers=comprador)
-    assert contacto.status_code == 200 and contacto.json()["email"].endswith("@test.com")
+    for parte in (comprador, vendedor):
+        assert client.get(f"/api/transacciones/{compra['id']}/contacto", headers=parte).json()["email"].endswith("@test.com")
     assert client.get(f"/api/transacciones/{compra['id']}/contacto", headers=otro).status_code == 403
 
-    # Solo el vendedor escanea
-    assert client.post("/api/transacciones/liberar", headers=comprador, json=liberar).status_code == 403
-    assert client.post("/api/transacciones/liberar", headers=vendedor, json=liberar).status_code == 200
-    assert estado_publicacion(pub) == "vendido"
+    # Solo el vendedor ve el QR de cobro, por el precio completo. Pedirlo de nuevo devuelve el mismo
+    assert accion("qr", comprador, compra["id"]).status_code == 403
+    qr = accion("qr", vendedor, compra["id"]).json()
+    assert accion("qr", vendedor, compra["id"]).json()["qr"] == qr["qr"]
+    orden = ultima_orden(mp)
+    assert mp.ordenes[orden]["total_amount"] == "10000.00"
 
-    # Una vez escaneado, ya no se puede cancelar
-    assert client.post(f"/api/transacciones/{compra['id']}/cancelar", headers=comprador).status_code == 400
+    # Un aviso sin pago no cierra la venta
+    assert avisar_qr(mp, orden).json()["status"] == "ignorado"
+    assert estado_de(compra) == "confirmado"
+
+    mp.ordenes[orden]["status"] = "processed"
+    assert avisar_qr(mp, orden, secreto="otro").status_code == 401
+    assert avisar_qr(mp, orden).json()["status"] == "ok"
+    assert avisar_qr(mp, orden).status_code == 200 # Los reintentos no cambian nada
+    assert estado_de(compra) == "concretado" and estado_publicacion(pub) == "vendido"
+
+    # Cerrada la venta no hay nada que cancelar, reclamar ni extender
+    assert accion("cancelar", comprador, compra["id"]).status_code == 400
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
+    assert accion("extender", comprador, compra["id"]).status_code == 400
+    assert mp.reembolsos == []
 
 
-def test_cancelacion_reembolsa_y_devuelve_el_articulo_al_catalogo(mp):
+def test_para_vender_hay_que_vincular_la_cuenta(mp):
     _, vendedor = usuario()
-    _, comprador = usuario()
     _, otro = usuario()
+    datos = {"titulo": "Buzo", "categoria": "indumentaria", "tipo": "venta", "precio": 100}
+    assert client.post("/api/publicaciones/", headers=vendedor, json=datos).status_code == 400
+
+    lugar = {"provincia": "Buenos Aires", "localidad": "Mar del Plata"}
+    assert client.post("/api/cobros/vincular", headers=vendedor, json={**lugar, "localidad": "Inexistente"}).status_code == 400
+    url = client.post("/api/cobros/vincular", headers=vendedor, json=lugar).json()["url"]
+    state = parse_qs(urlparse(url).query)["state"][0]
+
+    # El pedido es de quien lo empezó, no se puede falsificar y no sirve como sesión
+    assert client.post("/api/cobros/autorizacion", headers=otro, json={"code": "x", "state": state}).status_code == 403
+    sesion = vendedor["Authorization"].split()[1]
+    assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": sesion}).status_code == 400
+    assert client.get("/api/cobros/", headers={"Authorization": f"Bearer {state}"}).status_code == 401
+
+    assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": state}).status_code == 200
+    assert client.post("/api/publicaciones/", headers=vendedor, json=datos).status_code == 201
+    # Los tokens se guardan cifrados
+    assert all(b"token-" not in bytes(fila[0]) for fila in sql("SELECT access_token FROM cuentas_mp"))
+
+
+def test_no_se_reserva_si_el_vendedor_no_tiene_cuenta():
+    vendedor_id, vendedor = usuario()
+    _, comprador = usuario()
     pub = publicar(vendedor)
-    compra = comprar(comprador, pub).json()
-    pago_id = pagar(mp, compra["id"])
-
-    assert client.post(f"/api/transacciones/{compra['id']}/cancelar", headers=otro).status_code == 403
-
-    r = client.post(f"/api/transacciones/{compra['id']}/cancelar", headers=comprador)
-    assert r.status_code == 200 and r.json()["estado_pago"] == "reembolsado"
-    assert mp.reembolsos == [pago_id]
+    sql("DELETE FROM cuentas_mp WHERE usuario_id = %s", (vendedor_id,))
+    assert comprar(comprador, pub).status_code == 400
     assert estado_publicacion(pub) == "disponible"
 
-    # El QR de una operación cancelada ya no sirve
-    r = client.post("/api/transacciones/liberar", headers=vendedor, json={"qr_token": compra["qr_token"]})
-    assert r.status_code == 400
+
+def test_el_token_del_vendedor_se_renueva_antes_de_vencer(mp):
+    vendedor, _, _, compra, _ = reservar_y_pagar_comision(mp)
+    sql("UPDATE cuentas_mp SET token_vence = now() + interval '3 days' WHERE usuario_id = %s", (compra["vendedor_id"],))
+    assert accion("qr", vendedor, compra["id"]).status_code == 200
+    accion("qr", vendedor, compra["id"])
+    assert mp.renovaciones == 1
+
+
+def test_qr_vencido_se_genera_de_nuevo_salvo_que_ya_se_haya_pagado(mp):
+    vendedor, _, pub, compra, _ = reservar_y_pagar_comision(mp)
+    accion("qr", vendedor, compra["id"])
+    primera = ultima_orden(mp)
+    vencer_qr = lambda: sql("UPDATE transacciones_escrow SET orden_vence = now() - interval '1 hour' WHERE id = %s", (compra["id"],))  # noqa: E731
+
+    vencer_qr()
+    assert accion("qr", vendedor, compra["id"]).json()["qr"] != f"qr-{primera}"
+
+    # Se pagó el segundo y el aviso nunca llegó: al pedir otro QR se detecta y se cierra la venta
+    mp.ordenes[ultima_orden(mp)]["status"] = "processed"
+    vencer_qr()
+    assert accion("qr", vendedor, compra["id"]).json()["pagado"] is True
+    assert estado_de(compra) == "concretado" and estado_publicacion(pub) == "vendido"
+
+
+def test_el_cobro_tiene_que_ser_de_esa_operacion_y_por_ese_monto(mp):
+    vendedor, _, _, compra, _ = reservar_y_pagar_comision(mp)
+    accion("qr", vendedor, compra["id"])
+    orden = ultima_orden(mp)
+    mp.ordenes[orden] |= {"status": "processed", "total_amount": "1.00"}
+    assert avisar_qr(mp, orden).json()["status"] == "ignorado"
+    # Una orden pagada de otra venta no cierra esta, aunque el cuerpo del aviso diga que sí
+    mp.ordenes[orden] |= {"total_amount": "10000.00", "external_reference": f"{uuid4()}_abc"}
+    assert avisar_qr(mp, orden, referencia=f"{compra['id']}_abc").json()["status"] == "ignorado"
+    assert avisar_qr(mp, orden, referencia="cualquier-cosa").json()["status"] == "ignorado"
+    assert estado_de(compra) == "confirmado"
+
+
+def test_la_comision_se_devuelve_solo_si_cancela_el_vendedor(mp):
+    _, otro = usuario()
+
+    # Cancela el comprador: la pierde y el artículo vuelve al catálogo
+    _, comprador, pub, compra, _ = reservar_y_pagar_comision(mp)
+    assert accion("cancelar", otro, compra["id"]).status_code == 403
+    assert accion("cancelar", comprador, compra["id"]).json()["estado_pago"] == "cancelado"
+    assert mp.reembolsos == [] and estado_publicacion(pub) == "disponible"
+    # Se arrepintió: no puede reclamar
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
+
+    # Cancela el vendedor: se devuelve
+    vendedor, _, pub, compra, pago_id = reservar_y_pagar_comision(mp)
+    mp.falla_devolver = True # Si Mercado Pago la rechaza, no cambia nada
+    assert accion("cancelar", vendedor, compra["id"]).status_code == 502
+    assert estado_de(compra) == "confirmado" and estado_publicacion(pub) == "reservado"
+    mp.falla_devolver = False
+    assert accion("cancelar", vendedor, compra["id"]).json()["estado_pago"] == "reembolsado"
+    assert mp.reembolsos == [pago_id] and estado_publicacion(pub) == "disponible"
+
+
+def test_no_se_cancela_con_un_pago_de_qr_en_curso(mp):
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    accion("qr", vendedor, compra["id"])
+    orden = ultima_orden(mp)
+    mp.ordenes[orden]["status"] = "processed" # Pagó y el aviso todavía no llegó
+    for nombre, quien, datos in (("cancelar", vendedor, None), ("cancelar", comprador, None),
+                                 ("no-vino", vendedor, None), ("reclamo", comprador, RECLAMO)):
+        assert accion(nombre, quien, compra["id"], datos).status_code == 409
+    assert estado_de(compra) == "confirmado" and mp.reembolsos == []
+
+    # Con el QR sin pagar, cancelar lo anula
+    vendedor, _, _, compra, _ = reservar_y_pagar_comision(mp)
+    accion("qr", vendedor, compra["id"])
+    assert accion("cancelar", vendedor, compra["id"]).status_code == 200
+    assert mp.ordenes[ultima_orden(mp)]["status"] == "canceled"
+
+
+def test_extender_una_sola_vez(mp):
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    dias = lambda: sql("SELECT round(extract(epoch FROM vence_el - now()) / 86400) FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0]  # noqa: E731
+    assert dias() == 7
+    _, otro = usuario()
+    assert accion("extender", otro, compra["id"]).status_code == 403
+    assert accion("extender", comprador, compra["id"]).status_code == 200
+    assert dias() == 14
+    assert accion("extender", vendedor, compra["id"]).status_code == 400
+
+
+def test_no_vino_y_reclamo_dentro_de_las_48_horas(mp):
+    vendedor, comprador, pub, compra, _ = reservar_y_pagar_comision(mp)
+    assert accion("no-vino", comprador, compra["id"]).status_code == 403
+    assert accion("no-vino", vendedor, compra["id"]).status_code == 200
+    assert estado_de(compra) == "no_vino" and estado_publicacion(pub) == "disponible" and mp.reembolsos == []
+
+    ver = lambda: client.get("/api/transacciones/mis-transacciones", headers=comprador).json()[0]  # noqa: E731
+    assert ver()["puede_reclamar"] is True
+    sql("UPDATE transacciones_escrow SET fecha_cierre = now() - interval '49 hours' WHERE id = %s", (compra["id"],))
+    assert ver()["puede_reclamar"] is False
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
+
+    # En plazo se puede, y el artículo que ya volvió al catálogo no se toca
+    sql("UPDATE transacciones_escrow SET fecha_cierre = now() - interval '47 hours' WHERE id = %s", (compra["id"],))
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 201
+    assert estado_publicacion(pub) == "disponible"
+
+
+def test_reclamo_que_el_vendedor_confirma(mp):
+    vendedor, comprador, pub, compra, pago_id = reservar_y_pagar_comision(mp)
+    assert accion("reclamo", vendedor, compra["id"], RECLAMO).status_code == 403
+    assert accion("reclamo", comprador, compra["id"], {**RECLAMO, "detalle": "corto"}).status_code == 422
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 201
+    assert estado_de(compra) == "en_reclamo" and estado_publicacion(pub) == "pausada"
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
+    assert accion("qr", vendedor, compra["id"]).status_code == 400
+
+    assert accion("reclamo/responder", comprador, compra["id"], {"confirma": True}).status_code == 403
+    assert accion("reclamo/responder", vendedor, compra["id"], {"confirma": True}).status_code == 200
+    assert estado_de(compra) == "reembolsado" and mp.reembolsos == [pago_id]
+
+    # El vendedor decide si vuelve a publicar
+    _, otro = usuario()
+    assert client.put(f"/api/publicaciones/{pub}/republicar", headers=otro).status_code == 403
+    assert client.put(f"/api/publicaciones/{pub}/republicar", headers=vendedor).status_code == 200
+    assert estado_publicacion(pub) == "disponible"
+    assert client.put(f"/api/publicaciones/{pub}/republicar", headers=vendedor).status_code == 400
+
+
+def test_reclamo_que_decide_el_administrador(mp):
+    _, admin = usuario(admin=True)
+    en_panel = lambda: [r for r in client.get("/api/reclamos/", headers=admin).json() if r["detalle"] == detalle]  # noqa: E731
+
+    # El vendedor lo niega: decide el administrador, y no devuelve
+    detalle = f"Detalle {uuid4()}"
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    accion("reclamo", comprador, compra["id"], {**RECLAMO, "detalle": detalle})
+    assert en_panel() == [] # El vendedor todavía está en plazo
+    reclamo_id = sql("SELECT id::text FROM reclamos WHERE transaccion_id = %s", (compra["id"],))[0][0]
+    resolver = lambda quien, devolver: client.post(f"/api/reclamos/{reclamo_id}/resolver", headers=quien, json={"devolver": devolver})  # noqa: E731
+    assert resolver(admin, True).status_code == 400
+    assert accion("reclamo/responder", vendedor, compra["id"], {"confirma": False}).status_code == 422
+    negar = {"confirma": False, "respuesta": "El buzo estaba en perfecto estado."}
+    assert accion("reclamo/responder", vendedor, compra["id"], negar).status_code == 200
+    assert accion("reclamo/responder", vendedor, compra["id"], {"confirma": True}).status_code == 400
+    assert en_panel()[0]["respuesta"] == negar["respuesta"]
+    assert client.get("/api/reclamos/", headers=comprador).status_code == 403
+    assert resolver(comprador, True).status_code == 403
+    assert resolver(admin, False).status_code == 200
+    assert estado_de(compra) == "cancelado" and mp.reembolsos == [] and en_panel() == []
+    assert resolver(admin, True).status_code == 404 # Ya resuelto
+
+    # El vendedor no responde en 48 horas: le toca al administrador, y devuelve
+    detalle = f"Detalle {uuid4()}"
+    _, comprador, _, compra, pago_id = reservar_y_pagar_comision(mp)
+    accion("reclamo", comprador, compra["id"], {**RECLAMO, "detalle": detalle})
+    sql("UPDATE reclamos SET fecha_creacion = now() - interval '49 hours' WHERE transaccion_id = %s", (compra["id"],))
+    reclamo_id = en_panel()[0]["id"]
+    assert resolver(admin, True).status_code == 200
+    assert estado_de(compra) == "reembolsado" and mp.reembolsos == [pago_id]
+
+    # Nadie resuelve un reclamo de su propia operación
+    _, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    accion("reclamo", comprador, compra["id"], RECLAMO)
+    sql("UPDATE reclamos SET fecha_creacion = now() - interval '49 hours' WHERE transaccion_id = %s", (compra["id"],))
+    reclamo_id = sql("SELECT id::text FROM reclamos WHERE transaccion_id = %s", (compra["id"],))[0][0]
+    sql("UPDATE usuarios SET rol = 'admin' WHERE id = %s", (compra["comprador_id"],))
+    email = sql("SELECT email FROM usuarios WHERE id = %s", (compra["comprador_id"],))[0][0]
+    token = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"}).json()["access_token"]
+    assert resolver({"Authorization": f"Bearer {token}"}, True).status_code == 403
 
 
 def test_donacion_sin_pago():
@@ -209,10 +481,13 @@ def test_donacion_sin_pago():
     pub = publicar(donante, tipo="donacion", precio=0)
 
     compra = comprar(receptor, pub).json()
-    assert compra["comision_plataforma"] == "0.00"
+    assert compra["comision_plataforma"] == "0.00" and compra["qr_token"]
+    # Quien dona nunca ve el código de entrega
+    assert client.get("/api/transacciones/mis-transacciones", headers=donante).json()[0]["qr_token"] is None
+    assert client.post("/api/transacciones/entregar", headers=receptor, json={"qr_token": compra["qr_token"]}).status_code == 403
     assert client.get(f"/api/transacciones/{compra['id']}/contacto", headers=receptor).status_code == 200
 
-    r = client.post("/api/transacciones/liberar", headers=donante, json={"qr_token": compra["qr_token"]})
+    r = client.post("/api/transacciones/entregar", headers=donante, json={"qr_token": compra["qr_token"]})
     assert r.status_code == 200
     assert estado_publicacion(pub) == "vendido"
 
@@ -235,7 +510,7 @@ def test_webhook_rechaza_firmas_falsas_y_es_idempotente(mp, monkeypatch):
     # Mercado Pago reintenta: el mismo aviso dos veces no cambia nada la segunda vez
     assert avisar_pago("555").status_code == 200
     assert avisar_pago("555").status_code == 200
-    assert sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0] == "retenido"
+    assert sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0] == "confirmado"
 
 
 def test_pago_tardio_de_una_reserva_vencida_se_devuelve(mp):
@@ -249,39 +524,59 @@ def test_pago_tardio_de_una_reserva_vencida_se_devuelve(mp):
     assert sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0] == "reembolsado"
 
 
+def test_pagar_dos_veces_la_comision_devuelve_la_segunda(mp):
+    _, comprador, _, compra, primero = reservar_y_pagar_comision(mp)
+    segundo = pagar(mp, compra["id"])
+    assert mp.reembolsos == [segundo]
+    # Cancelada por el comprador, un reintento del primer aviso no le devuelve la comisión
+    accion("cancelar", comprador, compra["id"])
+    assert avisar_pago(primero).status_code == 200
+    assert mp.reembolsos == [segundo] and estado_de(compra) == "cancelado"
+
+
 def test_vencimientos(mp):
     _, vendedor = usuario()
     _, comprador = usuario()
 
-    # Venta pagada sin encuentro después de 8 días: se reembolsa
+    vencer = lambda t: sql("UPDATE transacciones_escrow SET vence_el = now() - interval '1 minute' WHERE id = %s", (t["id"],))  # noqa: E731
+
+    # Venta con la comisión pagada y el plazo vencido: no se devuelve y el artículo queda en pausa
     pub_pagada = publicar(vendedor)
     pagada = comprar(comprador, pub_pagada).json()
-    pago_id = pagar(mp, pagada["id"])
-    sql("UPDATE transacciones_escrow SET fecha_creacion = now() - interval '8 days' WHERE id = %s", (pagada["id"],))
+    pagar(mp, pagada["id"])
+    vencer(pagada)
 
-    # Venta reservada sin pagar después de 25 horas: se cancela
+    # Con un QR recién mostrado se espera: pueden estar pagando en este momento
+    en_encuentro = comprar(comprador, publicar(vendedor)).json()
+    pagar(mp, en_encuentro["id"])
+    accion("qr", vendedor, en_encuentro["id"])
+    vencer(en_encuentro)
+
+    # Venta reservada con la comisión sin pagar: se cancela
     pub_impaga = publicar(vendedor)
     impaga = comprar(comprador, pub_impaga).json()
-    sql("UPDATE transacciones_escrow SET fecha_creacion = now() - interval '25 hours' WHERE id = %s", (impaga["id"],))
+    vencer(impaga)
 
-    # Donación de hace 25 horas: todavía está dentro del plazo de encuentro
+    # Donación dentro del plazo
     donacion = comprar(comprador, publicar(vendedor, tipo="donacion", precio=0)).json()
-    sql("UPDATE transacciones_escrow SET fecha_creacion = now() - interval '25 hours' WHERE id = %s", (donacion["id"],))
+    assert sql("SELECT round(extract(epoch FROM vence_el - now()) / 3600) FROM transacciones_escrow WHERE id = %s", (donacion["id"],))[0][0] == 96
 
-    # Donación de hace 5 días: vencida (las donaciones tienen 4 días, no 7)
+    # Donación vencida
     donacion_vieja = comprar(comprador, publicar(vendedor, tipo="donacion", precio=0)).json()
-    sql("UPDATE transacciones_escrow SET fecha_creacion = now() - interval '5 days' WHERE id = %s", (donacion_vieja["id"],))
+    vencer(donacion_vieja)
 
     # Solo el cron de Vercel puede ejecutarlo
     assert client.get("/api/transacciones/vencer", headers=comprador).status_code == 403
 
     assert client.get("/api/transacciones/vencer", headers=CRON).status_code == 200
     estado = lambda t: sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (t["id"],))[0][0]  # noqa: E731
-    assert estado(pagada) == "reembolsado" and pago_id in mp.reembolsos
+    assert estado(pagada) == "vencido" and mp.reembolsos == []
+    assert estado(en_encuentro) == "confirmado"
     assert estado(impaga) == "cancelado"
     assert estado(donacion) == "pendiente"
     assert estado(donacion_vieja) == "cancelado"
-    assert estado_publicacion(pub_pagada) == estado_publicacion(pub_impaga) == "disponible"
+    assert estado_publicacion(pub_pagada) == "pausada" and estado_publicacion(pub_impaga) == "disponible"
+    assert accion("reclamo", comprador, pagada["id"], RECLAMO).status_code == 201
 
 
 def test_catalogo_filtros_y_baja():

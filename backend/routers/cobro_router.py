@@ -70,8 +70,13 @@ def terminar_vinculacion(datos: Autorizacion, usuario_actual: dict = Depends(get
     with cursor_db("Error al guardar la cuenta") as cursor:
         try:
             token = pagos.pedir_token(code=datos.code)
+            # El QR no acepta credenciales de prueba: para no mover plata real, se vinculan solo usuarios de prueba
+            if os.getenv("MP_QR_PRUEBA") and not pagos.es_cuenta_de_prueba(token["access_token"]):
+                raise HTTPException(status_code=400, detail="Por ahora solo se pueden vincular cuentas de prueba de Mercado Pago.")
             centro = pagos.ubicar(pedido["provincia"], pedido["localidad"])
             caja_id = pagos.crear_caja(token["access_token"], token["user_id"], pedido["provincia"], pedido["localidad"], centro)
+        except HTTPException:
+            raise
         except Exception:
             raise error_interno("Mercado Pago no pudo vincular la cuenta. Probá de nuevo.", 502)
         cuentas.guardar(cursor, usuario_actual["id"], token, caja_id)

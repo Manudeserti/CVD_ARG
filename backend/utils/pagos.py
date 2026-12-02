@@ -107,13 +107,17 @@ def pedir_token(**datos) -> dict:
     cuerpo = {"client_id": os.environ["MP_QR_CLIENT_ID"], "client_secret": os.environ["MP_QR_CLIENT_SECRET"], **datos}
     if "code" in datos:
         cuerpo |= {"grant_type": "authorization_code", "redirect_uri": _url_vuelta()}
-        if os.getenv("MP_QR_PRUEBA"):
-            cuerpo["test_token"] = "true"
     else:
         cuerpo["grant_type"] = "refresh_token"
     respuesta = httpx.post(f"{API_MP}/oauth/token", json=cuerpo, timeout=15)
     _verificar(respuesta)
     return respuesta.json()
+
+
+def es_cuenta_de_prueba(token: str) -> bool:
+    respuesta = httpx.get(f"{API_MP}/users/me", headers=_headers(token=token), timeout=15)
+    _verificar(respuesta)
+    return "test_user" in (respuesta.json().get("tags") or [])
 
 
 def ubicar(provincia: str, localidad: str) -> dict | None:

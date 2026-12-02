@@ -1,8 +1,8 @@
 # 004 · Comisión por adelantado y pago en el encuentro
 
-**Fecha:** 02/12/2026 · **Estado:** Definida por el autor · implementada en la rama `comision-adelantada`, sin desplegar
+**Fecha:** 02/12/2026 · **Estado:** Definida por el autor · publicada el 02/12/2026
 
-> Hasta que se publique este cambio, la versión en línea sigue la decisión [002](002-retencion-de-fondos.md). Los requerimientos, los casos de uso y las pruebas todavía describen la retención.
+> Reemplaza a la decisión [002](002-retencion-de-fondos.md). Los requerimientos, los casos de uso y las pruebas todavía describen la retención.
 
 ## Contexto
 
@@ -86,7 +86,7 @@ Los vencimientos se revisan una vez por día, así que pueden aplicarse hasta un
 
 - Las partes pueden ponerse de acuerdo: pagan en efectivo y el vendedor cancela o confirma el reclamo. Solo se evitaría no devolviendo nunca, y eso castigaría al comprador cuando falla el vendedor.
 - Al vendedor que falta no le cuesta dinero.
-- Mercado Pago le descuenta al vendedor. En el cobro real de $ 100 se acreditaron $ 96,03: $ 0,97 de cargo de Mercado Pago y $ 3,00 de retención de Ingresos Brutos (SIRTAC, cuenta no inscripta en Buenos Aires). Puede variar según el vendedor.
+- Mercado Pago le descuenta al vendedor. En dos cobros reales de $ 100 se acreditaron $ 96,03 (pagado con dinero en cuenta) y $ 89,39 (con tarjeta de crédito). En los dos hubo $ 3,00 de retención de Ingresos Brutos (SIRTAC, cuenta no inscripta en Buenos Aires); el resto es el cargo de Mercado Pago: $ 0,97 y $ 7,61. No se encontró cómo excluir la tarjeta al crear el QR.
 - Alguien tiene que revisar los reclamos.
 - En las compras a distancia hay un derecho de arrepentimiento de 10 días, y estas reglas no prevén devolver la comisión por arrepentirse. Hay que resolverlo antes de operar con público real. Es un relevamiento general, no asesoramiento legal.
 
@@ -94,11 +94,22 @@ Los vencimientos se revisan una vez por día, así que pueden aplicarse hasta un
 
 - Cómo se formaliza el cambio: la retención figura en el objetivo del protocolo.
 - Qué ubicación cargar en la sucursal que exige el QR presencial. Se propone el centro de la localidad del vendedor, sin su domicilio. Falta consultar a Mercado Pago; en el prototipo se usan cuentas de prueba.
-- Vincular la cuenta de un vendedor y recibir los avisos de Mercado Pago. El QR ya se pagó el 02/12/2026, con cuentas de prueba y con $ 100 reales.
 
 ## Prueba realizada
 
-El 02/12/2026 se generó un link de pago con la cuenta de prueba y se dibujó como QR. El autor lo leyó con la cámara del celular y con el lector de la aplicación de Mercado Pago, y funcionó en los dos casos. No se hizo el pago. El link era de la cuenta de prueba de la plataforma: falta probarlo con la cuenta vinculada de un vendedor.
+El 02/12/2026 se generó un link de pago con la cuenta de prueba y se dibujó como QR. El autor lo leyó con la cámara del celular y con el lector de la aplicación de Mercado Pago, y funcionó en los dos casos. No se hizo el pago.
+
+El mismo día se probó el QR presencial (plan A):
+
+| Prueba | Resultado |
+|---|---|
+| QR de $ 1.000 con cuentas de prueba, desde la computadora del autor | Pagado; la venta se cerró |
+| QR de $ 100 reales, desde la computadora del autor | Pagado; la venta se cerró |
+| Página publicada: vincular una cuenta real, cobrar $ 100 y recibir el aviso de Mercado Pago | Pagado; la venta se cerró sola |
+| Página publicada: comisión con cuentas de prueba | Pagada; no ofrece Rapipago ni Pago Fácil |
+| Página publicada: QR con un vendedor de prueba vinculado | Mercado Pago no creó la orden (`merchant_order_creation_error`). La causa no está confirmada: se sospecha de combinar una aplicación de una cuenta real con un vendedor de prueba |
+
+Con esto, el plan B no hace falta.
 
 ## Consecuencias
 

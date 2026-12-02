@@ -90,9 +90,9 @@ Prueba de navegador del recorrido completo: necesita Chrome, la base de prueba d
 3. Cargar `VITE_API_URL` con la URL del backend, sin barra final, y desplegar.
 4. En el proyecto del backend, cargar `FRONTEND_URL` con la URL del frontend, sin barra final, y volver a desplegar. Habilita CORS y la vuelta desde Mercado Pago.
 
-## Mercado Pago: QR de cobro (sin probar contra Mercado Pago)
+## Mercado Pago: QR de cobro
 
-Solo para la rama `comision-adelantada` ([decisión 004](../decisiones/004-comision-por-adelantado.md)).
+Las reglas y las pruebas están en la [decisión 004](../decisiones/004-comision-por-adelantado.md). Con un vendedor de prueba vinculado, Mercado Pago no crea el QR: se probó con una cuenta real.
 
 1. Si la base ya existía, ejecutar una sola vez `backend/database/migraciones/2026-12-comision-adelantada.sql`.
 2. Crear una aplicación `CVD_ARG_QR` (producto: Código QR) y cargar las variables `MP_QR_*` y `CLAVE_CIFRADO`.

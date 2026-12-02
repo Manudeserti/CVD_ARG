@@ -17,10 +17,9 @@ function Marco({ titulo, motivo, children }: { titulo: string; motivo?: string; 
   )
 }
 
-export function Ingresar() {
+/** Formulario de ingreso. Lo usan la pantalla /ingresar y la bienvenida; cada una decide adónde ir al terminar. */
+export function FormIngresar({ alTerminar }: { alTerminar: () => void }) {
   const { ingresar } = useSesion()
-  const navegar = useNavigate()
-  const vuelta = useLocation().state as Vuelta
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -32,30 +31,27 @@ export function Ingresar() {
     setError('')
     try {
       await ingresar(email, password)
-      navegar(vuelta?.desde ?? '/', { replace: true })
+      alTerminar()
     } catch (err) {
       setError(mensajeDe(err))
       setEnviando(false)
     }
   }
 
+  // data-piezas: la bienvenida anima cada campo por separado al cambiar de panel
   return (
-    <Marco titulo="Ingresar" motivo={vuelta?.motivo}>
-      <form onSubmit={enviar} className="flex flex-col gap-3">
-        <label className={claseEtiqueta}>Correo<input className={claseCampo} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-        <label className={claseEtiqueta}>Contraseña<input className={claseCampo} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-        <Mensaje>{error}</Mensaje>
-        <button className={claseBoton} disabled={enviando}>Ingresar</button>
-      </form>
-      <p className="text-center text-sm">¿No tenés cuenta? <Link to="/registro" state={vuelta} className="font-semibold underline">Registrate</Link></p>
-    </Marco>
+    <form onSubmit={enviar} data-piezas className="flex flex-col gap-3">
+      <label className={claseEtiqueta}>Correo<input className={claseCampo} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+      <label className={claseEtiqueta}>Contraseña<input className={claseCampo} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+      <Mensaje>{error}</Mensaje>
+      <button className={claseBoton} disabled={enviando}>Ingresar</button>
+    </form>
   )
 }
 
-export function Registro() {
+/** Formulario de registro: crea la cuenta e inicia la sesión. */
+export function FormRegistro({ alTerminar }: { alTerminar: () => void }) {
   const { ingresar } = useSesion()
-  const navegar = useNavigate()
-  const vuelta = useLocation().state as Vuelta
   const [datos, setDatos] = useState({ nombre: '', apellido: '', email: '', telefono: '', password: '' })
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -73,7 +69,7 @@ export function Registro() {
     try {
       await api('/api/usuarios/', 'POST', { ...datos, telefono: datos.telefono || null })
       await ingresar(datos.email, datos.password)
-      navegar(vuelta?.desde ?? '/', { replace: true })
+      alTerminar()
     } catch (err) {
       setError(mensajeDe(err))
       setEnviando(false)
@@ -81,18 +77,37 @@ export function Registro() {
   }
 
   return (
+    <form onSubmit={enviar} data-piezas className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-2.5">
+        <label className={claseEtiqueta}>Nombre<input {...campo('nombre')} autoComplete="given-name" required minLength={2} /></label>
+        <label className={claseEtiqueta}>Apellido<input {...campo('apellido')} autoComplete="family-name" required minLength={2} /></label>
+      </div>
+      <label className={claseEtiqueta}>Correo<input {...campo('email')} type="email" autoComplete="email" required /></label>
+      <label className={claseEtiqueta}>Teléfono (opcional)<input {...campo('telefono')} type="tel" autoComplete="tel" maxLength={20} /></label>
+      <label className={claseEtiqueta}>Contraseña (8 caracteres o más)<input {...campo('password')} type="password" autoComplete="new-password" required minLength={8} /></label>
+      <Mensaje>{error}</Mensaje>
+      <button className={claseBoton} disabled={enviando}>Crear cuenta</button>
+    </form>
+  )
+}
+
+export function Ingresar() {
+  const navegar = useNavigate()
+  const vuelta = useLocation().state as Vuelta
+  return (
+    <Marco titulo="Ingresar" motivo={vuelta?.motivo}>
+      <FormIngresar alTerminar={() => navegar(vuelta?.desde ?? '/', { replace: true })} />
+      <p className="text-center text-sm">¿No tenés cuenta? <Link to="/registro" state={vuelta} className="font-semibold underline">Registrate</Link></p>
+    </Marco>
+  )
+}
+
+export function Registro() {
+  const navegar = useNavigate()
+  const vuelta = useLocation().state as Vuelta
+  return (
     <Marco titulo="Crear cuenta" motivo={vuelta?.motivo}>
-      <form onSubmit={enviar} className="flex flex-col gap-3">
-        <div className="grid grid-cols-2 gap-2.5">
-          <label className={claseEtiqueta}>Nombre<input {...campo('nombre')} autoComplete="given-name" required minLength={2} /></label>
-          <label className={claseEtiqueta}>Apellido<input {...campo('apellido')} autoComplete="family-name" required minLength={2} /></label>
-        </div>
-        <label className={claseEtiqueta}>Correo<input {...campo('email')} type="email" autoComplete="email" required /></label>
-        <label className={claseEtiqueta}>Teléfono (opcional)<input {...campo('telefono')} type="tel" autoComplete="tel" maxLength={20} /></label>
-        <label className={claseEtiqueta}>Contraseña (8 caracteres o más)<input {...campo('password')} type="password" autoComplete="new-password" required minLength={8} /></label>
-        <Mensaje>{error}</Mensaje>
-        <button className={claseBoton} disabled={enviando}>Crear cuenta</button>
-      </form>
+      <FormRegistro alTerminar={() => navegar(vuelta?.desde ?? '/', { replace: true })} />
       <p className="text-center text-sm">¿Ya tenés cuenta? <Link to="/ingresar" state={vuelta} className="font-semibold underline">Ingresá</Link></p>
     </Marco>
   )

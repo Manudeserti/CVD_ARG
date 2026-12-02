@@ -107,9 +107,9 @@ Las reglas y las pruebas están en la [decisión 004](../decisiones/004-comision
 
 ### Compra de prueba
 
-1. Con la API, registrar un vendedor y un comprador, publicar un artículo, reservarlo y pedir `POST /api/transacciones/{id}/pago`.
+1. Con la API, registrar un vendedor y un comprador, vincular la cuenta de Mercado Pago del vendedor en `/cobros`, publicar un artículo, reservarlo y pedir `POST /api/transacciones/{id}/pago`.
 2. Abrir el `url_pago` en una **ventana de incógnito** e iniciar sesión con la cuenta compradora de prueba.
 3. Pagar con la tarjeta de prueba Mastercard `5031 7557 3453 0604`, vencimiento `11/30`, CVV `123`, titular `APRO` (aprueba el pago), DNI `12345678`.
-4. La operación pasa a `retenido` cuando llega el webhook.
+4. La operación pasa a `confirmado` cuando llega el webhook.
 
 Limitación: el entorno de pruebas rechaza las devoluciones (`401 · Unauthorized use of live credentials`), así que cancelar una operación pagada da 502 y la deja como estaba. Detalle en el capítulo 04 de la memoria.

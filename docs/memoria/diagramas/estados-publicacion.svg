@@ -1,37 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
 <defs><marker id="flecha" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.2"/></marker></defs>
-<rect width="1100" height="480" fill="#fff"/>
-<circle cx="50" cy="200" r="7" fill="#111"/><rect x="180" y="40" width="520" height="330" rx="18" fill="none" stroke="#111" stroke-width="1.2"/><text x="196" y="62" font-weight="700">SinReserva</text>
-<rect x="230" y="180" width="160" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="310.0" y="204.0" text-anchor="middle">PendienteDeColegio</text>
-<rect x="230" y="300" width="160" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="310.0" y="324.0" text-anchor="middle">Borrador</text>
+<rect width="1160" height="560" fill="#fff"/>
+<circle cx="50" cy="210" r="7" fill="#111"/><rect x="180" y="40" width="520" height="380" rx="18" fill="none" stroke="#111" stroke-width="1.2"/><text x="194" y="61" font-weight="700">SinReserva</text>
+<rect x="230" y="190" width="160" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="310.0" y="214.0" text-anchor="middle">PendienteDeColegio</text>
+<rect x="230" y="320" width="160" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="310.0" y="344.0" text-anchor="middle">Borrador</text>
 <rect x="510" y="80" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="580.0" y="104.0" text-anchor="middle">Disponible</text>
-<rect x="770" y="80" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="840.0" y="104.0" text-anchor="middle">Reservado</text>
-<rect x="770" y="220" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="840.0" y="244.0" text-anchor="middle">Vendido</text>
-<rect x="370" y="420" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="440.0" y="444.0" text-anchor="middle">Baja</text>
-<path d="M57 200H229" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="172" y="180" text-anchor="end">publicar</text>
-<text x="172" y="193" text-anchor="end">[colegio nuevo]</text>
-<path d="M50 193V100H509" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<rect x="510" y="320" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="580.0" y="344.0" text-anchor="middle">Pausada</text>
+<rect x="850" y="80" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="920.0" y="104.0" text-anchor="middle">Reservado</text>
+<rect x="850" y="440" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="920.0" y="464.0" text-anchor="middle">Vendido</text>
+<rect x="370" y="500" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="440.0" y="524.0" text-anchor="middle">Baja</text>
+<path d="M57 210H229" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="172" y="190" text-anchor="end">publicar</text>
+<text x="172" y="203" text-anchor="end">[colegio nuevo]</text>
+<path d="M50 203V100H509" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
 <text x="330" y="93" text-anchor="middle">publicar [colegio en la lista]</text>
-<path d="M390 190L529 121" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="440" y="192" text-anchor="start">resolverSolicitud</text>
-<text x="440" y="206" text-anchor="start">[aceptada o duplicada]</text>
-<path d="M310 220V299" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="318" y="265" text-anchor="start">resolverSolicitud [rechazada]</text>
-<path d="M390 320H580V121" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="470" y="313" text-anchor="middle">elegirColegio</text>
-<path d="M650 95H769" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="710" y="88" text-anchor="middle">reservar</text>
-<path d="M770 110H651" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="710" y="128" text-anchor="middle">cancelar</text>
-<path d="M840 120V219" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="850" y="175" text-anchor="start">confirmarEntrega</text>
-<path d="M440 370V419" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="450" y="400" text-anchor="start">darDeBaja</text>
+<path d="M390 200L529 121" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="398" y="152" text-anchor="end">resolverSolicitud</text>
+<text x="398" y="166" text-anchor="end">[aceptada o duplicada]</text>
+<path d="M310 230V319" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="302" y="270" text-anchor="end">resolverSolicitud</text>
+<text x="302" y="284" text-anchor="end">[rechazada]</text>
+<path d="M390 340H440V240H560V121" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="448" y="233" text-anchor="start">elegirColegio</text>
+<path d="M620 320V121" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="612" y="285" text-anchor="end">volverAPublicar</text>
+<path d="M650 90H849" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="772" y="83" text-anchor="middle">reservar</text>
+<path d="M850 110H651" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="720" y="126" text-anchor="start">cancelar, avisarNoVino,</text>
+<text x="720" y="140" text-anchor="start">vencerPlazo</text>
+<text x="720" y="154" text-anchor="start">[comisión sin pagar]</text>
+<path d="M870 120V340H651" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="720" y="300" text-anchor="start">reclamar,</text>
+<text x="720" y="314" text-anchor="start">vencerPlazo</text>
+<text x="720" y="328" text-anchor="start">[comisión pagada]</text>
+<path d="M950 120V439" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="958" y="270" text-anchor="start">precioPagado,</text>
+<text x="958" y="284" text-anchor="start">confirmarEntrega [donación]</text>
+<path d="M440 420V499" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="450" y="470" text-anchor="start">darDeBaja</text>
 </svg>

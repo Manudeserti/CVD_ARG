@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
-<rect width="1100" height="670" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<rect width="1100" height="900" fill="#fff"/>
 <rect x="40" y="40" width="250" height="208" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M40 80H290" stroke="#111"/>
 <text x="165.0" y="56" text-anchor="middle" font-size="11">«Table»</text>
@@ -40,7 +40,7 @@
 <text x="838" y="132" font-size="11.5">ciudad : varchar(100)</text>
 <text x="838" y="148" font-size="11.5">provincia : varchar(100)</text>
 <text x="838" y="164" font-size="11.5">fecha_creacion : timestamptz</text>
-<rect x="420" y="380" width="260" height="224" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="420" y="380" width="260" height="304" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M420 420H680" stroke="#111"/>
 <text x="550.0" y="396" text-anchor="middle" font-size="11">«Table»</text>
 <text x="550.0" y="412" text-anchor="middle" font-weight="700">transacciones_escrow</text>
@@ -54,7 +54,12 @@
 <text x="428" y="552" font-size="11.5">estado_pago : varchar(20)</text>
 <text x="428" y="568" font-size="11.5">qr_token : uuid</text>
 <text x="428" y="584" font-size="11.5">fecha_creacion : timestamptz</text>
-<text x="428" y="600" font-size="11.5">fecha_liberacion : timestamptz</text>
+<text x="428" y="600" font-size="11.5">fecha_cierre : timestamptz</text>
+<text x="428" y="616" font-size="11.5">vence_el : timestamptz</text>
+<text x="428" y="632" font-size="11.5">extendida : boolean</text>
+<text x="428" y="648" font-size="11.5">orden_id : text</text>
+<text x="428" y="664" font-size="11.5">orden_qr : text</text>
+<text x="428" y="680" font-size="11.5">orden_vence : timestamptz</text>
 <rect x="830" y="380" width="230" height="176" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M830 420H1060" stroke="#111"/>
 <text x="945.0" y="396" text-anchor="middle" font-size="11">«Table»</text>
@@ -67,6 +72,29 @@
 <text x="838" y="520" font-size="11.5">provincia : varchar(100)</text>
 <text x="838" y="536" font-size="11.5">estado : varchar(20)</text>
 <text x="838" y="552" font-size="11.5">fecha_creacion : timestamptz</text>
+<rect x="40" y="715" width="250" height="144" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<path d="M40 755H290" stroke="#111"/>
+<text x="165.0" y="731" text-anchor="middle" font-size="11">«Table»</text>
+<text x="165.0" y="747" text-anchor="middle" font-weight="700">cuentas_mp</text>
+<text x="48" y="775" font-size="11.5">«PK» «FK» usuario_id : uuid</text>
+<text x="48" y="791" font-size="11.5">access_token : bytea</text>
+<text x="48" y="807" font-size="11.5">refresh_token : bytea</text>
+<text x="48" y="823" font-size="11.5">token_vence : timestamptz</text>
+<text x="48" y="839" font-size="11.5">caja_id : varchar(40)</text>
+<text x="48" y="855" font-size="11.5">fecha_vinculacion : timestamptz</text>
+<rect x="830" y="655" width="230" height="192" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<path d="M830 695H1060" stroke="#111"/>
+<text x="945.0" y="671" text-anchor="middle" font-size="11">«Table»</text>
+<text x="945.0" y="687" text-anchor="middle" font-weight="700">reclamos</text>
+<text x="838" y="715" font-size="11.5">«PK» id : uuid</text>
+<text x="838" y="731" font-size="11.5">«FK» transaccion_id : uuid</text>
+<text x="838" y="747" font-size="11.5">motivo : varchar(20)</text>
+<text x="838" y="763" font-size="11.5">detalle : text</text>
+<text x="838" y="779" font-size="11.5">respuesta : text</text>
+<text x="838" y="795" font-size="11.5">devuelta : boolean</text>
+<text x="838" y="811" font-size="11.5">fecha_creacion : timestamptz</text>
+<text x="838" y="827" font-size="11.5">fecha_respuesta : timestamptz</text>
+<text x="838" y="843" font-size="11.5">fecha_resolucion : timestamptz</text>
 <path d="M290 100H420" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="300" y="94">1</text>
 <text x="300" y="114" font-style="italic">vendedor</text>
@@ -88,14 +116,22 @@
 <path d="M680 270H760V420H830" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="690" y="262">1</text>
 <text x="802" y="414">0..1</text>
-<path d="M60 248V640H940V556" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M60 248V700H780V585H940V556" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="70" y="264">1</text>
-<text x="66" y="296" font-style="italic">solicitante</text>
+<text x="0" y="296" font-style="italic">solicitante</text>
 <text x="946" y="572">0..*</text>
+<path d="M90 248V715" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="96" y="264">1</text>
+<text x="96" y="709">0..1</text>
+<path d="M680 630H740V760H830" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="700" y="624">1</text>
+<text x="802" y="754">0..1</text>
 <path d="M290 100L298 95L306 100L298 105Z" fill="#111" stroke="#111"/>
 <path d="M680 270L688 265L696 270L688 275Z" fill="#111" stroke="#111"/>
 <path d="M550 296L555 304L550 312L545 304Z" fill="#111" stroke="#111"/>
 <path d="M120 248L125 256L120 264L115 256Z" fill="#111" stroke="#111"/>
 <path d="M220 248L225 256L220 264L215 256Z" fill="#111" stroke="#111"/>
 <path d="M60 248L65 256L60 264L55 256Z" fill="#111" stroke="#111"/>
+<path d="M90 248L95 256L90 264L85 256Z" fill="#111" stroke="#111"/>
+<path d="M680 630L688 625L696 630L688 635Z" fill="#111" stroke="#111"/>
 </svg>

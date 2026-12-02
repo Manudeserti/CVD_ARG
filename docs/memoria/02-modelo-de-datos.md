@@ -12,6 +12,8 @@ El modelo de datos usa el perfil UML de modelado de datos (Larman, 2003, cap. 34
 
 ![Modelo de datos](diagramas/modelo-de-datos.svg)
 
+**Figura 2.1.** Modelo de datos de la plataforma. Fuente: elaboración propia.
+
 Las columnas y los tipos son los de `schema.sql`. Las restricciones que no se ven en el diagrama son:
 - `email` y `qr_token` son únicos.
 - Los valores permitidos de `rol`, `categoria`, `tipo` y de cada `estado` se controlan con `CHECK`.
@@ -19,13 +21,21 @@ Las columnas y los tipos son los de `schema.sql`. Las restricciones que no se ve
 
 Que una publicación tenga como máximo una solicitud de colegio (0..1) lo garantiza el código y no la base. La solicitud solo se crea al publicar. Si se rechaza, el dueño elige otro colegio de la lista y no se crea otra.
 
+Que una operación tenga como máximo un reclamo, y un usuario como máximo una cuenta vinculada, lo garantiza la base: `reclamos.transaccion_id` es único y `cuentas_mp.usuario_id` es la clave primaria.
+
+La tabla `transacciones_escrow` conserva el nombre que tenía cuando la plataforma retenía el pago. Cambiarlo no aporta nada al funcionamiento, así que se dejó.
+
 Este modelo no es el modelo del dominio del capítulo 07: aquel muestra clases conceptuales del problema y este, cómo se guardan los datos.
 
 Decisiones del modelo:
 
 - **`vendedor_id` se repite en la transacción** aunque se podría obtener de la publicación. Así la transacción conserva quién vendió aunque la publicación cambie, y las consultas de historial no necesitan un JOIN.
 - **`monto` y `comision_plataforma` se guardan en la transacción** (precio congelado): si el vendedor edita el precio después, la operación en curso no cambia.
-- **`qr_token` es un UUID aleatorio** generado por la base. No se puede adivinar ni derivar de otros datos.
+- **`qr_token` es un UUID aleatorio** generado por la base. No se puede adivinar ni derivar de otros datos. Es el código de entrega de las donaciones: la API solo se lo muestra a quien recibe el artículo.
+- **`vence_el` guarda el plazo de cada operación** en lugar de calcularlo desde la fecha de creación. Así, extender el plazo es cambiar una fecha y vencer es una sola consulta.
+- **`orden_id`, `orden_qr` y `orden_vence` guardan solo el último código de cobro.** Alcanza, porque antes de generar otro se verifica que el anterior no esté vigente ni pagado.
+- **Los tokens de `cuentas_mp` se guardan cifrados** con pgcrypto, y la clave es una variable del servidor. Se evaluó guardarlos sin cifrar, porque la base ya es privada. Se descartó: con una copia de la base se podrían generar cobros en cuentas ajenas.
+- **El reclamo es una tabla aparte** y no más columnas de la transacción, porque la mayoría de las operaciones no tiene ninguno.
 - **Las publicaciones no se borran:** se marcan con estado `baja` para no perder el historial de transacciones que las referencian.
 - **Los usuarios guardan sus intentos de login fallidos** (`intentos_fallidos`, `bloqueado_hasta`): después de 5 seguidos, la cuenta se bloquea 15 minutos. El bloqueo vive en la base y no en la memoria del servidor porque el backend corre como funciones sin estado compartido.
 
@@ -50,6 +60,8 @@ La API valida lo mismo para devolver mensajes claros, pero la restricción en la
 
 ![Diagrama de estados de una operación](diagramas/estados-operacion.svg)
 
+**Figura 2.2.** Diagrama de estados de una operación. Fuente: elaboración propia.
+
 El diagrama sigue la notación de Larman (2003, cap. 29):
 - Cada transición se rotula con el evento que la dispara.
 - Entre corchetes va la condición de guarda, que tiene que cumplirse para que la transición ocurra.
@@ -57,9 +69,25 @@ El diagrama sigue la notación de Larman (2003, cap. 29):
 
 Los estados llevan el mismo nombre que el valor de `estado_pago` en la base.
 
-- **`cancelar`** lo dispara una de las partes (CU-12) o el Planificador de tareas cuando vence un plazo (CU-14), que ejecuta la misma cancelación. Si el pago estaba retenido, la acción `reembolsar` le pide la devolución a Mercado Pago.
-- **`confirmarEntrega [donación]`**: una donación no tiene pago, así que se entrega directamente desde `Pendiente`.
-- **`pagoAprobado / reembolsar`** desde `Cancelado` es el pago tardío: el comprador paga una reserva que ya venció, y el sistema le devuelve el dinero.
+| Estado | Significado |
+|---|---|
+| `pendiente` | Venta reservada sin la comisión pagada, o donación sin entregar |
+| `confirmado` | La comisión está pagada y corre el plazo del encuentro |
+| `concretado` | Se pagó el precio (venta) o se escaneó el código de entrega (donación) |
+| `cancelado` | Se cerró sin devolución: se canceló, venció sin pagar o se rechazó el reclamo |
+| `reembolsado` | Se cerró y la comisión se devolvió |
+| `vencido` | Pasó el plazo del encuentro |
+| `no_vino` | El vendedor avisó que el comprador no fue |
+| `en_reclamo` | El comprador reclamó y falta resolver |
+
+- **Superestado `SinConcretar`:** agrupa los estados desde los que un precio pagado concreta la venta. El aviso del pago puede llegar cuando la operación ya se cerró por otro camino, y el pago prueba que la venta se hizo (RN-07). Los estados anidados evitan repetir la misma flecha (Larman, 2003, fig. 29.5).
+- **Superestado `Reclamable`:** agrupa los estados desde los que el comprador puede reclamar. La guarda `[en plazo]` es la de RN-23.
+- **`cancelar` desde `Confirmado` tiene dos transiciones con guarda:** si cancela el comprador no hay devolución; si cancela el vendedor, la acción es `devolverComisión` (RN-08).
+- **`vencerPlazo`** es un evento de tiempo. Lo detecta el Planificador de tareas (CU-14).
+- **`comisiónPagada [sin pago anterior]` desde `Cancelado`** es el pago tardío: el comprador paga una reserva que ya se canceló, y el sistema se lo devuelve (RN-27).
+- **Desde `Reembolsado` no sale ninguna flecha:** si la comisión ya se devolvió, un pago del precio no cambia la operación, porque la comisión no se puede volver a cobrar.
+
+Larman (2003, cap. 29) aclara que no hace falta dibujar todos los eventos posibles. Por eso no figuran los que no cambian el estado, como generar un código de cobro o negar un reclamo.
 
 ## Estados de una publicación
 
@@ -67,16 +95,19 @@ Los estados llevan el mismo nombre que el valor de `estado_pago` en la base.
 |---|---|---|
 | `disponible` | Se puede comprar o solicitar | Sí |
 | `reservado` | Tiene una operación en curso | No |
-| `vendido` | Se escaneó el QR (también para donaciones entregadas) | No |
+| `vendido` | Se concretó la venta o se entregó la donación | No |
+| `pausada` | Venció su venta o hubo un reclamo, y el dueño decide si la vuelve a publicar | No |
 | `baja` | El dueño la retiró | No |
 | `pendiente_colegio` | Espera que se resuelva el alta de su colegio | No |
 | `borrador` | El alta del colegio se rechazó y el dueño tiene que elegir otro | No |
 
-Una operación cancelada, reembolsada o vencida devuelve la publicación a `disponible`.
+El diagrama de estados de la publicación está en el capítulo 07 (figura 7.4).
 
 ## Concurrencia
 
-Las operaciones que leen un estado y después lo cambian (comprar, escanear, cancelar, vencer, dar de baja) bloquean la fila con `SELECT ... FOR UPDATE` dentro de la misma transacción. Si dos compradores intentan reservar el mismo artículo a la vez, el segundo espera a que termine el primero y después encuentra el artículo `reservado`. Lo mismo evita que una cancelación y un escaneo simultáneos dejen la operación en un estado inconsistente.
+Las operaciones que leen un estado y después lo cambian (reservar, cobrar, escanear, cancelar, extender, reclamar, vencer y dar de baja) bloquean la fila con `SELECT ... FOR UPDATE` dentro de la misma transacción. Si dos compradores intentan reservar el mismo artículo a la vez, el segundo espera a que termine el primero y después encuentra el artículo `reservado`. Lo mismo evita que una cancelación y un cobro simultáneos dejen la operación en un estado inconsistente.
+
+Con el código de cobro no alcanza el bloqueo de fila, porque el pago ocurre fuera del sistema. Por eso, antes de cerrar la operación por otro camino, el código se anula en Mercado Pago (RN-26).
 
 ## Referencias
 

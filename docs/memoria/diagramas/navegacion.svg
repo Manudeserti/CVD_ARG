@@ -62,8 +62,12 @@
 <text x="690.0" y="94.0" text-anchor="middle">Detalle</text>
 <rect x="380" y="200" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="450.0" y="224.0" text-anchor="middle">MisPublicaciones</text>
-<rect x="620" y="200" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="690.0" y="224.0" text-anchor="middle">Solicitudes</text>
+<rect x="620" y="155" width="140" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="690.0" y="176.5" text-anchor="middle">Solicitudes</text>
+<rect x="620" y="205" width="140" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="690.0" y="226.5" text-anchor="middle">Reclamos</text>
+<rect x="620" y="330" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="690.0" y="354.0" text-anchor="middle">Cobros</text>
 <rect x="380" y="330" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="450.0" y="354.0" text-anchor="middle">Publicar</text>
 <rect x="380" y="460" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
@@ -84,21 +88,34 @@
 <text x="286" y="474" font-size="11" text-anchor="start">irAOperaciones</text>
 <path d="M520 90H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="570" y="84" font-size="11" text-anchor="middle">abrirArtículo</text>
-<path d="M760 90H820V420H690V459" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<path d="M760 90H850V420H690V459" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="700" y="414" font-size="11" text-anchor="start">reservar [con sesión]</text>
-<path d="M520 220H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
-<text x="570" y="207" font-size="11" text-anchor="middle">verSolicitudes</text>
-<text x="570" y="234" font-size="11" text-anchor="middle">[administrador]</text>
+<path d="M520 208L619 175" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="570" y="163" font-size="11" text-anchor="middle">verSolicitudes</text>
+<text x="570" y="176" font-size="11" text-anchor="middle">[admin]</text>
+<path d="M520 226H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="571" y="221" font-size="11" text-anchor="middle">verReclamos</text>
+<text x="571" y="239" font-size="11" text-anchor="middle">[admin]</text>
+<path d="M505 240L640 329" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="588" y="285" font-size="11" text-anchor="start">irACobros</text>
+<path d="M520 340H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="571" y="334" font-size="11" text-anchor="middle">vincularCuenta</text>
+<path d="M620 362H521" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="571" y="376" font-size="11" text-anchor="middle">publicar</text>
 <path d="M450 330V241" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="456" y="290" font-size="11" text-anchor="start">publicar</text>
 <path d="M520 480H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="570" y="474" font-size="11" text-anchor="middle">abrirOperación</text>
+<path d="M760 340H1020V439" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="892" y="334" font-size="11" text-anchor="start">autorizar</text>
+<path d="M990 440V360H761" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="892" y="354" font-size="11" text-anchor="start">volver</text>
 <path d="M760 462H929" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
-<text x="845" y="456" font-size="11" text-anchor="middle">pagar</text>
+<text x="822" y="456" font-size="11" text-anchor="middle">pagarComisión</text>
 <path d="M930 478H761" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="845" y="494" font-size="11" text-anchor="middle">volver</text>
 <path d="M670 500V585H929" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
-<text x="676" y="545" font-size="11" text-anchor="start">escanear [vendedor]</text>
+<text x="676" y="545" font-size="11" text-anchor="start">escanear [donante]</text>
 <path d="M960 560V525H720V501" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="840" y="519" font-size="11" text-anchor="middle">volver</text>
 <path d="M1060 600V635H450V501" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>

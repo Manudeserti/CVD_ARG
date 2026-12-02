@@ -1,29 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 370" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
 <defs><marker id="flecha" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.2"/></marker></defs>
-<rect width="1100" height="370" fill="#fff"/>
-<circle cx="60" cy="200" r="7" fill="#111"/>
-<rect x="140" y="180" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="210.0" y="204.0" text-anchor="middle">Pendiente</text>
-<rect x="490" y="60" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="560.0" y="84.0" text-anchor="middle">Retenido</text>
-<rect x="830" y="60" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="900.0" y="84.0" text-anchor="middle">Liberado</text>
-<rect x="490" y="300" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="560.0" y="324.0" text-anchor="middle">Cancelado</text>
-<rect x="830" y="300" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="900.0" y="324.0" text-anchor="middle">Reembolsado</text>
-<path d="M67 200H139" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="103" y="192" text-anchor="middle">reservar</text>
-<path d="M280 190L489 92" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="330" y="128" text-anchor="start">pagoAprobado</text>
-<path d="M630 80H829" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="730" y="72" text-anchor="middle">confirmarEntrega</text>
-<path d="M210 180V25H900V59" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="560" y="19" text-anchor="middle">confirmarEntrega [donación]</text>
-<path d="M280 210L489 318" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="345" y="288" text-anchor="start">cancelar</text>
-<path d="M630 95L830 300" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="742" y="205" text-anchor="start">cancelar / reembolsar</text>
-<path d="M630 320H829" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
-<text x="730" y="312" text-anchor="middle">pagoAprobado / reembolsar</text>
+<rect width="1280" height="620" fill="#fff"/>
+<circle cx="20" cy="200" r="7" fill="#111"/><rect x="340" y="60" width="550" height="540" rx="18" fill="none" stroke="#111" stroke-width="1.2"/><text x="354" y="81" font-weight="700">SinConcretar</text><rect x="360" y="92" width="510" height="238" rx="18" fill="none" stroke="#111" stroke-width="1.2"/><text x="374" y="113" font-weight="700">Reclamable</text>
+<rect x="100" y="180" width="120" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="160.0" y="204.0" text-anchor="middle">Pendiente</text>
+<rect x="400" y="180" width="120" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="460.0" y="204.0" text-anchor="middle">Confirmado</text>
+<rect x="690" y="130" width="130" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="755.0" y="154.0" text-anchor="middle">Vencido</text>
+<rect x="690" y="250" width="130" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="755.0" y="274.0" text-anchor="middle">NoVino</text>
+<rect x="660" y="400" width="130" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="725.0" y="424.0" text-anchor="middle">EnReclamo</text>
+<rect x="400" y="530" width="130" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="465.0" y="554.0" text-anchor="middle">Cancelado</text>
+<rect x="1110" y="180" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1180.0" y="204.0" text-anchor="middle">Concretado</text>
+<rect x="1110" y="530" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1180.0" y="554.0" text-anchor="middle">Reembolsado</text>
+<path d="M27 200H99" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="63" y="192" text-anchor="middle">reservar</text>
+<path d="M220 200H399" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="285" y="192" text-anchor="middle">comisiónPagada</text>
+<path d="M160 180V30H1180V179" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="670" y="23" text-anchor="middle">confirmarEntrega [donación]</text>
+<path d="M160 220V550H399" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="168" y="542" text-anchor="start">cancelar, vencerPlazo</text>
+<path d="M420 180V140H490V179" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="405" y="131" text-anchor="start">extenderPlazo [no extendida]</text>
+<path d="M520 190H590V150H689" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="600" y="143" text-anchor="start">vencerPlazo</text>
+<path d="M520 210H590V270H689" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="600" y="263" text-anchor="start">avisarNoVino</text>
+<path d="M745 330V399" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="753" y="370" text-anchor="start">reclamar [en plazo]</text>
+<path d="M430 220V529" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="424" y="372" text-anchor="end">cancelar</text>
+<text x="424" y="386" text-anchor="end">[comprador]</text>
+<path d="M490 220V480H1070V550H1109" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="498" y="473" text-anchor="start">cancelar [vendedor] / devolverComisión</text>
+<path d="M720 440V540H531" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="728" y="506" text-anchor="start">resolverReclamo</text>
+<text x="728" y="520" text-anchor="start">[a favor del vendedor]</text>
+<path d="M790 410H1215V529" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="905" y="403" text-anchor="start">confirmarReclamo / devolverComisión</text>
+<path d="M790 430H1150V529" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="905" y="446" text-anchor="start">resolverReclamo [a favor del</text>
+<text x="905" y="460" text-anchor="start">comprador] / devolverComisión</text>
+<path d="M530 560H1109" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="545" y="577" text-anchor="start">comisiónPagada [sin pago anterior] / devolverComisión</text>
+<path d="M890 200H1109" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
+<text x="1000" y="192" text-anchor="middle">precioPagado</text>
 </svg>

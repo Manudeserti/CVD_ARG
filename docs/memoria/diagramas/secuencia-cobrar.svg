@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 860" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<defs><marker id="llena" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#111"/></marker>
+<marker id="abierta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.1"/></marker></defs>
+<rect width="1240" height="860" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-width="1.4"><circle cx="50" cy="16" r="8"/><path d="M50 24V42M38 30H62M50 42L40 56M50 42L60 56"/></g>
+<text x="50" y="72" text-anchor="middle" text-decoration="underline">: Vendedor</text>
+<path d="M50 78V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="120" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="200" y="51" text-anchor="middle" text-decoration="underline">:PantallaDeOperación</text>
+<path d="M200 62V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="315" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="395" y="51" text-anchor="middle">transaccion_router</text>
+<path d="M395 62V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="510" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="590" y="51" text-anchor="middle">pago_router</text>
+<path d="M590 62V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="690" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="770" y="51" text-anchor="middle">cuentas</text>
+<path d="M770 62V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="870" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="950" y="51" text-anchor="middle">pagos</text>
+<path d="M950 62V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="1060" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1140" y="51" text-anchor="middle" text-decoration="underline">:MercadoPago</text>
+<path d="M1140 62V850" stroke="#111" stroke-dasharray="4 4"/>
+<rect x="120" y="735" width="390" height="77" fill="none" stroke="#111"/>
+<text x="504" y="806" text-anchor="end">* [cada 5 s, hasta que se concrete]</text>
+<rect x="195" y="90" width="10" height="250" fill="#fff" stroke="#111"/>
+<rect x="195" y="715" width="10" height="120" fill="#fff" stroke="#111"/>
+<rect x="390" y="120" width="10" height="195" fill="#fff" stroke="#111"/>
+<rect x="390" y="645" width="10" height="40" fill="#fff" stroke="#111"/>
+<rect x="390" y="765" width="10" height="25" fill="#fff" stroke="#111"/>
+<rect x="585" y="400" width="10" height="310" fill="#fff" stroke="#111"/>
+<rect x="765" y="155" width="10" height="25" fill="#fff" stroke="#111"/>
+<rect x="765" y="490" width="10" height="25" fill="#fff" stroke="#111"/>
+<rect x="945" y="215" width="10" height="75" fill="#fff" stroke="#111"/>
+<rect x="945" y="435" width="10" height="25" fill="#fff" stroke="#111"/>
+<rect x="945" y="545" width="10" height="70" fill="#fff" stroke="#111"/>
+<rect x="1135" y="240" width="10" height="25" fill="#fff" stroke="#111"/>
+<rect x="1135" y="385" width="10" height="15" fill="#fff" stroke="#111"/>
+<rect x="1135" y="570" width="10" height="25" fill="#fff" stroke="#111"/>
+<path d="M50 90H195" stroke="#111" marker-end="url(#llena)"/>
+<text x="125.0" y="85" text-anchor="middle">generarCódigo()</text>
+<path d="M205 120H390" stroke="#111" marker-end="url(#llena)"/>
+<text x="297.5" y="115" text-anchor="middle">generar_qr_de_cobro(id)</text>
+<path d="M400 155H765" stroke="#111" marker-end="url(#llena)"/>
+<text x="582.5" y="150" text-anchor="middle">obtener(idVendedor)</text>
+<path d="M765 180H400" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="582.5" y="175" text-anchor="middle">token, caja</text>
+<path d="M400 215H945" stroke="#111" marker-end="url(#llena)"/>
+<text x="672.5" y="210" text-anchor="middle">crear_orden_qr(token, caja, id, precio)</text>
+<path d="M955 240H1135" stroke="#111" marker-end="url(#llena)"/>
+<text x="1045.0" y="235" text-anchor="middle">crearOrden(orden)</text>
+<path d="M1135 265H955" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="1045.0" y="260" text-anchor="middle">idOrden, qr</text>
+<path d="M945 290H400" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="672.5" y="285" text-anchor="middle">idOrden, qr</text>
+<path d="M390 315H205" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="297.5" y="310" text-anchor="middle">qr</text>
+<path d="M195 340H50" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="125.0" y="335" text-anchor="middle">código QR</text>
+<path d="M1135 400H595" stroke="#111" marker-end="url(#llena)"/>
+<text x="865.0" y="395" text-anchor="middle">webhook_qr(aviso)</text>
+<path d="M595 435H945" stroke="#111" marker-end="url(#llena)"/>
+<text x="770.0" y="430" text-anchor="middle">firma_valida(firma, idAviso, idOrden)</text>
+<path d="M945 460H595" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="770.0" y="455" text-anchor="middle">verdadero</text>
+<path d="M595 490H765" stroke="#111" marker-end="url(#llena)"/>
+<text x="680.0" y="485" text-anchor="middle">obtener(idVendedor)</text>
+<path d="M765 515H595" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="680.0" y="510" text-anchor="middle">token, caja</text>
+<path d="M595 545H945" stroke="#111" marker-end="url(#llena)"/>
+<text x="770.0" y="540" text-anchor="middle">obtener_orden(token, idOrden)</text>
+<path d="M955 570H1135" stroke="#111" marker-end="url(#llena)"/>
+<text x="1045.0" y="565" text-anchor="middle">consultarOrden(idOrden)</text>
+<path d="M1135 595H955" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="1045.0" y="590" text-anchor="middle">orden</text>
+<path d="M945 615H595" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="770.0" y="610" text-anchor="middle">orden</text>
+<path d="M585 645H400" stroke="#111" marker-end="url(#llena)"/>
+<text x="492.5" y="640" text-anchor="middle">registrar_cobro(id, precio, orden)</text>
+<path d="M400 685H585" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="492.5" y="680" text-anchor="middle">cobrado</text>
+<path d="M205 765H390" stroke="#111" marker-end="url(#llena)"/>
+<text x="297.5" y="760" text-anchor="middle">obtener_mis_transacciones()</text>
+<path d="M390 790H205" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="297.5" y="785" text-anchor="middle">operaciones</text>
+<path d="M195 835H50" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<text x="125.0" y="830" text-anchor="middle">pago recibido</text>
+<path d="M850 320H1105L1115 330V360H850Z M1105 320V330H1115" fill="#fff" stroke="#111"/>
+<text x="856" y="337" font-size="11">El Comprador lee el código y paga el precio</text>
+<text x="856" y="352" font-size="11">en Mercado Pago, fuera del sistema.</text>
+<path d="M1115 340.0L1140 384" stroke="#111" stroke-dasharray="3 3"/>
+<path d="M212 620H370L380 630V705H212Z M370 620V630H380" fill="#fff" stroke="#111"/>
+<text x="218" y="637" font-size="11">Si la orden está pagada, es</text>
+<text x="218" y="652" font-size="11">de esa operación y por ese</text>
+<text x="218" y="667" font-size="11">precio, registra la operación</text>
+<text x="218" y="682" font-size="11">como concretada y el</text>
+<text x="218" y="697" font-size="11">artículo como vendido.</text>
+<path d="M380 662.5L390 663" stroke="#111" stroke-dasharray="3 3"/>
+</svg>

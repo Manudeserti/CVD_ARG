@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 720" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
 <defs><marker id="dep" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.1"/></marker></defs>
-<rect width="1180" height="720" fill="#fff"/>
+<rect width="1180" height="900" fill="#fff"/>
 <path d="M30 230L42 218H312V478L300 490" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M300 230L312 218" fill="none" stroke="#111" stroke-width="1.2"/>
 <rect x="30" y="230" width="270" height="260" fill="#fff" stroke="#111" stroke-width="1.2"/>
@@ -15,9 +15,9 @@
 <rect x="80" y="368" width="16" height="10" fill="#fff" stroke="#111"/>
 <text x="178.0" y="358" text-anchor="middle" font-size="11">«SPA»</text>
 <text x="178.0" y="373" text-anchor="middle" text-decoration="underline">:Frontend</text>
-<path d="M370 60L382 48H802V648L790 660" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<path d="M370 60L382 48H802V828L790 840" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M790 60L802 48" fill="none" stroke="#111" stroke-width="1.2"/>
-<rect x="370" y="60" width="420" height="600" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="370" y="60" width="420" height="780" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="380" y="80" text-decoration="underline">: Vercel</text>
 <rect x="430" y="110" width="330" height="60" fill="#fff" stroke="#111"/>
 <rect x="422" y="120" width="16" height="10" fill="#fff" stroke="#111"/>
@@ -29,11 +29,11 @@
 <rect x="422" y="298" width="16" height="10" fill="#fff" stroke="#111"/>
 <text x="599.0" y="288" text-anchor="middle" font-size="11">«función serverless»</text>
 <text x="599.0" y="303" text-anchor="middle" text-decoration="underline">:Backend</text>
-<rect x="430" y="560" width="330" height="60" fill="#fff" stroke="#111"/>
-<rect x="422" y="570" width="16" height="10" fill="#fff" stroke="#111"/>
-<rect x="422" y="588" width="16" height="10" fill="#fff" stroke="#111"/>
-<text x="599.0" y="578" text-anchor="middle" font-size="11">«planificador»</text>
-<text x="599.0" y="593" text-anchor="middle" text-decoration="underline">:VercelCron</text>
+<rect x="430" y="570" width="330" height="60" fill="#fff" stroke="#111"/>
+<rect x="422" y="580" width="16" height="10" fill="#fff" stroke="#111"/>
+<rect x="422" y="598" width="16" height="10" fill="#fff" stroke="#111"/>
+<text x="599.0" y="588" text-anchor="middle" font-size="11">«planificador»</text>
+<text x="599.0" y="603" text-anchor="middle" text-decoration="underline">:VercelCron</text>
 <path d="M870 60L882 48H1162V308L1150 320" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M1150 60L1162 48" fill="none" stroke="#111" stroke-width="1.2"/>
 <rect x="870" y="60" width="280" height="260" fill="#fff" stroke="#111" stroke-width="1.2"/>
@@ -48,20 +48,34 @@
 <rect x="902" y="258" width="16" height="10" fill="#fff" stroke="#111"/>
 <text x="1024.0" y="248" text-anchor="middle" font-size="11">«database»</text>
 <text x="1024.0" y="263" text-anchor="middle" text-decoration="underline">:PostgreSQL</text>
-<path d="M870 400L882 388H1162V648L1150 660" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<path d="M870 400L882 388H1162V678L1150 690" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <path d="M1150 400L1162 388" fill="none" stroke="#111" stroke-width="1.2"/>
-<rect x="870" y="400" width="280" height="260" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="870" y="400" width="280" height="290" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="880" y="420" text-decoration="underline">: Mercado Pago</text>
 <rect x="910" y="450" width="220" height="60" fill="#fff" stroke="#111"/>
 <rect x="902" y="460" width="16" height="10" fill="#fff" stroke="#111"/>
 <rect x="902" y="478" width="16" height="10" fill="#fff" stroke="#111"/>
 <text x="1024.0" y="468" text-anchor="middle" font-size="11">«servicio»</text>
 <text x="1024.0" y="483" text-anchor="middle" text-decoration="underline">:APIDePagos</text>
-<rect x="910" y="570" width="220" height="60" fill="#fff" stroke="#111"/>
-<rect x="902" y="580" width="16" height="10" fill="#fff" stroke="#111"/>
-<rect x="902" y="598" width="16" height="10" fill="#fff" stroke="#111"/>
-<text x="1024.0" y="588" text-anchor="middle" font-size="11">«servicio»</text>
-<text x="1024.0" y="603" text-anchor="middle" text-decoration="underline">:CheckoutPro</text>
+<rect x="910" y="535" width="220" height="50" fill="#fff" stroke="#111"/>
+<rect x="902" y="545" width="16" height="10" fill="#fff" stroke="#111"/>
+<rect x="902" y="563" width="16" height="10" fill="#fff" stroke="#111"/>
+<text x="1024.0" y="553" text-anchor="middle" font-size="11">«servicio»</text>
+<text x="1024.0" y="568" text-anchor="middle" text-decoration="underline">:Autorización</text>
+<rect x="910" y="615" width="220" height="50" fill="#fff" stroke="#111"/>
+<rect x="902" y="625" width="16" height="10" fill="#fff" stroke="#111"/>
+<rect x="902" y="643" width="16" height="10" fill="#fff" stroke="#111"/>
+<text x="1024.0" y="633" text-anchor="middle" font-size="11">«servicio»</text>
+<text x="1024.0" y="648" text-anchor="middle" text-decoration="underline">:CheckoutPro</text>
+<path d="M870 750L882 738H1162V838L1150 850" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<path d="M1150 750L1162 738" fill="none" stroke="#111" stroke-width="1.2"/>
+<rect x="870" y="750" width="280" height="100" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="880" y="770" text-decoration="underline">: Georef (datos.gob.ar)</text>
+<rect x="910" y="785" width="220" height="50" fill="#fff" stroke="#111"/>
+<rect x="902" y="795" width="16" height="10" fill="#fff" stroke="#111"/>
+<rect x="902" y="813" width="16" height="10" fill="#fff" stroke="#111"/>
+<text x="1024.0" y="803" text-anchor="middle" font-size="11">«servicio»</text>
+<text x="1024.0" y="818" text-anchor="middle" text-decoration="underline">:APIGeoref</text>
 <path d="M422 140H407" stroke="#111"/>
 <circle cx="407" cy="140" r="5" fill="#fff" stroke="#111"/>
 <text x="404" y="126" text-anchor="end" font-size="11">HTTPS</text>
@@ -70,7 +84,7 @@
 <text x="404" y="316" text-anchor="end" font-size="11">API REST</text>
 <path d="M760 380H785" stroke="#111"/>
 <circle cx="785" cy="380" r="5" fill="#fff" stroke="#111"/>
-<text x="792" y="370" text-anchor="start" font-size="11">webhook</text>
+<text x="792" y="370" text-anchor="start" font-size="11">webhooks</text>
 <path d="M1020 110V92" stroke="#111"/>
 <circle cx="1020" cy="92" r="5" fill="#fff" stroke="#111"/>
 <text x="1030" y="90" text-anchor="start" font-size="11">HTTPS</text>
@@ -80,14 +94,22 @@
 <path d="M902 480H888" stroke="#111"/>
 <circle cx="888" cy="480" r="5" fill="#fff" stroke="#111"/>
 <text x="885" y="500" text-anchor="end" font-size="11">API REST</text>
-<path d="M1020 630V645" stroke="#111"/>
-<circle cx="1020" cy="645" r="5" fill="#fff" stroke="#111"/>
-<text x="1030" y="650" text-anchor="start" font-size="11">HTTPS</text>
+<path d="M902 560H888" stroke="#111"/>
+<circle cx="888" cy="560" r="5" fill="#fff" stroke="#111"/>
+<text x="885" y="548" text-anchor="end" font-size="11">HTTPS</text>
+<path d="M1020 665V680" stroke="#111"/>
+<circle cx="1020" cy="680" r="5" fill="#fff" stroke="#111"/>
+<text x="1030" y="684" text-anchor="start" font-size="11">HTTPS</text>
+<path d="M902 810H888" stroke="#111"/>
+<circle cx="888" cy="810" r="5" fill="#fff" stroke="#111"/>
+<text x="885" y="798" text-anchor="end" font-size="11">API REST</text>
 <path d="M260 352L403 144" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
 <path d="M260 372L401 330" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
 <path d="M170 270V30H1020V85" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
-<path d="M170 460V700H1020V652" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
-<path d="M430 590H398V337" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
+<path d="M170 460V870H826V720H1020V687" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
+<path d="M220 460V700H840L885 566" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
+<path d="M600 440V500H810V810H881" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
+<path d="M430 600H398V337" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
 <path d="M760 280L850 200V92H1013" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
 <path d="M760 300L882 258" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>
 <path d="M760 425L882 478" fill="none" stroke="#111" stroke-dasharray="6 4" marker-end="url(#dep)"/>

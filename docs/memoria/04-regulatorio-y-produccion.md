@@ -1,10 +1,10 @@
 # 04 · Consideraciones regulatorias y camino a producción
 
-> Borrador. Decisiones relacionadas: [002](../decisiones/002-retencion-de-fondos.md), [003](../decisiones/003-backend-en-vercel.md).
+> Borrador. Decisiones relacionadas: [002](../decisiones/002-retencion-de-fondos.md), [003](../decisiones/003-backend-en-vercel.md), [004](../decisiones/004-comision-por-adelantado.md).
 
 ## Marco regulatorio
 
-La innovación central del proyecto es retener el dinero del comprador hasta que el vendedor escanea el QR en el encuentro. Si la plataforma cobra en su propia cuenta y después le paga al vendedor, custodia fondos de terceros. En Argentina eso puede encuadrar en:
+El protocolo proponía retener el dinero del comprador hasta confirmar la entrega. Si la plataforma cobra en su propia cuenta y después le paga al vendedor, custodia fondos de terceros. En Argentina eso puede encuadrar en:
 
 | Ámbito | Norma | Qué exige |
 |---|---|---|
@@ -13,22 +13,38 @@ La innovación central del proyecto es retener el dinero del comprador hasta que
 | Impuestos | ARCA, Ingresos Brutos | Posibles regímenes de retención sobre las comisiones y los cobros |
 | Consumidor | Ley 24.240 | Responsabilidad como intermediario en la operación |
 
-Es un relevamiento general, no asesoramiento legal. Por eso el prototipo funciona en el entorno de pruebas de Mercado Pago, con credenciales y cuentas de prueba, sin dinero ni público real (ver decisión 002).
+Es un relevamiento general, no asesoramiento legal.
+
+Por estas exigencias, el 02/12/2026 se reemplazó la retención (decisión 004). La plataforma cobra solo su comisión, que es dinero propio, y el precio va directo del comprador al vendedor. Así queda fuera la custodia de fondos de terceros, que es de donde salen los puntos del BCRA y de la UIF de la tabla; hay que confirmarlo con una consulta legal. Los de impuestos y consumidor siguen vigentes.
+
+El cambio tiene un costo: el comprador pierde la protección de la retención. A cambio, paga el precio recién con el artículo a la vista.
+
+El prototipo no opera con público real (R-02).
 
 ## Qué hace Mercado Pago con el dinero
 
-Al consultar los pagos de prueba a la API se observó que Mercado Pago no le acredita el dinero al vendedor en el momento: el pago queda aprobado, pero con `money_release_status: pending` y una fecha de liberación unos 18 días posterior. Es decir, Mercado Pago ya aplica su propia retención antes de que el dinero esté disponible.
+Depende del medio de cobro.
 
-Dos consecuencias para el diseño:
+**Checkout Pro (la comisión).** Al consultar los pagos de prueba a la API se observó que Mercado Pago no le acredita el dinero en el momento a quien cobra: el pago queda aprobado, pero con `money_release_status: pending` y una fecha de liberación unos 18 días posterior. Es decir, Mercado Pago ya aplica su propia retención antes de que el dinero esté disponible.
 
-- El plazo de encuentro de la plataforma (7 días) termina antes de esa liberación, así que las devoluciones por cancelación o vencimiento ocurren mientras Mercado Pago todavía retiene el dinero.
-- Refuerza la alternativa de apoyarse en los mecanismos de Mercado Pago (split de pagos o reserva de valores) en lugar de custodiar fondos propios en producción.
+El plazo de liberación depende de la configuración de la cuenta y del medio de pago; el valor observado corresponde a las cuentas de prueba usadas. Como las operaciones terminan antes de esos 18 días (7 días, o 14 si se extiende el plazo), casi todas las devoluciones de la comisión ocurren mientras Mercado Pago todavía la retiene.
 
-El plazo de liberación depende de la configuración de la cuenta y del medio de pago; el valor observado corresponde a las cuentas de prueba usadas.
+**Código QR (el precio).** En el cobro real del 02/12/2026 la liberación fue inmediata: `money_release_date` coincidió con `date_approved`. El vendedor puede comprobar el pago antes de entregar el artículo.
+
+Mercado Pago le descuenta al vendedor. En dos cobros reales de $ 100 se acreditaron:
+
+| Medio usado por el comprador | Acreditado | Retención de Ingresos Brutos | Cargo de Mercado Pago |
+|---|---|---|---|
+| Dinero en cuenta | $ 96,03 | $ 3,00 | $ 0,97 |
+| Tarjeta de crédito | $ 89,39 | $ 3,00 | $ 7,61 |
+
+La retención es la de SIRTAC para una cuenta no inscripta en Buenos Aires. No se encontró cómo excluir la tarjeta de crédito al crear el código. La aplicación se lo avisa al vendedor cuando publica.
 
 ## Pruebas contra Mercado Pago
 
 ### Entorno de pruebas (2 y 3 de noviembre de 2026)
+
+Estas pruebas son del circuito anterior, con el pago retenido. Se conservan porque la comisión usa las mismas llamadas a Mercado Pago (Checkout Pro, webhook y devolución). Los estados `retenido` y `liberado` ya no existen.
 
 Con el backend desplegado en Vercel, usuarios de la plataforma de prueba y cuentas de prueba de Mercado Pago:
 
@@ -76,23 +92,34 @@ Para comprobar que el problema era del entorno de pruebas y no del código, se h
 
 Mercado Pago respondió `201`, devolución aprobada por $100, y el pago quedó en estado `refunded`. La llamada de devolución del backend funciona contra Mercado Pago real.
 
-Esta operación es una excepción controlada a la decisión 002: dinero propio, entre personas conocidas, devuelto en el acto, y sin pasar por la plataforma.
+Fue una excepción controlada: dinero propio, entre personas conocidas, devuelto en el acto y sin pasar por la plataforma.
+
+### Comisión y cobro con QR (2 de diciembre de 2026)
+
+| Prueba | Resultado |
+|---|---|
+| Comisión con cuentas de prueba, en la página publicada | Pagada; no ofrece Rapipago ni Pago Fácil |
+| QR de $ 1.000 con cuentas de prueba, desde la computadora del autor | Pagado; la venta se cerró |
+| QR de $ 100 reales, desde la computadora del autor | Pagado; la venta se cerró |
+| Página publicada: vincular una cuenta real, cobrar $ 100 reales y recibir el aviso | Pagado; la venta se cerró sola |
+| Página publicada: QR con un vendedor de prueba vinculado | Mercado Pago no creó la orden (`merchant_order_creation_error`) |
+
+La causa de la última falla no está confirmada. Se sospecha de combinar una aplicación de una cuenta real con un vendedor de prueba. Por eso el cobro completo se verificó con dinero real: $ 100, entre personas conocidas. Al terminar se borraron la cuenta vinculada y la sucursal, y la página publicada volvió a aceptar solo cuentas de prueba.
 
 ### Cobertura automática
 
-El resto de los caminos de devolución (cancelación con pago retenido, pago tardío de una reserva vencida, vencimiento a los 7 días) están cubiertos por los tests automáticos, que simulan las respuestas de Mercado Pago (capítulo 08).
+El resto de los caminos de devolución (cancelación del vendedor, reclamos, pago tardío de una reserva cancelada y pago doble) están cubiertos por los tests automáticos, que simulan las respuestas de Mercado Pago (capítulo 08).
 
 ## Camino a producción
 
 Antes de operar con dinero y usuarios reales:
 
-1. **Definir el modelo de cobro**, con asesoramiento legal:
-   - **Retención propia:** requiere inscripción como PSP en el BCRA y el sistema de prevención de lavado de la UIF.
-   - **Reserva de valores de Mercado Pago:** se autoriza el pago y se captura al escanear el QR. Requiere migrar a Checkout API, y la captura en Argentina tiene que hacerse dentro de los 7 días, que coincide con el plazo de encuentro.
-   - **Split de pagos (marketplace):** Mercado Pago es quien custodia y reparte; la plataforma no controla el momento de la liberación y el QR pasa a ser solo una confirmación.
+1. **Consulta legal.** Confirmar que cobrar solo la comisión deja a la plataforma fuera del registro del BCRA y de las obligaciones de la UIF, y definir su responsabilidad como intermediario (Ley 24.240).
+2. **Derecho de arrepentimiento.** En las compras a distancia hay 10 días para arrepentirse, y las reglas actuales no devuelven la comisión por ese motivo. Hay que resolver si alcanza a la comisión.
+3. **Ubicación de la sucursal.** El QR presencial exige una. La plataforma carga el centro de la localidad del vendedor; hay que confirmar con Mercado Pago que lo acepta para personas sin comercio.
+4. **Activar las credenciales de producción** de Checkout Pro, con su webhook y su clave secreta, y reemplazar las de prueba en Vercel.
+5. **Permitir cuentas reales**, quitando la variable `MP_QR_PRUEBA`.
+6. **Pasar Vercel al plan Pro**, porque el plan gratuito es solo para uso no comercial. También permite revisar los vencimientos más de una vez por día.
+7. **Definir quién atiende los reclamos** y con qué criterio.
 
-   La máquina de estados es la misma en los tres casos: cambian solo las llamadas a Mercado Pago (devolver ↔ cancelar la reserva, liberar ↔ capturar).
-2. **Activar las credenciales de producción** de la aplicación y reemplazar las de prueba en Vercel.
-3. **Configurar el webhook de producción** en Mercado Pago y su clave secreta.
-4. **Pasar Vercel al plan Pro**, porque el plan gratuito es solo para uso no comercial.
-5. **Transferir al vendedor** al liberar: en el prototipo, liberar es solo un cambio de estado (decisión 002).
+Si más adelante se quisiera volver a proteger el precio, las alternativas son las de la decisión 002: retención propia con inscripción en el BCRA, reserva de valores (solo con tarjeta de crédito) o pago dividido de Mercado Pago.

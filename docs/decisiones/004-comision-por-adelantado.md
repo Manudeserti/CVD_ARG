@@ -3,6 +3,8 @@
 **Fecha:** 02/12/2026 · **Estado:** Definida por el autor · publicada el 02/12/2026
 
 > Reemplaza a la decisión [002](002-retencion-de-fondos.md).
+>
+> El 03/12/2026 se rediseñaron las formas de pago y las reglas de la comisión (decisión [005](005-rediseno-de-la-comision.md)), todavía sin programar.
 
 ## Contexto
 

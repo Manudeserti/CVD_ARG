@@ -10,7 +10,7 @@ Cada año las familias compran uniformes, guardapolvos, libros y útiles que los
 
 ### Motivación
 
-Para medir el problema se hizo una encuesta dirigida a padres y a mayores con familiares en edad escolar, que alcanzó 381 respuestas. El 85,5 % ya compra, vende o dona artículos escolares de segunda mano. Lo hace por el boca a boca (66,1 %), por grupos de WhatsApp (50,6 %) o por Marketplace (43,2 %). El 89,1 % considera muy importante poder filtrar lo que busca y el 91,6 % considera relevante un módulo para donaciones.
+Para medir el problema se hizo una encuesta dirigida a padres y a mayores con familiares en edad escolar, que alcanzó 383 respuestas. El 85,5 % ya compra, vende o dona artículos escolares de segunda mano. Lo hace por el boca a boca (66,1 %), por grupos de WhatsApp (50,6 %) o por Marketplace (43,2 %). El 89,1 % considera muy importante poder filtrar lo que busca y el 91,6 % considera relevante un módulo para donaciones.
 
 ### Problema a resolver
 
@@ -71,7 +71,7 @@ El proyecto se desarrolla de manera individual con un enfoque ágil e incrementa
 | Sprint C | Frontend responsive, fotos, colegios a pedido y despliegue del frontend |
 | Sprint D | Plan de pruebas, correcciones, reemplazo de la retención por la comisión por adelantado, manuales y memoria |
 
-El trabajo se pausó entre el 22/08 y el 02/11/2026 por la dedicación del autor a otro proyecto. El Gantt actualizado muestra el efecto de esa pausa.
+El trabajo se pausó entre el 22/08 y el 01/11/2026 por la dedicación del autor a otro proyecto. El Gantt actualizado muestra el efecto de esa pausa.
 
 Cada decisión de diseño importante se registra en `docs/decisiones/` con sus alternativas y su justificación. El código se versiona con Git, se trabaja siempre en ramas y cada iteración se integra a la rama principal una vez verificada. Las horas se registran por actividad en `docs/horas.csv`.
 

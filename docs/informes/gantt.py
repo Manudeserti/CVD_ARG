@@ -3,26 +3,25 @@ from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-FECHA_INFORME = date(2026, 12, 2)
+FECHA_INFORME = date(2026, 12, 4)
 ENTREGA = date(2026, 12, 26)
-PAUSA = (date(2026, 8, 22), date(2026, 11, 2))
+PAUSA = (date(2026, 8, 22), date(2026, 11, 1))
 
 d = lambda dia, mes: date(2026, mes, dia)  # noqa: E731
 
 # nombre, estado, previsto en el protocolo, trabajado, reprogramado
 TAREAS = [
-    ("1. Relevamiento y especificación", "Demorada", (d(21, 9), d(1, 10)), [(d(28, 5), d(14, 9)), (d(2, 11), d(9, 11)), (d(16, 11), d(16, 11))], (d(2, 12), d(9, 12))),
-    ("2. Arquitectura, datos y UI/UX", "Demorada", (d(1, 10), d(15, 10)), [(d(13, 8), d(13, 8)), (d(2, 11), d(2, 11)), (d(9, 11), d(9, 11)), (d(16, 11), d(16, 11))], (d(2, 12), d(9, 12))),
-    ("3. Backend y API", "Finalizada", (d(15, 10), d(3, 11)), [(d(9, 8), d(22, 8)), (d(2, 11), d(9, 11))], None),
-    ("4. Módulo transaccional", "Finalizada", (d(3, 11), d(15, 11)), [(d(14, 8), d(16, 8)), (d(2, 11), d(3, 11))], None),
-    ("5. Validación QR", "Finalizada", (d(15, 11), d(25, 11)), [(d(14, 8), d(14, 8)), (d(9, 11), d(9, 11))], None),
-    ("6. Frontend responsive", "Finalizada", (d(25, 11), d(12, 12)), [(d(9, 11), d(9, 11))], None),
-    ("7. Testing y despliegue", "En curso", (d(12, 12), d(22, 12)), [(d(2, 11), d(9, 11))], (d(2, 12), d(12, 12))),
-    ("8a. Marco teórico y estado del arte", "Demorada", None, [(d(18, 11), d(18, 11))], (d(2, 12), d(13, 12))),
-    ("8b. Memoria", "En curso", (d(22, 12), d(26, 12)), [(d(2, 11), d(9, 11)), (d(16, 11), d(18, 11)), (d(27, 11), d(27, 11))], (d(2, 12), d(22, 12))),
-    ("8c. Manuales de usuario y técnico", "En curso", (d(22, 12), d(26, 12)), [(d(2, 11), d(2, 11))], (d(2, 12), d(18, 12))),
-    ("8d. Indicadores de retrabajo IA", "Pendiente", None, [], (d(2, 12), d(9, 12))),
-    ("9. Funcionalidades opcionales (a aprobar)", "Pendiente", None, [], (d(14, 12), d(19, 12))),
+    ("1. Relevamiento y especificación", "Demorada", (d(21, 9), d(1, 10)), [(d(28, 5), d(14, 9)), (d(2, 11), d(9, 11)), (d(16, 11), d(16, 11)), (d(2, 12), d(2, 12))], (d(3, 12), d(11, 12))),
+    ("2. Arquitectura, datos y UI/UX", "Demorada", (d(1, 10), d(15, 10)), [(d(13, 8), d(13, 8)), (d(2, 11), d(2, 11)), (d(9, 11), d(9, 11)), (d(16, 11), d(16, 11)), (d(1, 12), d(2, 12))], (d(3, 12), d(11, 12))),
+    ("3. Backend y API", "Finalizada", (d(15, 10), d(3, 11)), [(d(9, 8), d(22, 8)), (d(1, 11), d(9, 11))], None),
+    ("4. Módulo transaccional", "Finalizada", (d(3, 11), d(15, 11)), [(d(14, 8), d(16, 8)), (d(1, 11), d(3, 11)), (d(2, 12), d(2, 12))], None),
+    ("5. Validación QR", "Finalizada", (d(15, 11), d(25, 11)), [(d(14, 8), d(14, 8)), (d(9, 11), d(9, 11)), (d(2, 12), d(2, 12))], None),
+    ("6. Frontend responsive", "Finalizada", (d(25, 11), d(12, 12)), [(d(9, 11), d(9, 11)), (d(1, 12), d(2, 12))], None),
+    ("7. Testing y despliegue", "En curso", (d(12, 12), d(22, 12)), [(d(2, 11), d(9, 11)), (d(1, 12), d(2, 12))], (d(3, 12), d(14, 12))),
+    ("8a. Marco teórico y estado del arte", "Demorada", None, [(d(18, 11), d(18, 11)), (d(2, 12), d(2, 12))], (d(3, 12), d(13, 12))),
+    ("8b. Memoria", "En curso", (d(22, 12), d(26, 12)), [(d(2, 11), d(9, 11)), (d(16, 11), d(18, 11)), (d(27, 11), d(27, 11)), (d(1, 12), d(2, 12))], (d(3, 12), d(22, 12))),
+    ("8c. Manuales de usuario y técnico", "En curso", (d(22, 12), d(26, 12)), [(d(2, 11), d(2, 11)), (d(2, 12), d(2, 12))], (d(3, 12), d(18, 12))),
+    ("8d. Indicadores de retrabajo IA", "Pendiente", None, [], (d(3, 12), d(14, 12))),
 ]
 # Camino crítico (Instructivo 7.9.2): tareas sin holgura, cuya demora corre la entrega.
 # 7 tiene que terminar para cerrar la memoria (8b), y sin memoria no hay entrega.
@@ -31,7 +30,8 @@ ROJO = "#b3261e"
 HITOS = [  # fecha, nombre, etiqueta a la derecha, línea de la etiqueta
     (d(14, 10), "1.er informe previsto (no presentado)", False, 25),
     (d(19, 11), "2.º informe previsto (postergado)", False, 25),
-    (d(2, 12), "Presentación de ambos informes", True, 56),
+    (d(2, 12), "Cambio de alcance: forma de cobro", False, 56),
+    (d(4, 12), "Presentación de ambos informes", True, 56),
     (ENTREGA, "Entrega final", True, 25),
 ]
 
@@ -59,7 +59,7 @@ def texto(px, py, contenido, **atributos):
     return f'<text x="{px:.1f}" y="{py}" {extras}>{escape(contenido)}</text>'
 
 
-alto_total = Y0 + FILA * len(TAREAS) + ALTO_HITOS + 90 + 26 * 2
+alto_total = Y0 + FILA * len(TAREAS) + ALTO_HITOS + 90 + 26 * 3
 partes = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO_SVG} {alto_total}" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#17233b">',
     '<defs><pattern id="rayas" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="#c8641e"/></pattern></defs>',
@@ -131,8 +131,9 @@ for forma, etiqueta in leyenda:
     partes.append(texto(px + 46, y_ley + 15, etiqueta))
     px += 46 + len(etiqueta) * 8 + 44  # ~8 px por carácter a 15 px
 
-partes.append(texto(20, y_ley + 58, "La causa de la pausa (22/08 al 02/11/2026) y de cada desvío, con su acción correctiva y nueva fecha, está en los checklists."))
-partes.append(texto(20, y_ley + 84, f"Dependencias principales (camino crítico): 7. Testing y despliegue → 8b. Memoria → Entrega final. Una demora en cualquiera de ellas corre la entrega; el margen es de {(ENTREGA - fin['8b.']).days} días.", fill=ROJO))
+partes.append(texto(20, y_ley + 58, "La causa de la pausa (22/08 al 01/11/2026) y de cada desvío, con su acción correctiva y nueva fecha, está en los checklists."))
+partes.append(texto(20, y_ley + 84, "El 02/12/2026 se reemplazó la retención del pago por una comisión por adelantado y el pago del precio en el encuentro. Por eso hay trabajo de ese día en tareas ya finalizadas."))
+partes.append(texto(20, y_ley + 110, f"Dependencias principales (camino crítico): 7. Testing y despliegue → 8b. Memoria → Entrega final. Una demora en cualquiera de ellas corre la entrega; el margen es de {(ENTREGA - fin['8b.']).days} días.", fill=ROJO))
 partes.append("</svg>")
 
 Path(__file__).with_name("gantt.svg").write_text("\n".join(partes), encoding="utf-8")

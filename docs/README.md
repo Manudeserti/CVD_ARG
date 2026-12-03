@@ -27,7 +27,7 @@ La memoria y los manuales se escriben a lo largo del proyecto, no al final. Cada
 
 Registro de horas reales por actividad, para comparar con lo estimado en el protocolo: 1 Requerimientos (20 hs), 2 Arquitectura y modelo de datos (30), 3 Backend y API (40), 4 Módulo transaccional (25), 5 Validación QR (20), 6 Frontend (35), 7 Testing y despliegue (20), 8 Memoria y manuales (10). Total: 200 hs.
 
-Las filas de agosto se reconstruyeron a partir de los commits (1,5 h antes del primer commit de cada sesión más la duración entre commits); son un piso. Las del 02/11 salen de los horarios registrados de las sesiones de trabajo.
+Las filas de agosto se reconstruyeron a partir de los commits (1,5 h antes del primer commit de cada sesión más la duración entre commits); son un piso. Las del 02/11 salen de los horarios registrados de las sesiones de trabajo. Parte de las horas del 09/11, 01/12 y 02/12 se repartió después entre las tareas, como estimación según el Gantt, sin cambiar el total de cada día.
 
 ## Uso de IA (`uso-de-ia.md`)
 

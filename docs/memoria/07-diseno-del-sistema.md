@@ -82,12 +82,12 @@ Las clases conceptuales salieron de los casos de uso del capítulo 06 y de la li
 
 **Decisiones del modelo**
 
-- **Publicación es una generalización de Venta y Donación.** Las dos subclases se tratan distinto: la venta tiene precio, comisión y pagos, y se cancela a las 24 horas si no se paga la comisión; la donación no tiene precio y cada receptor puede tener 3 pendientes como máximo (RN-01, RN-12). Larman (2003, cap. 26) justifica una subclase cuando tiene atributos, asociaciones o reglas propias. Publicación figura en cursiva porque es abstracta: toda publicación es una venta o una donación. En la base, las dos se guardan en una sola tabla con un discriminador de tipo (capítulo 02). El modelo del dominio no es el modelo de datos.
+- **Publicación es una generalización de Venta y Donación.** Las dos subclases se tratan distinto: la venta tiene precio, comisión y pagos, y se cancela a las 24 horas si no se paga la comisión o si no se ve el contacto; la donación no tiene precio y cada receptor puede tener 3 pendientes como máximo (RN-01, RN-12). Larman (2003, cap. 26) justifica una subclase cuando tiene atributos, asociaciones o reglas propias. Publicación figura en cursiva porque es abstracta: toda publicación es una venta o una donación. En la base, las dos se guardan en una sola tabla con un discriminador de tipo (capítulo 02). El modelo del dominio no es el modelo de datos.
 - **Provincia y Localidad son clases conceptuales, no atributos de Institución.** Una ciudad es un lugar real, no un texto. Además, el catálogo se filtra por ellas (CU-03).
-- **Foto es una clase conceptual aparte.** Una publicación tiene hasta 5 fotos, y un atributo con varios valores va en otra clase (Larman, 2003, cap. 27). La relación es una composición: las fotos no existen sin su publicación.
-- **El pago es una clase conceptual, con dos asociaciones a la operación.** La comisión y el precio son dos pagos distintos: se hacen en momentos distintos y los cobran personas distintas. Larman (2003, cap. 11) admite más de una asociación entre las mismas clases conceptuales. Los dos son 0..1 porque las donaciones no tienen ninguno. Los procesa Mercado Pago, que figura como sistema externo.
-- **El reclamo es una clase conceptual, no atributos de la operación.** Tiene datos propios, la mayoría de las operaciones no lo tiene y hay como máximo uno (RN-23). No se modela quién lo resolvió, porque el sistema no lo registra.
-- **CuentaDeMercadoPago** representa la cuenta que el vendedor vinculó para cobrar (RN-17). Un usuario que solo compra o dona no necesita ninguna.
+- **Foto es una clase conceptual aparte.** Una publicación tiene hasta 5 fotos, y un atributo con varios valores va en otra clase (Larman, 2003, cap. 27). La relación es una composición: esas fotos no existen sin su publicación. Un reclamo también puede mostrar una foto, pero esa es propia del reclamo.
+- **El pago es una clase conceptual, con dos asociaciones a la operación.** La comisión y el precio son dos pagos distintos: se hacen en momentos distintos y los cobran personas distintas. Larman (2003, cap. 11) admite más de una asociación entre las mismas clases conceptuales. Los dos son 0..1 porque las donaciones no tienen ninguno, y el precio en efectivo no pasa por Mercado Pago. Los procesa Mercado Pago, que figura como sistema externo.
+- **El reclamo es una clase conceptual, no atributos de la operación.** Tiene datos propios, la mayoría de las operaciones no lo tiene y hay como máximo uno (RN-23). La reputación del vendedor no figura porque se deduce de sus operaciones y reclamos. No se modela quién lo resolvió, porque el sistema no lo registra.
+- **CuentaDeMercadoPago** representa la cuenta que el vendedor vinculó para cobrar (RN-17). Es opcional: quien cobra en efectivo no la necesita.
 - **No hay asociación entre la operación y su vendedor.** El vendedor se obtiene a través de la publicación, y Larman recomienda no mostrar asociaciones derivadas.
 - **Una publicación puede tener varias operaciones a lo largo del tiempo**, porque una operación cancelada la devuelve al catálogo, pero nunca más de una en curso (RN-03).
 - **Una publicación puede no tener institución** mientras espera el alta de su colegio (multiplicidad 0..1, RN-15).
@@ -104,7 +104,7 @@ Sigue la misma notación que el de la operación: evento, `[condición de guarda
 
 - **Superestado `SinReserva`:** agrupa los cuatro estados en los que la publicación no tiene una operación en curso. Desde cualquiera de ellos el dueño puede darla de baja (RN-11). Larman (2003, fig. 29.5) usa estados anidados para esto: los subestados heredan la transición del superestado, y una sola flecha `darDeBaja` reemplaza a cuatro.
 - **`publicar` tiene dos transiciones, cada una con su guarda:** la publicación empieza en `Disponible` o en `PendienteDeColegio`, según si el colegio estaba en la lista.
-- **`vencerPlazo` tiene dos transiciones con guarda:** sin la comisión pagada, el artículo vuelve solo al catálogo. Con la comisión pagada queda en `Pausada`, porque las partes ya tenían sus contactos y pudo haberse vendido. El dueño decide si lo vuelve a publicar (RF-19).
+- **`vencerPlazo` tiene dos transiciones con guarda:** si el contacto no se vio, el artículo vuelve solo al catálogo. Si se vio, queda en `Pausada`, porque las partes ya tenían sus contactos y pudo haberse vendido. El dueño decide si lo vuelve a publicar (RF-19).
 - **No se dibuja el pago que llega tarde:** si el precio se paga cuando la operación ya se había cerrado, el artículo pasa a `Vendido` desde el estado en que esté. Es un caso excepcional, y dibujarlo agregaría una flecha desde cada estado.
 
 ## Diseño de datos
@@ -119,11 +119,14 @@ El modelo físico, sus restricciones y la decisión de usar una sola entidad con
 | Uso de un token robado | JWT firmado con vencimiento de 2 horas | RNF-02 |
 | Fuerza bruta en el ingreso | Bloqueo de 15 minutos tras 5 intentos | RNF-03 |
 | Acceso a datos de otra persona | Verificación de pertenencia en cada operación | RNF-04 |
-| Confirmar una donación sin encuentro | El código es un UUID aleatorio que solo ve quien recibe, y solo quien dona puede escanearlo | RN-04, RN-05 |
-| Cerrar una venta sin pagarla | Se consulta la orden a Mercado Pago: pagada, de esa operación y por el precio exacto | RN-20 |
+| Confirmar una entrega sin encuentro | El código es un UUID aleatorio que solo ve quien recibe, y solo quien entrega puede escanearlo | RN-04, RN-05 |
+| Cerrar una venta sin pagarla con el QR | Se consulta la orden a Mercado Pago: pagada, de esa operación y por el precio exacto | RN-20 |
+| Pagar dos veces, con el QR y en efectivo | El código de cobro se anula antes de confirmar la entrega | RN-26 |
 | Robo de las credenciales de cobro de los vendedores | Cifradas en la base, con la clave fuera de ella | RNF-12 |
 | Vincular una cuenta en el usuario de otro | Pedido firmado, con vencimiento de 30 minutos, que solo puede terminar quien lo empezó | RNF-04 |
-| Recuperar la comisión después de usar el contacto | Se devuelve solo si cancela el vendedor o se acepta un reclamo | RN-08, RN-24 |
+| Recuperar la comisión después de usar el contacto | Se devuelve solo por un reclamo, que le suma una venta fallida al vendedor | RN-08, RN-24, RN-29 |
+| Bloquear un artículo reservándolo una y otra vez sin costo | Quien se arrepiente no puede volver a reservarlo | RN-28 |
+| Usar la foto de otra persona en un reclamo | Se verifica que la haya subido quien reclama | RN-23 |
 | Simular un pago | Firma HMAC del aviso y consulta directa a Mercado Pago | RNF-07 |
 | Doble reserva o carreras entre operaciones | Bloqueo de fila dentro de una transacción | RNF-06 |
 | Acceso directo a la base por la API de Supabase | Row Level Security activo sin políticas | RNF-04 |

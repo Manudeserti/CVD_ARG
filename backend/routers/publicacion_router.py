@@ -1,8 +1,8 @@
 import psycopg2
 from fastapi import APIRouter, HTTPException, status, Depends, Query
 from database.database import cursor_db, get_db_connection, error_interno
-from schemas.publicacion_schema import PublicacionCreate, PublicacionResponse, PublicacionPropia, FotoSubida, CambioDeColegio
-from utils import cuentas, fotos
+from schemas.publicacion_schema import PublicacionCreate, PublicacionResponse, PublicacionDetalle, PublicacionPropia, FotoSubida, CambioDeColegio
+from utils import fotos
 from utils.security import get_usuario_actual
 from uuid import UUID
 from typing import Optional
@@ -62,10 +62,6 @@ def crear_publicacion(
         cursor = conexion.cursor()
         
         vendedor_id = usuario_actual["id"]
-
-        # Una venta se cobra con un QR de la cuenta del vendedor, así que tiene que estar vinculada
-        if publicacion.tipo == 'venta' and not cuentas.esta_vinculada(cursor, vendedor_id):
-            raise HTTPException(status_code=400, detail="Para vender, primero vinculá tu cuenta de Mercado Pago.")
 
         insert_query = """
             INSERT INTO publicaciones (
@@ -359,10 +355,11 @@ def dar_de_baja_publicacion(id: UUID, usuario_actual: dict = Depends(get_usuario
 
 
 # --- ENDPOINT GET (Detalle de un artículo) ---
-@router.get("/{id}", response_model=PublicacionResponse, status_code=status.HTTP_200_OK)
+@router.get("/{id}", response_model=PublicacionDetalle, status_code=status.HTTP_200_OK)
 def obtener_publicacion_por_id(id: UUID):
     """
-    Busca una publicación específica por su ID.
+    Busca una publicación específica por su ID, con la reputación del vendedor:
+    una fallida es una comisión devuelta por una falla suya.
     Ruta pública.
     """
     conexion = None
@@ -374,7 +371,11 @@ def obtener_publicacion_por_id(id: UUID):
         
         query = """
             SELECT id, vendedor_id, institucion_id, titulo, descripcion, 
-                   categoria, talle, tipo, precio, estado, imagenes_urls, fecha_publicacion 
+                   categoria, talle, tipo, precio, estado, imagenes_urls, fecha_publicacion,
+                   (SELECT count(*) FROM transacciones_escrow t JOIN publicaciones p ON p.id = t.publicacion_id
+                    WHERE t.vendedor_id = publicaciones.vendedor_id AND p.tipo = 'venta' AND t.estado_pago = 'concretado'),
+                   (SELECT count(*) FROM reclamos r JOIN transacciones_escrow t ON t.id = r.transaccion_id
+                    WHERE t.vendedor_id = publicaciones.vendedor_id AND r.devuelta)
             FROM publicaciones 
             WHERE id = %s;
         """
@@ -392,7 +393,8 @@ def obtener_publicacion_por_id(id: UUID):
             "id": pub[0], "vendedor_id": pub[1], "institucion_id": pub[2],
             "titulo": pub[3], "descripcion": pub[4], "categoria": pub[5],
             "talle": pub[6], "tipo": pub[7], "precio": pub[8],
-            "estado": pub[9], "imagenes_urls": pub[10], "fecha_publicacion": pub[11]
+            "estado": pub[9], "imagenes_urls": pub[10], "fecha_publicacion": pub[11],
+            "ventas_concretadas": pub[12], "ventas_fallidas": pub[13]
         }
         
     except HTTPException:

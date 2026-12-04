@@ -50,5 +50,10 @@ class PublicacionResponse(PublicacionBase):
     class Config:
         from_attributes = True
 
+class PublicacionDetalle(PublicacionResponse):
+    # Reputación del vendedor, calculada con sus operaciones
+    ventas_concretadas: int
+    ventas_fallidas: int
+
 class PublicacionPropia(PublicacionResponse):
     aviso: Optional[str] = None  # Solo lo ve el dueño: por eso no está en la respuesta pública

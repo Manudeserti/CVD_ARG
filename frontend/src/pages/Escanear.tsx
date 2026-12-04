@@ -58,7 +58,7 @@ export default function Escanear() {
             />
           </div>
           <Mensaje>{error}</Mensaje>
-          <p className="mx-auto max-w-80 text-center text-sm text-suave italic">Escaneá solo después de entregar la donación. Con el escaneo la operación queda cerrada.</p>
+          <p className="mx-auto max-w-80 text-center text-sm text-suave italic">Escaneá solo después de entregar el artículo y, si es una venta, de cobrar el efectivo. Con el escaneo la operación queda cerrada.</p>
         </>
       )}
     </main>

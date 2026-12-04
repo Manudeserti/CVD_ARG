@@ -55,12 +55,13 @@ CREATE TABLE transacciones_escrow (
     monto                NUMERIC(10, 2) NOT NULL,
     comision_plataforma  NUMERIC(10, 2) NOT NULL DEFAULT 0,
     id_pago_externo      TEXT, -- Pago de la comisión
-    estado_pago          VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado_pago IN ('pendiente', 'confirmado', 'concretado', 'cancelado', 'reembolsado', 'vencido', 'no_vino', 'en_reclamo')),
+    estado_pago          VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado_pago IN ('pendiente', 'confirmado', 'concretado', 'cancelado', 'reembolsado', 'vencido', 'no_vino', 'en_reclamo', 'arrepentido', 'cancelo_vendedor')),
     qr_token             UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),
     fecha_creacion       TIMESTAMPTZ NOT NULL DEFAULT now(),
     fecha_cierre         TIMESTAMPTZ,
     vence_el             TIMESTAMPTZ NOT NULL,
     extendida            BOOLEAN NOT NULL DEFAULT false,
+    contacto_visto_en    TIMESTAMPTZ, -- Cuándo el comprador de una venta tocó "Ver contacto"
     -- Último QR de cobro del vendedor (orden de Mercado Pago)
     orden_id             TEXT,
     orden_qr             TEXT,
@@ -80,8 +81,9 @@ CREATE TABLE cuentas_mp (
 CREATE TABLE reclamos (
     id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     transaccion_id   UUID NOT NULL UNIQUE REFERENCES transacciones_escrow(id),
-    motivo           VARCHAR(20) NOT NULL CHECK (motivo IN ('vendedor_no_fue', 'no_responde', 'no_era_lo_publicado')),
+    motivo           VARCHAR(20) NOT NULL CHECK (motivo IN ('vendedor_no_fue', 'no_responde', 'no_era_lo_publicado', 'vendedor_cancelo')),
     detalle          TEXT NOT NULL,
+    foto             TEXT, -- Obligatoria si el artículo no era lo publicado
     respuesta        TEXT, -- Descargo del vendedor; si lo confirma, se resuelve sin descargo
     devuelta         BOOLEAN,
     fecha_creacion   TIMESTAMPTZ NOT NULL DEFAULT now(),

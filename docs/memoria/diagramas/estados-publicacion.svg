@@ -36,14 +36,14 @@
 <path d="M850 110H651" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
 <text x="720" y="126" text-anchor="start">cancelar, avisarNoVino,</text>
 <text x="720" y="140" text-anchor="start">vencerPlazo</text>
-<text x="720" y="154" text-anchor="start">[comisión sin pagar]</text>
+<text x="720" y="154" text-anchor="start">[contacto sin ver]</text>
 <path d="M870 120V340H651" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
 <text x="720" y="300" text-anchor="start">reclamar,</text>
 <text x="720" y="314" text-anchor="start">vencerPlazo</text>
-<text x="720" y="328" text-anchor="start">[comisión pagada]</text>
+<text x="720" y="328" text-anchor="start">[contacto visto]</text>
 <path d="M950 120V439" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
 <text x="958" y="270" text-anchor="start">precioPagado,</text>
-<text x="958" y="284" text-anchor="start">confirmarEntrega [donación]</text>
+<text x="958" y="284" text-anchor="start">confirmarEntrega</text>
 <path d="M440 420V499" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#flecha)"/>
 <text x="450" y="470" text-anchor="start">darDeBaja</text>
 </svg>

@@ -23,14 +23,14 @@ El trabajo desarrolla un prototipo académico de plataforma web responsiva, con 
 - catálogo con filtros por provincia, ciudad, institución y tipo de artículo;
 - publicaciones de venta y de donación;
 - reserva del artículo con el pago de una comisión porcentual en las ventas, mediante una pasarela de pago, y reglas para devolverla cuando falla el vendedor;
-- pago del precio en el encuentro con un código QR de la cuenta del vendedor, que cierra la venta, y validación presencial de las donaciones con un código QR de entrega;
+- pago del precio en el encuentro, con un código QR de la cuenta del vendedor o en efectivo, y validación presencial con un código QR de entrega de las donaciones y de las ventas en efectivo;
 - intercambio de los datos de contacto entre las partes de cada operación.
 
-**Cambio respecto del protocolo.** El protocolo preveía que la plataforma retuviera el pago hasta confirmar la entrega. El 02/12/2026 se reemplazó por la comisión por adelantado y el pago en el encuentro, para no custodiar dinero de terceros (decisión [004](../decisiones/004-comision-por-adelantado.md) y capítulo 04). La validación presencial con QR se mantiene. Falta formalizar el cambio ante la cátedra.
+**Cambio respecto del protocolo.** El protocolo preveía que la plataforma retuviera el pago hasta confirmar la entrega. El 02/12/2026 se reemplazó por la comisión por adelantado y el pago en el encuentro, para no custodiar dinero de terceros (decisión [004](../decisiones/004-comision-por-adelantado.md) y capítulo 04). El 03/12/2026 se redefinieron las reglas de la comisión y se permitió pagar el precio en efectivo (decisión [005](../decisiones/005-rediseno-de-la-comision.md)). La validación presencial con QR se mantiene. Falta formalizar el cambio ante la cátedra.
 
-El protocolo marca como opcionales las instituciones por demanda, las alertas automáticas, el módulo de administración y la calificación de usuarios. De esas funcionalidades se implementó el alta de colegios a pedido, con una pantalla mínima para resolver las solicitudes, y los reclamos de la comisión.
+El protocolo marca como opcionales las instituciones por demanda, las alertas automáticas, el módulo de administración y la calificación de usuarios. De esas funcionalidades se implementó el alta de colegios a pedido, con una pantalla mínima para resolver las solicitudes, los reclamos de la comisión y una reputación simple del vendedor, calculada con sus operaciones.
 
-Quedan fuera del alcance el envío por correo, porque el modelo se basa en el encuentro presencial, y los pagos fuera de las billeteras virtuales. Por tratarse de un prototipo, la comisión se paga en el entorno de pruebas de Mercado Pago y el cobro con QR se verificó con pagos reales de bajo monto. El capítulo 04 analiza qué haría falta para operar con público real.
+Quedan fuera del alcance el envío por correo, porque el modelo se basa en el encuentro presencial. El protocolo también dejaba afuera los pagos fuera de las billeteras virtuales: la plataforma no procesa pagos en efectivo, pero permite que el precio se pague así y registra la entrega. Por tratarse de un prototipo, la comisión se paga en el entorno de pruebas de Mercado Pago y el cobro con QR se verificó con pagos reales de bajo monto. El capítulo 04 analiza qué haría falta para operar con público real.
 
 ## Objetivos
 
@@ -49,7 +49,7 @@ Desarrollar una plataforma que centralice, optimice y asegure la compra, venta y
 | OE-3 | Implementar un catálogo que permita encontrar artículos por ubicación, institución y tipo | Casos de prueba del catálogo aprobados |
 | OE-4 | Implementar la publicación de artículos en venta y en donación | Casos de prueba de publicaciones aprobados |
 | OE-5 | Integrar una pasarela de pago (Mercado Pago) que permita cobrar la comisión de cada reserva, devolverla cuando falla el vendedor y que el vendedor cobre en su propia cuenta | Comisión, vinculación y devolución verificadas contra Mercado Pago |
-| OE-6 | Implementar la validación presencial de la operación mediante un código QR: el de cobro en las ventas y el de entrega en las donaciones | Cobro verificado con un pago real y escaneo verificado con celulares reales |
+| OE-6 | Implementar la validación presencial de la operación mediante un código QR: el de cobro en las ventas con Mercado Pago, y el de entrega en las donaciones y en las ventas en efectivo | Cobro verificado con un pago real y escaneo verificado con celulares reales |
 | OE-7 | Facilitar el contacto entre las partes de cada operación | Casos de prueba de contacto aprobados |
 | OE-8 | Desplegar la plataforma y validarla frente a los requerimientos | Plan de pruebas ejecutado sobre el sistema publicado |
 

@@ -47,7 +47,7 @@
 <path d="M1065 325H835" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
 <text x="950.0" y="320" text-anchor="middle">orden</text>
 <path d="M435 377H475V395H445" fill="none" stroke="#111" marker-end="url(#llena)"/>
-<text x="481" y="390">[comisión pagada y cancela el vendedor] devolver_comision(id, idPago)</text>
+<text x="481" y="390">[comisión pagada y contacto sin ver] devolver_comision(id, idPago)</text>
 <path d="M443 435H825" stroke="#111" marker-end="url(#llena)"/>
 <text x="634.0" y="430" text-anchor="middle">reembolsar(idPago, claveDeIdempotencia)</text>
 <path d="M835 455H1065" stroke="#111" marker-end="url(#llena)"/>

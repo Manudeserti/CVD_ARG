@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { api, mensajeDe, type Publicacion, type Transaccion } from '../api'
+import { api, mensajeDe, type PublicacionDetalle, type Transaccion } from '../api'
 import { useSesion } from '../sesion'
 import { AvisoComision, Cargando, claseBoton, claseTarjeta, detalleDe, Foto, Icono, Mensaje, precioTexto, useInstituciones } from '../ui'
 
@@ -48,18 +48,23 @@ function Carrusel({ urls, titulo }: { urls: string[]; titulo: string }) {
   )
 }
 
+function reputacion({ ventas_concretadas: ok, ventas_fallidas: mal }: PublicacionDetalle) {
+  if (!ok && !mal) return 'todavía no tiene ventas'
+  return `${ok} ${ok === 1 ? 'venta concretada' : 'ventas concretadas'} · ${mal} ${mal === 1 ? 'fallida' : 'fallidas'} por el vendedor`
+}
+
 export default function Detalle() {
   const { id } = useParams()
   const { usuario } = useSesion()
   const instituciones = useInstituciones()
   const navegar = useNavigate()
   const ubicacion = useLocation()
-  const [pub, setPub] = useState<Publicacion | null>(null)
+  const [pub, setPub] = useState<PublicacionDetalle | null>(null)
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
 
   useEffect(() => {
-    api<Publicacion>(`/api/publicaciones/${id}`).then(setPub).catch((e) => setError(mensajeDe(e)))
+    api<PublicacionDetalle>(`/api/publicaciones/${id}`).then(setPub).catch((e) => setError(mensajeDe(e)))
   }, [id])
 
   if (error && !pub) return <Mensaje>{error}</Mensaje>
@@ -92,6 +97,7 @@ export default function Detalle() {
           <div className="text-[13px] text-suave">{detalleDe(pub, instituciones)}</div>
           <div className="font-mano text-[34px] leading-none lg:text-[44px]">{precioTexto(pub.tipo, pub.precio)}</div>
           {pub.descripcion && <p className="leading-relaxed whitespace-pre-line">{pub.descripcion}</p>}
+          {pub.tipo === 'venta' && <p className="text-sm"><strong>Vendedor:</strong> {reputacion(pub)}</p>}
         </section>
         {pub.tipo === 'venta' && pub.estado === 'disponible' && !esMia && (
           <AvisoComision precio={pub.precio} comision={(Number(pub.precio) * 0.05).toFixed(2)} />

@@ -66,8 +66,8 @@ export function TarjetaArticulo({ titulo, detalle, precio, foto, indice }: { tit
 export function AvisoComision({ precio, comision }: { precio: string; comision: string }) {
   return (
     <div className="flex flex-col gap-1.5 rounded-2xl bg-amarillo/40 p-3 text-sm leading-normal">
-      <p>Para reservar pagás la comisión de CVD: <strong>{precioTexto('venta', comision)}</strong>. El precio ({precioTexto('venta', precio)}) se lo pagás al vendedor en el encuentro, después de revisar el artículo.</p>
-      <p><strong>La comisión no se devuelve si te arrepentís o no vas.</strong> Si falla el vendedor, podés reclamarla.</p>
+      <p>Para reservar pagás la comisión de CVD: <strong>{precioTexto('venta', comision)}</strong>. El precio ({precioTexto('venta', precio)}) se lo pagás al vendedor en el encuentro, después de revisar el artículo: en efectivo o, si lo ofrece, con Mercado Pago.</p>
+      <p>Después de pagar tenés 24 horas para arrepentirte y te la devolvemos. <strong>Una vez que ves el contacto del vendedor, no se devuelve si te arrepentís o no vas.</strong> Si falla el vendedor, podés reclamarla.</p>
     </div>
   )
 }

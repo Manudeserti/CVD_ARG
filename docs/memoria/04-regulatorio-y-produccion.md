@@ -1,6 +1,6 @@
 # 04 · Consideraciones regulatorias y camino a producción
 
-> Borrador. Decisiones relacionadas: [002](../decisiones/002-retencion-de-fondos.md), [003](../decisiones/003-backend-en-vercel.md), [004](../decisiones/004-comision-por-adelantado.md).
+> Borrador. Decisiones relacionadas: [002](../decisiones/002-retencion-de-fondos.md), [003](../decisiones/003-backend-en-vercel.md), [004](../decisiones/004-comision-por-adelantado.md), [005](../decisiones/005-rediseno-de-la-comision.md).
 
 ## Marco regulatorio
 
@@ -21,13 +21,23 @@ El cambio tiene un costo: el comprador pierde la protección de la retención. A
 
 El prototipo no opera con público real (R-02).
 
+### Derecho de arrepentimiento
+
+La plataforma le cobra al comprador un servicio contratado por internet. La Ley 24.240 (art. 34) y el Código Civil y Comercial (art. 1110) le dan 10 días para arrepentirse, sin que pueda renunciar a ese derecho. La Disposición 954/2025 aclara, en su artículo 3 b), que el botón de arrepentimiento no rige si el consumidor "efectivamente haya utilizado o consumido" el servicio.
+
+La decisión 005 se apoya en esa excepción. El servicio se usa cuando el comprador toca "Ver contacto":
+- **Antes de tocarlo**, puede arrepentirse sin dar motivos y se le devuelve todo. Si no hace nada en 24 horas, se le devuelve igual.
+- **Después de tocarlo**, no se devuelve por arrepentirse. La aplicación se lo avisa antes.
+
+Quedan dudas que tiene que resolver un abogado: la excepción está en una disposición, que vale menos que la ley, y no dice qué pasa con un servicio que empezó y no terminó. La decisión 005 tiene el detalle y las fuentes.
+
 ## Qué hace Mercado Pago con el dinero
 
 Depende del medio de cobro.
 
 **Checkout Pro (la comisión).** Al consultar los pagos de prueba a la API se observó que Mercado Pago no le acredita el dinero en el momento a quien cobra: el pago queda aprobado, pero con `money_release_status: pending` y una fecha de liberación unos 18 días posterior. Es decir, Mercado Pago ya aplica su propia retención antes de que el dinero esté disponible.
 
-El plazo de liberación depende de la configuración de la cuenta y del medio de pago; el valor observado corresponde a las cuentas de prueba usadas. Como las operaciones terminan antes de esos 18 días (7 días, o 14 si se extiende el plazo), casi todas las devoluciones de la comisión ocurren mientras Mercado Pago todavía la retiene.
+El plazo de liberación depende de la configuración de la cuenta y del medio de pago; el valor observado corresponde a las cuentas de prueba usadas. Como las operaciones terminan antes de esos 18 días (7 días, o 14 si se extiende el plazo, más 2 como máximo antes de ver el contacto), casi todas las devoluciones de la comisión ocurren mientras Mercado Pago todavía la retiene.
 
 **Código QR (el precio).** En el cobro real del 02/12/2026 la liberación fue inmediata: `money_release_date` coincidió con `date_approved`. El vendedor puede comprobar el pago antes de entregar el artículo.
 
@@ -39,6 +49,8 @@ Mercado Pago le descuenta al vendedor. En dos cobros reales de $ 100 se acredita
 | Tarjeta de crédito | $ 89,39 | $ 3,00 | $ 7,61 |
 
 La retención es la de SIRTAC para una cuenta no inscripta en Buenos Aires. No se encontró cómo excluir la tarjeta de crédito al crear el código. La aplicación se lo avisa al vendedor cuando publica.
+
+**Efectivo (el precio).** El vendedor recibe el precio completo. Como la comisión ya está cobrada, a la plataforma no le cambia. A cambio, no queda más comprobante que el escaneo del código de entrega.
 
 ## Pruebas contra Mercado Pago
 
@@ -108,18 +120,18 @@ La causa de la última falla no está confirmada. Se sospecha de combinar una ap
 
 ### Cobertura automática
 
-El resto de los caminos de devolución (cancelación del vendedor, reclamos, pago tardío de una reserva cancelada y pago doble) están cubiertos por los tests automáticos, que simulan las respuestas de Mercado Pago (capítulo 08).
+El resto de los caminos de devolución (arrepentimiento, cancelación del vendedor, reclamos, pago tardío de una reserva cancelada y pago doble) están cubiertos por los tests automáticos, que simulan las respuestas de Mercado Pago (capítulo 08).
 
 ## Camino a producción
 
 Antes de operar con dinero y usuarios reales:
 
 1. **Consulta legal.** Confirmar que cobrar solo la comisión deja a la plataforma fuera del registro del BCRA y de las obligaciones de la UIF, y definir su responsabilidad como intermediario (Ley 24.240).
-2. **Derecho de arrepentimiento.** En las compras a distancia hay 10 días para arrepentirse, y las reglas actuales no devuelven la comisión por ese motivo. Hay que resolver si alcanza a la comisión.
+2. **Derecho de arrepentimiento.** Consultar si la solución de "Ver contacto" alcanza, si son válidas las 48 horas para reclamar (Ley 24.240, art. 10 bis) y agregar el botón de arrepentimiento en la página de inicio.
 3. **Ubicación de la sucursal.** El QR presencial exige una. La plataforma carga el centro de la localidad del vendedor; hay que confirmar con Mercado Pago que lo acepta para personas sin comercio.
 4. **Activar las credenciales de producción** de Checkout Pro, con su webhook y su clave secreta, y reemplazar las de prueba en Vercel.
 5. **Permitir cuentas reales**, quitando la variable `MP_QR_PRUEBA`.
 6. **Pasar Vercel al plan Pro**, porque el plan gratuito es solo para uso no comercial. También permite revisar los vencimientos más de una vez por día.
-7. **Definir quién atiende los reclamos** y con qué criterio.
+7. **Definir quién atiende los reclamos.** El criterio está en RN-30.
 
 Si más adelante se quisiera volver a proteger el precio, las alternativas son las de la decisión 002: retención propia con inscripción en el BCRA, reserva de valores (solo con tarjeta de crédito) o pago dividido de Mercado Pago.

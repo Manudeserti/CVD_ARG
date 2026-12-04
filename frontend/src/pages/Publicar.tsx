@@ -118,13 +118,13 @@ export default function Publicar() {
       </div>
 
       {tipo === 'venta' && vinculada === false && (
-        <Mensaje tipo="info">Para vender, primero <Link to="/cobros" className="font-semibold underline">vinculá tu cuenta de Mercado Pago</Link>.</Mensaje>
+        <Mensaje tipo="info">Vas a cobrar en efectivo. Si también querés cobrar con QR, <Link to="/cobros" className="font-semibold underline">vinculá tu cuenta de Mercado Pago</Link>.</Mensaje>
       )}
       {tipo === 'venta' && (
         <label className={claseEtiqueta}>
           Precio
           <input className={claseCampo} type="number" inputMode="decimal" min="1" step="0.01" required {...campo('precio')} />
-          <span className="font-normal text-suave">El comprador te paga este precio y, aparte, le paga a CVD una comisión del 5 %. Mercado Pago puede descontarte cargos e impuestos de lo que cobres.</span>
+          <span className="font-normal text-suave">El comprador te paga este precio y, aparte, le paga a CVD una comisión del 5 %. Si te paga con el QR, Mercado Pago puede descontarte cargos e impuestos; en efectivo cobrás todo.</span>
         </label>
       )}
 
@@ -163,7 +163,7 @@ export default function Publicar() {
       )}
 
       <Mensaje>{error}</Mensaje>
-      <button className={claseBoton} disabled={enviando || subiendo || (tipo === 'venta' && vinculada === false)}>{pidiendoAlta ? 'Publicar y pedir el alta' : 'Publicar'}</button>
+      <button className={claseBoton} disabled={enviando || subiendo}>{pidiendoAlta ? 'Publicar y pedir el alta' : 'Publicar'}</button>
       </div>
     </form>
   )

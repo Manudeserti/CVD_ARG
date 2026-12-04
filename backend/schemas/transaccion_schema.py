@@ -12,6 +12,7 @@ class TransaccionCreate(BaseModel):
 class ReclamoResponse(BaseModel):
     motivo: str
     detalle: str
+    foto: Optional[str] = None
     respuesta: Optional[str] = None
     devuelta: Optional[bool] = None
     respondido: bool = False
@@ -27,14 +28,15 @@ class TransaccionResponse(BaseModel):
     monto: Decimal = Field(..., decimal_places=2)
     comision_plataforma: Decimal = Field(..., decimal_places=2)
     id_pago_externo: Optional[str] = None
-    estado_pago: Literal['pendiente', 'confirmado', 'concretado', 'cancelado', 'reembolsado', 'vencido', 'no_vino', 'en_reclamo']
+    estado_pago: Literal['pendiente', 'confirmado', 'concretado', 'cancelado', 'reembolsado', 'vencido', 'no_vino', 'en_reclamo', 'arrepentido', 'cancelo_vendedor']
     
-    # Seguridad y tiempos (el qr_token es solo de las donaciones y para quien recibe)
+    # Seguridad y tiempos (el qr_token es solo para quien recibe el artículo)
     qr_token: Optional[UUID] = None
     fecha_creacion: datetime
     fecha_cierre: Optional[datetime] = None
     vence_el: datetime
     extendida: bool = False
+    contacto_visto: bool = False
     reclamo: Optional[ReclamoResponse] = None
     puede_reclamar: bool = False
 
@@ -47,14 +49,21 @@ class TransaccionResponse(BaseModel):
         from_attributes = True
 
 
-# Código de entrega de una donación
+# Código de entrega de una donación o de una venta en efectivo
 class TransaccionEntregar(BaseModel):
     qr_token: UUID = Field(..., description="El token único del código QR")
 
 
 class ReclamoCreate(BaseModel):
-    motivo: Literal['vendedor_no_fue', 'no_responde', 'no_era_lo_publicado']
+    motivo: Literal['vendedor_no_fue', 'no_responde', 'no_era_lo_publicado', 'vendedor_cancelo']
     detalle: str = Field(..., min_length=10, max_length=1000)
+    foto: Optional[str] = None
+
+    @model_validator(mode="after")
+    def mal_publicado_exige_foto(self):
+        if self.motivo == 'no_era_lo_publicado' and not self.foto:
+            raise ValueError("Para reclamar que no era lo publicado hay que subir una foto")
+        return self
 
 
 class ReclamoRespuesta(BaseModel):

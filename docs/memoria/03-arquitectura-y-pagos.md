@@ -1,6 +1,6 @@
 # 03 · Arquitectura y flujo de pago
 
-> Borrador. Decisiones relacionadas: [001](../decisiones/001-stack-frontend.md), [003](../decisiones/003-backend-en-vercel.md), [004](../decisiones/004-comision-por-adelantado.md) (reemplaza a la [002](../decisiones/002-retencion-de-fondos.md)).
+> Borrador. Decisiones relacionadas: [001](../decisiones/001-stack-frontend.md), [003](../decisiones/003-backend-en-vercel.md), [004](../decisiones/004-comision-por-adelantado.md) (reemplaza a la [002](../decisiones/002-retencion-de-fondos.md)), [005](../decisiones/005-rediseno-de-la-comision.md) (cambia las reglas de la 004).
 
 ## Componentes
 
@@ -20,9 +20,9 @@ El diagrama de despliegue y componentes está en el [capítulo 07](07-diseno-del
 | Pago | Cuándo | Quién cobra | Cómo |
 |---|---|---|---|
 | Comisión (5 %) | Dentro de las 24 horas de la reserva | La plataforma | Checkout Pro |
-| Precio | En el encuentro, con el artículo a la vista | El vendedor, en su cuenta | Código QR de Mercado Pago, que genera la plataforma con autorización del vendedor |
+| Precio | En el encuentro, con el artículo a la vista | El vendedor, en su cuenta | Código QR de Mercado Pago, que genera la plataforma con autorización del vendedor, o efectivo |
 
-El precio nunca pasa por la cuenta de la plataforma (R-07). Para generar el código en la cuenta del vendedor hacen falta dos cosas: su autorización, que se pide una sola vez con OAuth, y una sucursal con una caja, que Mercado Pago exige para el QR presencial y que la plataforma crea al vincular la cuenta.
+El precio nunca pasa por la cuenta de la plataforma (R-07). Si se paga en efectivo, la plataforma solo registra que el vendedor escaneó el código de entrega del comprador. Para generar el código de cobro en la cuenta del vendedor hacen falta dos cosas: su autorización, que se pide una sola vez con OAuth, y una sucursal con una caja, que Mercado Pago exige para el QR presencial y que la plataforma crea al vincular la cuenta.
 
 La plataforma usa dos aplicaciones de Mercado Pago: una para Checkout Pro y otra para el código QR. Cada una firma sus avisos con su propia clave.
 
@@ -68,13 +68,13 @@ El pago se confirma por dos caminos que no dependen entre sí:
 
 Como el aviso puede llegar después de que el comprador vuelve, la pantalla consulta las operaciones cada 5 segundos hasta ver la suya confirmada.
 
-### CU-18 · Cobrar una venta
+### CU-18 · Cobrar una venta con QR
 
-![Diagrama de secuencia de CU-18 Cobrar una venta](diagramas/secuencia-cobrar.svg)
+![Diagrama de secuencia de CU-18 Cobrar una venta con QR](diagramas/secuencia-cobrar.svg)
 
-**Figura 3.3.** Diagrama de secuencia de CU-18 Cobrar una venta. Fuente: elaboración propia.
+**Figura 3.3.** Diagrama de secuencia de CU-18 Cobrar una venta con QR. Fuente: elaboración propia.
 
-`generar_qr_de_cobro` bloquea la operación y verifica que quien pide sea el vendedor y que la comisión esté pagada. Si ya hay un código vigente devuelve el mismo, para que nunca existan dos códigos que se puedan pagar por la misma venta.
+`generar_qr_de_cobro` bloquea la operación y verifica que quien pide sea el vendedor y que el comprador ya haya visto el contacto. Si ya hay un código vigente devuelve el mismo, para que nunca existan dos códigos que se puedan pagar por la misma venta.
 
 El aviso dice de qué operación es, pero eso sirve solo para ubicarla. Lo que cierra la venta es la orden consultada a Mercado Pago: tiene que estar pagada, ser de esa operación y por el precio exacto (RN-20).
 
@@ -82,7 +82,9 @@ El aviso dice de qué operación es, pero eso sirve solo para ubicarla. Lo que c
 
 ![Diagrama de secuencia de CU-12 Cancelar una operación](diagramas/secuencia-cancelar.svg)
 
-**Figura 3.4.** Diagrama de secuencia de CU-12 Cancelar una operación, cuando hay que anular el código de cobro y devolver la comisión. Fuente: elaboración propia.
+**Figura 3.4.** Diagrama de secuencia de CU-12 Cancelar una operación, con sus dos acciones opcionales: anular el código de cobro y devolver la comisión. Fuente: elaboración propia.
+
+Las dos acciones nunca ocurren en la misma cancelación: el código de cobro existe recién después de ver el contacto, y la devolución ocurre solo antes de verlo. Por eso cada mensaje lleva su condición.
 
 `cancelar_transaccion` lee la operación con bloqueo de fila, para que una cancelación y un cobro simultáneos no se pisen. También verifica que el usuario sea parte de la operación y que esta siga en curso. Las dos llamadas a Mercado Pago se hacen antes de modificar la base. Los dos cambios en la base, el de la operación y el de la publicación, se confirman juntos al final.
 
@@ -93,6 +95,7 @@ El aviso dice de qué operación es, pero eso sirve solo para ubicarla. Lo que c
 - **Pago tardío o repetido.** Si llega un pago aprobado para una reserva ya cancelada, o un segundo pago de la misma comisión, se devuelve automáticamente (RN-27).
 - **Devoluciones seguras de reintentar.** Cada devolución se envía con una clave de idempotencia; si se reintenta, Mercado Pago no devuelve dos veces.
 - **Primero Mercado Pago, después la base.** Si Mercado Pago rechaza una devolución o no puede anular un código, la operación queda como estaba.
+- **Una operación vencida por vez.** La tarea diaria cierra cada operación en su propia transacción. Si Mercado Pago rechaza una devolución, las demás se cierran igual y esa se reintenta al día siguiente.
 - **Un solo código de cobro vigente.** Vale 15 minutos. Antes de generar otro se consulta si el anterior se pagó, por si el aviso no llegó.
 - **La credencial del vendedor se renueva sola.** Dura 180 días y se renueva cuando le faltan 30, la primera vez que se usa. La nueva se guarda en una transacción propia, porque la anterior deja de servir aunque después falle la operación que la pidió.
 - **Comisión sin efectivo.** La preferencia excluye los medios en efectivo, porque se acreditan después de las 24 horas que dura la reserva. La preferencia vence con ese mismo plazo.
@@ -102,13 +105,14 @@ El aviso dice de qué operación es, pero eso sirve solo para ubicarla. Lo que c
 | Plazo | Valor | Qué pasa al vencer |
 |---|---|---|
 | Pago de la comisión | 24 horas desde la reserva | La venta pasa a `cancelado` y el artículo vuelve al catálogo |
-| Encuentro (venta) | 7 días desde el pago de la comisión, más 7 si se extiende | La venta pasa a `vencido`, la comisión no se devuelve y el artículo queda en pausa |
+| Ver el contacto | 24 horas desde el pago de la comisión | La venta pasa a `arrepentido`, la comisión se devuelve y el artículo vuelve al catálogo |
+| Encuentro (venta) | 7 días desde que se ve el contacto, más 7 si se extiende | La venta pasa a `vencido`, la comisión no se devuelve y el artículo queda en pausa |
 | Encuentro (donación) | 4 días | Se cancela y el artículo vuelve al catálogo |
 | Código de cobro | 15 minutos | El vendedor puede generar otro |
-| Reclamar | 48 horas desde el vencimiento o el aviso de que no fue | Ya no se puede reclamar |
-| Responder un reclamo | 48 horas | Decide el administrador |
+| Reclamar | 48 horas desde el vencimiento, la cancelación del vendedor o el aviso de que no fue | Ya no se puede reclamar |
+| Responder un reclamo | 48 horas | Se devuelve la comisión |
 
-Los vencimientos de las operaciones se revisan una vez por día (R-03), así que pueden aplicarse hasta un día después, o más si hay un código de cobro reciente.
+Los vencimientos de las operaciones y de los reclamos se revisan una vez por día (R-03), así que pueden aplicarse hasta un día después, o más si hay un código de cobro reciente.
 
 ## Referencias
 

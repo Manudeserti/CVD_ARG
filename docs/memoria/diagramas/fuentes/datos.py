@@ -44,7 +44,7 @@ tabla(420, 380, 260, 'transacciones_escrow', [
     '«PK» id : uuid', '«FK» publicacion_id : uuid', '«FK» comprador_id : uuid', '«FK» vendedor_id : uuid',
     'monto : numeric(10, 2)', 'comision_plataforma : numeric(10, 2)', 'id_pago_externo : text',
     'estado_pago : varchar(20)', 'qr_token : uuid', 'fecha_creacion : timestamptz', 'fecha_cierre : timestamptz',
-    'vence_el : timestamptz', 'extendida : boolean', 'orden_id : text', 'orden_qr : text', 'orden_vence : timestamptz'])
+    'vence_el : timestamptz', 'contacto_visto_en : timestamptz', 'extendida : boolean', 'orden_id : text', 'orden_qr : text', 'orden_vence : timestamptz'])
 tabla(830, 380, 230, 'solicitudes_institucion', [
     '«PK» id : uuid', '«FK» publicacion_id : uuid', '«FK» solicitante_id : uuid', 'nombre : varchar(150)',
     'ciudad : varchar(100)', 'provincia : varchar(100)', 'estado : varchar(20)', 'fecha_creacion : timestamptz'])
@@ -53,7 +53,7 @@ tabla(40, 715, 250, 'cuentas_mp', [
     '«PK» «FK» usuario_id : uuid', 'access_token : bytea', 'refresh_token : bytea', 'token_vence : timestamptz',
     'caja_id : varchar(40)', 'fecha_vinculacion : timestamptz'])
 tabla(830, 655, 230, 'reclamos', [
-    '«PK» id : uuid', '«FK» transaccion_id : uuid', 'motivo : varchar(20)', 'detalle : text', 'respuesta : text',
+    '«PK» id : uuid', '«FK» transaccion_id : uuid', 'motivo : varchar(20)', 'detalle : text', 'foto : text', 'respuesta : text',
     'devuelta : boolean', 'fecha_creacion : timestamptz', 'fecha_respuesta : timestamptz', 'fecha_resolucion : timestamptz'])
 
 # multiplicidad 1 = la clave ajena es obligatoria (NOT NULL); 0..1 = puede quedar vacía
@@ -63,8 +63,8 @@ asociacion('M550 296V380', [(560, 312, '1'), (556, 376, '0..*')])
 asociacion('M120 248V440H420', [(130, 264, '1'), (126, 280, 'comprador', 1), (390, 434, '0..*')])
 asociacion('M220 248V500H420', [(230, 264, '1'), (226, 280, 'vendedor', 1), (390, 494, '0..*')])
 asociacion('M680 270H760V420H830', [(690, 262, '1'), (802, 414, '0..1')])
-asociacion('M60 248V700H780V585H940V556', [(70, 264, '1'), (0, 296, 'solicitante', 1), (946, 572, '0..*')])
-asociacion('M90 248V715', [(96, 264, '1'), (96, 709, '0..1')])
+asociacion('M60 248V708H780V585H940V556', [(70, 264, '1'), (0, 296, 'solicitante', 1), (946, 572, '0..*')])
+asociacion('M90 248V715', [(96, 264, '1'), (96, 703, '0..1')])
 asociacion('M680 630H740V760H830', [(700, 624, '1'), (802, 754, '0..1')])
 
 # rombo relleno del lado de la tabla referenciada: la clave ajena es obligatoria y no puede existir

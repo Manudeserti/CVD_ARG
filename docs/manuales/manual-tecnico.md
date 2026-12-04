@@ -92,9 +92,9 @@ Prueba de navegador del recorrido completo: necesita Chrome, la base de prueba d
 
 ## Mercado Pago: QR de cobro
 
-Las reglas y las pruebas están en la [decisión 004](../decisiones/004-comision-por-adelantado.md). Con un vendedor de prueba vinculado, Mercado Pago no crea el QR: se probó con una cuenta real.
+Las reglas están en la [decisión 005](../decisiones/005-rediseno-de-la-comision.md) y las pruebas en la [004](../decisiones/004-comision-por-adelantado.md). Vincular la cuenta es opcional: sin ella, el vendedor cobra en efectivo. Con un vendedor de prueba vinculado, Mercado Pago no crea el QR: se probó con una cuenta real.
 
-1. Si la base ya existía, ejecutar una sola vez `backend/database/migraciones/2026-12-comision-adelantada.sql`.
+1. Si la base ya existía, ejecutar una sola vez, en este orden, `2026-12-comision-adelantada.sql` y `2026-12-rediseno-comision.sql`, de `backend/database/migraciones/`.
 2. Crear una aplicación `CVD_ARG_QR` (producto: Código QR) y cargar las variables `MP_QR_*` y `CLAVE_CIFRADO`.
 3. En la aplicación, cargar como URL de redirección `{FRONTEND_URL}/cobros`, exactamente igual, y dejar PKCE desactivado.
 4. En Webhooks, configurar `{BACKEND_URL}/api/pagos/webhook-qr` con el evento **Order (Mercado Pago)**.

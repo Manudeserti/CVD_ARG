@@ -1,8 +1,8 @@
 # 005 · Rediseño de la comisión
 
-**Fecha:** 03/12/2026 · **Estado:** Definida por el autor · **sin programar**
+**Fecha:** 03/12/2026 · **Estado:** Definida por el autor · programada y probada en una base local · **sin publicar**
 
-> Cambia las formas de pago y las reglas de la comisión de la decisión [004](004-comision-por-adelantado.md). Hasta que se programe, el sistema funciona como dice la 004.
+> Cambia las formas de pago y las reglas de la comisión de la decisión [004](004-comision-por-adelantado.md). Hasta que se publique, el sistema en línea funciona como dice la 004.
 
 ## Contexto
 
@@ -64,6 +64,14 @@ Vincular la cuenta de Mercado Pago deja de ser obligatorio para vender. Quien no
 **La reputación:** la publicación muestra una línea calculada con las operaciones existentes, por ejemplo "12 ventas concretadas · 1 fallida por el vendedor". Se suma una fallida cada vez que se devuelve la comisión por una falla del vendedor.
 
 Las donaciones no cambian.
+
+## Detalles definidos al programar
+
+- **El vendedor cancela antes de que el comprador vea el contacto:** la comisión se devuelve sola y no suma una fallida. El comprador puede volver a reservar.
+- **Si pasan las 24 horas sin ver el contacto**, cuenta como arrepentimiento: ese comprador no puede volver a reservar el mismo artículo. Si no, se podría bloquear un artículo sin pagar nada.
+- **"El vendedor no responde"** sigue siendo un motivo de reclamo, con las mismas reglas que "no fue".
+- **El panel del administrador** muestra la foto, cuántas veces reclamó antes el comprador y cuántas fallidas tiene el vendedor. Los pedidos porque canceló el vendedor no cuentan como reclamos anteriores.
+- **Los plazos se revisan una vez por día**, así que las devoluciones automáticas pueden demorar hasta un día más.
 
 ## Justificación
 
@@ -127,7 +135,7 @@ El prototipo no opera con público real (R-02). El botón de arrepentimiento en 
 
 ## Consecuencias
 
-- Hay que cambiar el sistema, los requerimientos, los casos de uso, los diagramas, el plan de pruebas y el capítulo 04.
+- El sistema ya está cambiado. Falta actualizar los requerimientos, los casos de uso, los diagramas, el plan de pruebas y el capítulo 04.
 - Los informes de avance dicen que el precio se paga con QR: falta sumar el efectivo.
 - Al director se le había dicho que cancelar antes de las 24 horas devuelve la comisión. Hay que contarle la regla definitiva.
 - Estimado: de 12 a 16 horas.

@@ -33,16 +33,22 @@ export interface Publicacion {
   imagenes_urls: string[]
   aviso?: string | null
 }
-export type EstadoPago = 'pendiente' | 'confirmado' | 'concretado' | 'cancelado' | 'reembolsado' | 'vencido' | 'no_vino' | 'en_reclamo'
+export interface PublicacionDetalle extends Publicacion {
+  ventas_concretadas: number
+  ventas_fallidas: number
+}
+export type EstadoPago = 'pendiente' | 'confirmado' | 'concretado' | 'cancelado' | 'reembolsado' | 'vencido' | 'no_vino' | 'en_reclamo' | 'arrepentido' | 'cancelo_vendedor'
 export const MOTIVOS_RECLAMO = {
   vendedor_no_fue: 'El vendedor no fue al encuentro',
   no_responde: 'El vendedor no responde',
   no_era_lo_publicado: 'El artículo está roto o no es lo publicado',
+  vendedor_cancelo: 'El vendedor canceló',
 }
 export type MotivoReclamo = keyof typeof MOTIVOS_RECLAMO
 export interface Reclamo {
   motivo: MotivoReclamo
   detalle: string
+  foto: string | null
   respuesta: string | null
   devuelta: boolean | null
   respondido: boolean
@@ -51,6 +57,9 @@ export interface ReclamoPendiente {
   id: string
   motivo: MotivoReclamo
   detalle: string
+  foto: string | null
+  reclamos_previos: number
+  fallidas: number
   respuesta: string | null
   titulo: string
   comision_plataforma: string
@@ -74,6 +83,7 @@ export interface Transaccion {
   estado_pago: EstadoPago
   vence_el: string
   extendida: boolean
+  contacto_visto: boolean
   reclamo: Reclamo | null
   puede_reclamar: boolean
   qr_token: string | null

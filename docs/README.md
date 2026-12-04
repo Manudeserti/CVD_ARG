@@ -41,4 +41,4 @@ Registro corto de cada decisión importante: contexto, opciones, decisión y con
 - [002 · Retención de fondos](decisiones/002-retencion-de-fondos.md)
 - [003 · Backend en Vercel en lugar de Render](decisiones/003-backend-en-vercel.md)
 - [004 · Comisión por adelantado y pago en el encuentro](decisiones/004-comision-por-adelantado.md)
-- [005 · Rediseño de la comisión](decisiones/005-rediseno-de-la-comision.md) (sin programar)
+- [005 · Rediseño de la comisión](decisiones/005-rediseno-de-la-comision.md) (programada, sin publicar)

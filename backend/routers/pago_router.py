@@ -1,7 +1,7 @@
 from uuid import UUID
 from fastapi import APIRouter, Body, HTTPException, Request, status
 from database.database import cursor_db, get_db_connection, error_interno
-from routers.transaccion_router import PLAZO_ENCUENTRO_DIAS, registrar_cobro
+from routers.transaccion_router import PLAZO_CONTACTO_HORAS, registrar_cobro
 from utils import cuentas, pagos
 
 router = APIRouter(
@@ -46,12 +46,12 @@ def webhook_mercadopago(request: Request):
         estado_actual, pago_anterior = transaccion
 
         if estado_actual == 'pendiente':
-            # 3. Caso normal: desde acá corre el plazo para encontrarse
+            # 3. Caso normal: desde acá corre el plazo para ver el contacto o arrepentirse
             cursor.execute('''
                 UPDATE transacciones_escrow
-                SET estado_pago = 'confirmado', id_pago_externo = %s, vence_el = now() + make_interval(days => %s)
+                SET estado_pago = 'confirmado', id_pago_externo = %s, vence_el = now() + make_interval(hours => %s)
                 WHERE id = %s;
-            ''', (str(pago["id"]), PLAZO_ENCUENTRO_DIAS['venta'], pago["external_reference"]))
+            ''', (str(pago["id"]), PLAZO_CONTACTO_HORAS, pago["external_reference"]))
 
         elif pago_anterior is None:
             # 4. Pagó una reserva que ya estaba cancelada (por ejemplo, porque venció): se devuelve

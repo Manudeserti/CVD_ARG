@@ -33,6 +33,7 @@ os.environ["MP_QR_WEBHOOK_SECRET"] = "secreto-webhook-qr-de-prueba"
 os.environ["MP_QR_CLIENT_ID"] = "123"
 os.environ["CLAVE_CIFRADO"] = "clave-de-cifrado-solo-para-tests"
 os.environ["FRONTEND_URL"] = "https://frontend.test"
+os.environ["SUPABASE_URL"] = "https://proyecto.supabase.co"
 BACKEND = Path(__file__).parents[1]
 sys.path.insert(0, str(BACKEND))
 
@@ -148,8 +149,6 @@ def vincular(headers):
 
 
 def publicar(headers, tipo="venta", precio=10000, institucion_id=None):
-    if tipo == "venta" and not client.get("/api/cobros/", headers=headers).json()["vinculada"]:
-        vincular(headers)
     r = client.post("/api/publicaciones/", headers=headers, json={
         "titulo": "Buzo del colegio", "categoria": "indumentaria", "talle": "10",
         "tipo": tipo, "precio": precio, "institucion_id": institucion_id
@@ -206,16 +205,42 @@ def estado_de(transaccion):
     return sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (transaccion["id"],))[0][0]
 
 
-def reservar_y_pagar_comision(mp):
+def reservar_y_pagar_comision(mp, ver_contacto=True):
     """Devuelve (vendedor, comprador, publicación, operación, pago de la comisión)."""
     _, vendedor = usuario()
+    vincular(vendedor)
     _, comprador = usuario()
     pub = publicar(vendedor)
     compra = comprar(comprador, pub).json()
-    return vendedor, comprador, pub, compra, pagar(mp, compra["id"])
+    pago_id = pagar(mp, compra["id"])
+    if ver_contacto:
+        assert accion("ver-contacto", comprador, compra["id"]).status_code == 200
+    return vendedor, comprador, pub, compra, pago_id
 
 
-RECLAMO = {"motivo": "no_era_lo_publicado", "detalle": "El buzo tenía un agujero en la manga."}
+def foto_de(usuario_id):
+    return f"{os.environ['SUPABASE_URL']}/storage/v1/object/public/publicaciones/{usuario_id}/{uuid4()}.jpg"
+
+
+def ver_contacto(headers, compra):
+    return client.get(f"/api/transacciones/{compra['id']}/contacto", headers=headers).status_code
+
+
+def mia(headers):
+    """La última operación del usuario, como la ve en su lista."""
+    return client.get("/api/transacciones/mis-transacciones", headers=headers).json()[0]
+
+
+def reputacion(publicacion_id):
+    r = client.get(f"/api/publicaciones/{publicacion_id}").json()
+    return r["ventas_concretadas"], r["ventas_fallidas"]
+
+
+def plazo_en_horas(compra):
+    return sql("SELECT round(extract(epoch FROM vence_el - now()) / 3600) FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0]
+
+
+RECLAMO = {"motivo": "vendedor_no_fue", "detalle": "Lo esperé una hora y no apareció."}
 
 
 def estado_publicacion(publicacion_id):
@@ -226,13 +251,14 @@ def test_venta_completa(mp):
     _, vendedor = usuario()
     _, comprador = usuario()
     _, otro = usuario()
+    vincular(vendedor)
     pub = publicar(vendedor)
 
     r = comprar(comprador, pub)
     assert r.status_code == 201
     compra = r.json()
     assert compra["comision_plataforma"] == "500.00"
-    assert compra["qr_token"] is None # El código de entrega es solo de las donaciones
+    assert compra["qr_token"] is None # El código de entrega aparece recién al ver el contacto
 
     # Nadie más puede comprar un artículo reservado
     assert comprar(otro, pub).status_code == 400
@@ -250,6 +276,21 @@ def test_venta_completa(mp):
     pago_id = pagar(mp, compra["id"])
     assert sql("SELECT estado_pago, id_pago_externo FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0] == ("confirmado", pago_id)
     assert accion("pago", comprador, compra["id"]).status_code == 400
+
+    # Con la comisión pagada todavía nadie ve el contacto del otro, ni se puede cobrar, extender o reclamar
+    assert plazo_en_horas(compra) == 24
+    assert ver_contacto(comprador, compra) == ver_contacto(vendedor, compra) == 400
+    assert mia(comprador)["qr_token"] is None and mia(comprador)["contacto_visto"] is False
+    for nombre, quien, datos in (("qr", vendedor, None), ("no-vino", vendedor, None), ("extender", comprador, None), ("reclamo", comprador, RECLAMO)):
+        assert accion(nombre, quien, compra["id"], datos).status_code == 400
+
+    # Solo el comprador lo habilita, y desde ahí corren los 7 días. Tocarlo otra vez no alarga el plazo
+    assert accion("ver-contacto", vendedor, compra["id"]).status_code == 403
+    assert accion("ver-contacto", comprador, compra["id"]).status_code == 200
+    assert plazo_en_horas(compra) == 7 * 24
+    sql("UPDATE transacciones_escrow SET vence_el = vence_el - interval '1 day' WHERE id = %s", (compra["id"],))
+    accion("ver-contacto", comprador, compra["id"])
+    assert plazo_en_horas(compra) == 6 * 24
 
     for parte in (comprador, vendedor):
         assert client.get(f"/api/transacciones/{compra['id']}/contacto", headers=parte).json()["email"].endswith("@test.com")
@@ -272,6 +313,8 @@ def test_venta_completa(mp):
     assert avisar_qr(mp, orden).status_code == 200 # Los reintentos no cambian nada
     assert estado_de(compra) == "concretado" and estado_publicacion(pub) == "vendido"
 
+    assert reputacion(pub) == (1, 0)
+
     # Cerrada la venta no hay nada que cancelar, reclamar ni extender
     assert accion("cancelar", comprador, compra["id"]).status_code == 400
     assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
@@ -279,12 +322,9 @@ def test_venta_completa(mp):
     assert mp.reembolsos == []
 
 
-def test_para_vender_hay_que_vincular_la_cuenta(mp):
+def test_vincular_la_cuenta(mp):
     _, vendedor = usuario()
     _, otro = usuario()
-    datos = {"titulo": "Buzo", "categoria": "indumentaria", "tipo": "venta", "precio": 100}
-    assert client.post("/api/publicaciones/", headers=vendedor, json=datos).status_code == 400
-
     lugar = {"provincia": "Buenos Aires", "localidad": "Mar del Plata"}
     assert client.post("/api/cobros/vincular", headers=vendedor, json={**lugar, "localidad": "Inexistente"}).status_code == 400
     url = client.post("/api/cobros/vincular", headers=vendedor, json=lugar).json()["url"]
@@ -297,7 +337,7 @@ def test_para_vender_hay_que_vincular_la_cuenta(mp):
     assert client.get("/api/cobros/", headers={"Authorization": f"Bearer {state}"}).status_code == 401
 
     assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": state}).status_code == 200
-    assert client.post("/api/publicaciones/", headers=vendedor, json=datos).status_code == 201
+    assert client.get("/api/cobros/", headers=vendedor).json()["vinculada"] is True
     # Los tokens se guardan cifrados
     assert all(b"token-" not in bytes(fila[0]) for fila in sql("SELECT access_token FROM cuentas_mp"))
 
@@ -315,13 +355,37 @@ def test_en_prueba_no_se_vinculan_cuentas_reales(mp, monkeypatch):
     assert client.post("/api/cobros/autorizacion", headers=vendedor, json=pedido).status_code == 200
 
 
-def test_no_se_reserva_si_el_vendedor_no_tiene_cuenta():
-    vendedor_id, vendedor = usuario()
+def test_venta_en_efectivo_sin_cuenta_vinculada(mp):
+    _, vendedor = usuario()
     _, comprador = usuario()
     pub = publicar(vendedor)
-    sql("DELETE FROM cuentas_mp WHERE usuario_id = %s", (vendedor_id,))
-    assert comprar(comprador, pub).status_code == 400
-    assert estado_publicacion(pub) == "disponible"
+    compra = comprar(comprador, pub).json()
+    pagar(mp, compra["id"])
+    codigo = {"qr_token": sql("SELECT qr_token::text FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0]}
+    entregar = lambda quien: client.post("/api/transacciones/entregar", headers=quien, json=codigo).status_code  # noqa: E731
+
+    # Antes de ver el contacto el código no sirve; después lo ve solo el comprador y lo escanea solo el vendedor
+    assert entregar(vendedor) == 400
+    accion("ver-contacto", comprador, compra["id"])
+    assert mia(comprador)["qr_token"] == codigo["qr_token"] and mia(vendedor)["qr_token"] is None
+    assert accion("qr", vendedor, compra["id"]).status_code == 400 # Sin cuenta no hay QR de cobro
+    assert entregar(comprador) == 403
+    assert entregar(vendedor) == 200
+    assert estado_de(compra) == "concretado" and estado_publicacion(pub) == "vendido" and reputacion(pub) == (1, 0)
+    assert entregar(vendedor) == 400
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400 and mp.reembolsos == []
+
+
+def test_no_se_cobra_dos_veces_en_efectivo_y_con_qr(mp):
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    codigo = {"qr_token": mia(comprador)["qr_token"]}
+    accion("qr", vendedor, compra["id"])
+    orden = mp.ordenes[ultima_orden(mp)]
+    orden["status"] = "processed"
+    assert client.post("/api/transacciones/entregar", headers=vendedor, json=codigo).status_code == 409
+    orden["status"] = "created"
+    assert client.post("/api/transacciones/entregar", headers=vendedor, json=codigo).status_code == 200
+    assert orden["status"] == "canceled"
 
 
 def test_el_token_del_vendedor_se_renueva_antes_de_vencer(mp):
@@ -361,25 +425,67 @@ def test_el_cobro_tiene_que_ser_de_esa_operacion_y_por_ese_monto(mp):
     assert estado_de(compra) == "confirmado"
 
 
-def test_la_comision_se_devuelve_solo_si_cancela_el_vendedor(mp):
+def test_cancelar_antes_de_ver_el_contacto_devuelve_la_comision(mp):
     _, otro = usuario()
 
-    # Cancela el comprador: la pierde y el artículo vuelve al catálogo
-    _, comprador, pub, compra, _ = reservar_y_pagar_comision(mp)
+    # Se arrepiente el comprador: sin motivo ni formulario, pero no puede volver a reservar ese artículo
+    _, comprador, pub, compra, pago_id = reservar_y_pagar_comision(mp, ver_contacto=False)
     assert accion("cancelar", otro, compra["id"]).status_code == 403
-    assert accion("cancelar", comprador, compra["id"]).json()["estado_pago"] == "cancelado"
-    assert mp.reembolsos == [] and estado_publicacion(pub) == "disponible"
-    # Se arrepintió: no puede reclamar
-    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
-
-    # Cancela el vendedor: se devuelve
-    vendedor, _, pub, compra, pago_id = reservar_y_pagar_comision(mp)
     mp.falla_devolver = True # Si Mercado Pago la rechaza, no cambia nada
-    assert accion("cancelar", vendedor, compra["id"]).status_code == 502
+    assert accion("cancelar", comprador, compra["id"]).status_code == 502
     assert estado_de(compra) == "confirmado" and estado_publicacion(pub) == "reservado"
     mp.falla_devolver = False
+    assert accion("cancelar", comprador, compra["id"]).json()["estado_pago"] == "arrepentido"
+    assert mp.reembolsos == [pago_id] and estado_publicacion(pub) == "disponible" and reputacion(pub) == (0, 0)
+    assert accion("ver-contacto", comprador, compra["id"]).status_code == 400
+    assert comprar(comprador, pub).status_code == 400
+    assert comprar(otro, pub).status_code == 201
+
+    # Cancela el vendedor: se devuelve sola, no suma una fallida y el comprador puede volver a reservar
+    vendedor, comprador, pub, compra, pago_id = reservar_y_pagar_comision(mp, ver_contacto=False)
     assert accion("cancelar", vendedor, compra["id"]).json()["estado_pago"] == "reembolsado"
-    assert mp.reembolsos == [pago_id] and estado_publicacion(pub) == "disponible"
+    assert mp.reembolsos[-1] == pago_id and reputacion(pub) == (0, 0)
+    assert comprar(comprador, pub).status_code == 201
+
+
+def test_cancelar_despues_de_ver_el_contacto(mp):
+    # Cancela el comprador: la pierde y no puede reclamar
+    _, comprador, pub, compra, _ = reservar_y_pagar_comision(mp)
+    assert accion("cancelar", comprador, compra["id"]).json()["estado_pago"] == "cancelado"
+    assert estado_publicacion(pub) == "disponible"
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
+
+    # Cancela el vendedor: no se devuelve sola, el comprador la tiene que pedir y al vendedor le cuenta como fallida
+    vendedor, comprador, pub, compra, pago_id = reservar_y_pagar_comision(mp)
+    accion("qr", vendedor, compra["id"]) # Anulado al cancelar: no impide pedir la devolución
+    assert accion("cancelar", vendedor, compra["id"]).json()["estado_pago"] == "cancelo_vendedor"
+    assert mp.reembolsos == [] and estado_publicacion(pub) == "disponible" and mia(comprador)["puede_reclamar"] is True
+    pedido = {"motivo": "vendedor_cancelo", "detalle": "Me avisó que ya lo había vendido."}
+    assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400 # Ese motivo no corresponde
+    mp.falla_devolver = True
+    assert accion("reclamo", comprador, compra["id"], pedido).status_code == 502
+    assert estado_de(compra) == "cancelo_vendedor" and mia(comprador)["reclamo"] is None
+    mp.falla_devolver = False
+    assert accion("reclamo", comprador, compra["id"], pedido).json()["estado_pago"] == "reembolsado"
+    assert mp.reembolsos == [pago_id] and reputacion(pub) == (0, 1)
+    assert accion("reclamo", comprador, compra["id"], pedido).status_code == 400
+
+    # Pasadas 48 horas ya no, y ese motivo no sirve si el vendedor no canceló
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    assert accion("reclamo", comprador, compra["id"], pedido).status_code == 400
+    accion("cancelar", vendedor, compra["id"])
+    sql("UPDATE transacciones_escrow SET fecha_cierre = now() - interval '49 hours' WHERE id = %s", (compra["id"],))
+    assert accion("reclamo", comprador, compra["id"], pedido).status_code == 400
+
+
+def test_reclamar_que_no_era_lo_publicado_exige_una_foto_propia(mp):
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    reclamo = {"motivo": "no_era_lo_publicado", "detalle": "El buzo tenía un agujero en la manga."}
+    assert accion("reclamo", comprador, compra["id"], reclamo).status_code == 422
+    assert accion("reclamo", comprador, compra["id"], {**reclamo, "foto": foto_de(compra["vendedor_id"])}).status_code == 400
+    foto = foto_de(compra["comprador_id"])
+    assert accion("reclamo", comprador, compra["id"], {**reclamo, "foto": foto}).status_code == 201
+    assert mia(vendedor)["reclamo"]["foto"] == foto
 
 
 def test_no_se_cancela_con_un_pago_de_qr_en_curso(mp):
@@ -401,12 +507,11 @@ def test_no_se_cancela_con_un_pago_de_qr_en_curso(mp):
 
 def test_extender_una_sola_vez(mp):
     vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
-    dias = lambda: sql("SELECT round(extract(epoch FROM vence_el - now()) / 86400) FROM transacciones_escrow WHERE id = %s", (compra["id"],))[0][0]  # noqa: E731
-    assert dias() == 7
+    assert plazo_en_horas(compra) == 7 * 24
     _, otro = usuario()
     assert accion("extender", otro, compra["id"]).status_code == 403
     assert accion("extender", comprador, compra["id"]).status_code == 200
-    assert dias() == 14
+    assert plazo_en_horas(compra) == 14 * 24
     assert accion("extender", vendedor, compra["id"]).status_code == 400
 
 
@@ -416,10 +521,9 @@ def test_no_vino_y_reclamo_dentro_de_las_48_horas(mp):
     assert accion("no-vino", vendedor, compra["id"]).status_code == 200
     assert estado_de(compra) == "no_vino" and estado_publicacion(pub) == "disponible" and mp.reembolsos == []
 
-    ver = lambda: client.get("/api/transacciones/mis-transacciones", headers=comprador).json()[0]  # noqa: E731
-    assert ver()["puede_reclamar"] is True
+    assert mia(comprador)["puede_reclamar"] is True
     sql("UPDATE transacciones_escrow SET fecha_cierre = now() - interval '49 hours' WHERE id = %s", (compra["id"],))
-    assert ver()["puede_reclamar"] is False
+    assert mia(comprador)["puede_reclamar"] is False
     assert accion("reclamo", comprador, compra["id"], RECLAMO).status_code == 400
 
     # En plazo se puede, y el artículo que ya volvió al catálogo no se toca
@@ -439,7 +543,7 @@ def test_reclamo_que_el_vendedor_confirma(mp):
 
     assert accion("reclamo/responder", comprador, compra["id"], {"confirma": True}).status_code == 403
     assert accion("reclamo/responder", vendedor, compra["id"], {"confirma": True}).status_code == 200
-    assert estado_de(compra) == "reembolsado" and mp.reembolsos == [pago_id]
+    assert estado_de(compra) == "reembolsado" and mp.reembolsos == [pago_id] and reputacion(pub) == (0, 1)
 
     # El vendedor decide si vuelve a publicar
     _, otro = usuario()
@@ -449,7 +553,7 @@ def test_reclamo_que_el_vendedor_confirma(mp):
     assert client.put(f"/api/publicaciones/{pub}/republicar", headers=vendedor).status_code == 400
 
 
-def test_reclamo_que_decide_el_administrador(mp):
+def test_reclamo_que_niega_el_vendedor(mp):
     _, admin = usuario(admin=True)
     en_panel = lambda: [r for r in client.get("/api/reclamos/", headers=admin).json() if r["detalle"] == detalle]  # noqa: E731
 
@@ -465,31 +569,55 @@ def test_reclamo_que_decide_el_administrador(mp):
     negar = {"confirma": False, "respuesta": "El buzo estaba en perfecto estado."}
     assert accion("reclamo/responder", vendedor, compra["id"], negar).status_code == 200
     assert accion("reclamo/responder", vendedor, compra["id"], {"confirma": True}).status_code == 400
-    assert en_panel()[0]["respuesta"] == negar["respuesta"]
+    en_el_panel = en_panel()[0]
+    assert en_el_panel["respuesta"] == negar["respuesta"] and (en_el_panel["reclamos_previos"], en_el_panel["fallidas"]) == (0, 0)
     assert client.get("/api/reclamos/", headers=comprador).status_code == 403
     assert resolver(comprador, True).status_code == 403
     assert resolver(admin, False).status_code == 200
     assert estado_de(compra) == "cancelado" and mp.reembolsos == [] and en_panel() == []
     assert resolver(admin, True).status_code == 404 # Ya resuelto
 
-    # El vendedor no responde en 48 horas: le toca al administrador, y devuelve
+    # Segundo reclamo del mismo comprador, contra un vendedor que ya tiene una fallida: el panel muestra los antecedentes
     detalle = f"Detalle {uuid4()}"
-    _, comprador, _, compra, pago_id = reservar_y_pagar_comision(mp)
+    vendedor, _, _, fallida, _ = reservar_y_pagar_comision(mp)
+    accion("cancelar", vendedor, fallida["id"])
+    sql("INSERT INTO reclamos (transaccion_id, motivo, detalle, devuelta) VALUES (%s, 'vendedor_cancelo', 'x', true)", (fallida["id"],))
+    compra = comprar(comprador, publicar(vendedor)).json()
+    pago_id = pagar(mp, compra["id"])
+    accion("ver-contacto", comprador, compra["id"])
     accion("reclamo", comprador, compra["id"], {**RECLAMO, "detalle": detalle})
-    sql("UPDATE reclamos SET fecha_creacion = now() - interval '49 hours' WHERE transaccion_id = %s", (compra["id"],))
-    reclamo_id = en_panel()[0]["id"]
+    accion("reclamo/responder", vendedor, compra["id"], negar)
+    en_el_panel = en_panel()[0]
+    assert (en_el_panel["reclamos_previos"], en_el_panel["fallidas"]) == (1, 1)
+    reclamo_id = en_el_panel["id"]
     assert resolver(admin, True).status_code == 200
     assert estado_de(compra) == "reembolsado" and mp.reembolsos == [pago_id]
 
     # Nadie resuelve un reclamo de su propia operación
-    _, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
+    vendedor, comprador, _, compra, _ = reservar_y_pagar_comision(mp)
     accion("reclamo", comprador, compra["id"], RECLAMO)
-    sql("UPDATE reclamos SET fecha_creacion = now() - interval '49 hours' WHERE transaccion_id = %s", (compra["id"],))
+    accion("reclamo/responder", vendedor, compra["id"], negar)
     reclamo_id = sql("SELECT id::text FROM reclamos WHERE transaccion_id = %s", (compra["id"],))[0][0]
     sql("UPDATE usuarios SET rol = 'admin' WHERE id = %s", (compra["comprador_id"],))
     email = sql("SELECT email FROM usuarios WHERE id = %s", (compra["comprador_id"],))[0][0]
     token = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"}).json()["access_token"]
     assert resolver({"Authorization": f"Bearer {token}"}, True).status_code == 403
+
+
+def test_reclamo_sin_respuesta_se_devuelve_solo(mp):
+    vencer = lambda: client.get("/api/transacciones/vencer", headers=CRON).status_code  # noqa: E731
+    vendedor, comprador, pub, compra, pago_id = reservar_y_pagar_comision(mp)
+    accion("reclamo", comprador, compra["id"], RECLAMO)
+    assert vencer() == 200 and estado_de(compra) == "en_reclamo" # Todavía está en plazo
+    sql("UPDATE reclamos SET fecha_creacion = now() - interval '49 hours' WHERE transaccion_id = %s", (compra["id"],))
+    negar = {"confirma": False, "respuesta": "El buzo estaba en perfecto estado."}
+    assert accion("reclamo/responder", vendedor, compra["id"], negar).status_code == 400 # Ya es tarde para negarlo
+
+    mp.falla_devolver = True # Se reintenta al día siguiente
+    assert vencer() == 200 and estado_de(compra) == "en_reclamo"
+    mp.falla_devolver = False
+    assert vencer() == 200 and estado_de(compra) == "reembolsado" and reputacion(pub) == (0, 1)
+    assert pago_id in mp.reembolsos and vencer() == 200 and mp.reembolsos.count(pago_id) == 1
 
 
 def test_donacion_sin_pago():
@@ -553,19 +681,28 @@ def test_pagar_dos_veces_la_comision_devuelve_la_segunda(mp):
 
 def test_vencimientos(mp):
     _, vendedor = usuario()
+    vincular(vendedor)
     _, comprador = usuario()
 
     vencer = lambda t: sql("UPDATE transacciones_escrow SET vence_el = now() - interval '1 minute' WHERE id = %s", (t["id"],))  # noqa: E731
 
-    # Venta con la comisión pagada y el plazo vencido: no se devuelve y el artículo queda en pausa
+    # Venta con el contacto visto y el plazo vencido: no se devuelve y el artículo queda en pausa
     pub_pagada = publicar(vendedor)
     pagada = comprar(comprador, pub_pagada).json()
     pagar(mp, pagada["id"])
+    accion("ver-contacto", comprador, pagada["id"])
     vencer(pagada)
+
+    # Venta con la comisión pagada y el contacto sin ver: se devuelve
+    pub_sin_ver = publicar(vendedor)
+    sin_ver = comprar(comprador, pub_sin_ver).json()
+    pago_sin_ver = pagar(mp, sin_ver["id"])
+    vencer(sin_ver)
 
     # Con un QR recién mostrado se espera: pueden estar pagando en este momento
     en_encuentro = comprar(comprador, publicar(vendedor)).json()
     pagar(mp, en_encuentro["id"])
+    accion("ver-contacto", comprador, en_encuentro["id"])
     accion("qr", vendedor, en_encuentro["id"])
     vencer(en_encuentro)
 
@@ -587,7 +724,8 @@ def test_vencimientos(mp):
 
     assert client.get("/api/transacciones/vencer", headers=CRON).status_code == 200
     estado = lambda t: sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (t["id"],))[0][0]  # noqa: E731
-    assert estado(pagada) == "vencido" and mp.reembolsos == []
+    assert estado(pagada) == "vencido" and estado(sin_ver) == "arrepentido" and mp.reembolsos == [pago_sin_ver]
+    assert estado_publicacion(pub_sin_ver) == "disponible" and comprar(comprador, pub_sin_ver).status_code == 400
     assert estado(en_encuentro) == "confirmado"
     assert estado(impaga) == "cancelado"
     assert estado(donacion) == "pendiente"

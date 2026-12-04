@@ -2,7 +2,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from database.database import cursor_db
-from routers.transaccion_router import PLAZO_RECLAMO_HORAS, devolver_comision
+from routers.transaccion_router import devolver_comision
 from utils.security import requerir_admin
 
 router = APIRouter(
@@ -10,8 +10,8 @@ router = APIRouter(
     tags=["Reclamos (administrador)"]
 )
 
-# Le toca al administrador cuando el vendedor negó el reclamo o no respondió a tiempo
-LE_TOCA_AL_ADMIN = f"(r.fecha_respuesta IS NOT NULL OR r.fecha_creacion < now() - interval '{PLAZO_RECLAMO_HORAS} hours')"
+# Le toca al administrador cuando el vendedor negó el reclamo. Si no respondió, la comisión se devuelve sola
+LE_TOCA_AL_ADMIN = "r.fecha_respuesta IS NOT NULL"
 
 
 class Resolucion(BaseModel):
@@ -21,13 +21,19 @@ class Resolucion(BaseModel):
 @router.get("/", status_code=status.HTTP_200_OK, dependencies=[Depends(requerir_admin)])
 def listar_reclamos():
     """
-    Reclamos que esperan una decisión del administrador.
+    Reclamos que esperan una decisión del administrador, con los antecedentes de las partes.
+    Los pedidos porque canceló el vendedor no cuentan como antecedente: no dependen de la palabra del comprador.
     """
     with cursor_db("Error al obtener los reclamos") as cursor:
         cursor.execute(f'''
-            SELECT r.id, r.motivo, r.detalle, r.respuesta, p.titulo, t.comision_plataforma,
+            SELECT r.id, r.motivo, r.detalle, r.foto, r.respuesta, p.titulo, t.comision_plataforma,
                    c.nombre || ' ' || c.apellido AS comprador, c.email AS comprador_email,
-                   v.nombre || ' ' || v.apellido AS vendedor, v.email AS vendedor_email
+                   v.nombre || ' ' || v.apellido AS vendedor, v.email AS vendedor_email,
+                   (SELECT count(*) FROM reclamos r2 JOIN transacciones_escrow t2 ON t2.id = r2.transaccion_id
+                    WHERE t2.comprador_id = t.comprador_id AND r2.id <> r.id AND r2.fecha_creacion <= r.fecha_creacion
+                      AND r2.motivo <> 'vendedor_cancelo') AS reclamos_previos,
+                   (SELECT count(*) FROM reclamos r2 JOIN transacciones_escrow t2 ON t2.id = r2.transaccion_id
+                    WHERE t2.vendedor_id = t.vendedor_id AND r2.devuelta) AS fallidas
             FROM reclamos r
             JOIN transacciones_escrow t ON t.id = r.transaccion_id
             JOIN publicaciones p ON p.id = t.publicacion_id

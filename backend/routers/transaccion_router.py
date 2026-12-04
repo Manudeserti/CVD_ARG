@@ -4,7 +4,7 @@ from uuid import UUID
 from schemas.transaccion_schema import TransaccionCreate, TransaccionResponse, TransaccionEntregar, ContactoResponse, ReclamoCreate, ReclamoRespuesta
 from database.database import cursor_db, get_db_connection, error_interno
 from utils.security import get_usuario_actual, requerir_cron
-from utils import cuentas, pagos
+from utils import cuentas, fotos, pagos
 
 
 router = APIRouter(
@@ -13,15 +13,22 @@ router = APIRouter(
 )
 
 PORCENTAJE_COMISION = Decimal('0.05') # 5% de comisión para la plataforma
-# Plazo desde que se paga la comisión (venta) o se pide el artículo (donación)
+# Con la comisión pagada, para ver el contacto o arrepentirse
+PLAZO_CONTACTO_HORAS = 24
+# Plazo desde que el comprador ve el contacto (venta) o se pide el artículo (donación)
 PLAZO_ENCUENTRO_DIAS = {'venta': 7, 'donacion': 4}
 PLAZO_RECLAMO_HORAS = 48
-# Reclama el comprador con la operación en curso, o hasta 48 horas después de que venció o el vendedor avisó que faltó
-SE_PUEDE_RECLAMAR = f"""(t.estado_pago = 'confirmado'
-    OR t.estado_pago IN ('vencido', 'no_vino') AND t.fecha_cierre > now() - interval '{PLAZO_RECLAMO_HORAS} hours')"""
+# Reclama el comprador después de ver el contacto: con la operación en curso, o hasta 48 horas después
+# de que venció, de que canceló el vendedor o de que este avisó que el comprador faltó
+SE_PUEDE_RECLAMAR = f"""(t.estado_pago = 'confirmado' AND t.contacto_visto_en IS NOT NULL
+    OR t.estado_pago IN ('vencido', 'no_vino', 'cancelo_vendedor') AND t.fecha_cierre > now() - interval '{PLAZO_RECLAMO_HORAS} hours')"""
+# Operaciones que cierra la tarea diaria. Con un QR recién mostrado se espera a mañana: pueden estar pagando
+VENCIO = f"""(t.estado_pago IN ('pendiente', 'confirmado') AND t.vence_el < now()
+        AND (t.orden_vence IS NULL OR t.orden_vence < now() - interval '5 minutes')
+    OR t.estado_pago = 'en_reclamo' AND r.fecha_respuesta IS NULL AND r.fecha_creacion < now() - interval '{PLAZO_RECLAMO_HORAS} hours')"""
 MAX_DONACIONES_PENDIENTES = 3 # Evita que una sola persona reserve todas las donaciones del catálogo
 
-# Estados en los que cada parte puede ver los datos de contacto de la otra
+# Estados en los que cada parte puede ver los datos de contacto de la otra (en una venta, además, el comprador tocó "Ver contacto")
 ESTADOS_CON_CONTACTO = {'venta': ('confirmado', 'concretado', 'en_reclamo'), 'donacion': ('pendiente', 'concretado')}
 
 
@@ -63,9 +70,12 @@ def iniciar_transaccion(
         if str(vendedor_id) == str(comprador_id):
             raise HTTPException(status_code=400, detail="No puedes comprar tu propio artículo")
 
-        # Sin cuenta vinculada el vendedor no podría mostrar el QR de cobro en el encuentro
-        if tipo_publicacion == 'venta' and not cuentas.esta_vinculada(cursor, vendedor_id):
-            raise HTTPException(status_code=400, detail="El vendedor todavía no vinculó su cuenta de Mercado Pago, así que este artículo no se puede reservar.")
+        # Arrepentirse no cuesta nada: sin este límite, alguien podría bloquear un artículo reservándolo una y otra vez
+        cursor.execute('''
+            SELECT 1 FROM transacciones_escrow WHERE publicacion_id = %s AND comprador_id = %s AND estado_pago = 'arrepentido';
+        ''', (str(compra.publicacion_id), str(comprador_id)))
+        if cursor.fetchone():
+            raise HTTPException(status_code=400, detail="Ya reservaste este artículo y te arrepentiste, así que no podés volver a reservarlo.")
 
         if tipo_publicacion == 'donacion':
             # Bloqueamos al usuario para que dos pedidos simultáneos no pasen ambos el tope
@@ -163,17 +173,19 @@ def obtener_mis_transacciones(
     cursor = conexion.cursor()
 
     try:
-        # El código de entrega es solo de las donaciones y solo lo ve quien recibe el artículo:
-        # si quien dona lo viera, podría confirmar la entrega sin encontrarse con nadie.
+        # El código de entrega solo lo ve quien recibe el artículo: si lo viera quien lo entrega,
+        # podría confirmar la entrega sin encontrarse con nadie. En una venta aparece al ver el contacto.
         cursor.execute(f'''
             SELECT t.id, t.publicacion_id, t.comprador_id, t.vendedor_id, t.monto, t.comision_plataforma,
                    t.id_pago_externo, t.estado_pago,
-                   CASE WHEN t.comprador_id = %s AND p.tipo = 'donacion' THEN t.qr_token END,
+                   CASE WHEN t.comprador_id = %s AND (p.tipo = 'donacion' OR t.estado_pago = 'confirmado' AND t.contacto_visto_en IS NOT NULL)
+                        THEN t.qr_token END,
                    t.fecha_creacion, t.fecha_cierre,
                    p.titulo, p.tipo, p.imagenes_urls[1],
                    t.vence_el, t.extendida,
                    r.motivo, r.detalle, r.respuesta, r.devuelta, r.fecha_respuesta IS NOT NULL,
-                   r.id IS NULL AND t.comprador_id = %s AND {SE_PUEDE_RECLAMAR}
+                   r.id IS NULL AND t.comprador_id = %s AND {SE_PUEDE_RECLAMAR},
+                   t.contacto_visto_en IS NOT NULL, r.foto
             FROM transacciones_escrow t
             JOIN publicaciones p ON p.id = t.publicacion_id
             LEFT JOIN reclamos r ON r.transaccion_id = t.id
@@ -203,8 +215,9 @@ def obtener_mis_transacciones(
                 "imagen": t[13],
                 "vence_el": t[14],
                 "extendida": t[15],
-                "reclamo": {"motivo": t[16], "detalle": t[17], "respuesta": t[18], "devuelta": t[19], "respondido": t[20]} if t[16] else None,
-                "puede_reclamar": t[21]
+                "reclamo": {"motivo": t[16], "detalle": t[17], "respuesta": t[18], "devuelta": t[19], "respondido": t[20], "foto": t[23]} if t[16] else None,
+                "puede_reclamar": t[21],
+                "contacto_visto": t[22]
             })
 
         return resultado
@@ -222,31 +235,31 @@ def confirmar_entrega(
     usuario_actual = Depends(get_usuario_actual)
 ):
     """
-    Escaneo del código de entrega de una donación. Las ventas se cierran solas cuando se paga el QR de cobro.
+    Escaneo del código de entrega de una donación o de una venta cobrada en efectivo.
+    Las ventas cobradas con el QR de Mercado Pago se cierran solas.
     """
     with cursor_db("Error al confirmar la entrega") as cursor:
-        # Bloqueamos la fila, así una cancelación simultánea no puede pisar el escaneo (o al revés)
         cursor.execute('''
-            SELECT t.id, t.vendedor_id, t.publicacion_id, t.estado_pago
+            SELECT t.id, p.tipo
             FROM transacciones_escrow t
             JOIN publicaciones p ON p.id = t.publicacion_id
-            WHERE t.qr_token = %s AND p.tipo = 'donacion'
-            FOR UPDATE OF t;
+            WHERE t.qr_token = %s;
         ''', (str(datos.qr_token),))
         transaccion = cursor.fetchone()
 
         if not transaccion:
             raise HTTPException(status_code=404, detail="Código QR inválido o inexistente")
-        transaccion_id, vendedor_id, publicacion_id, estado_actual = transaccion
 
-        if str(vendedor_id) != str(usuario_actual["id"]):
-            raise HTTPException(status_code=403, detail="Acceso denegado: Solo quien dona este artículo puede escanear el código QR")
-        if estado_actual != 'pendiente':
-            raise HTTPException(status_code=400, detail=f"La entrega no se puede confirmar porque la operación está en estado: {estado_actual}")
+        # Bloqueamos la fila, así una cancelación simultánea no puede pisar el escaneo (o al revés)
+        op = _bloquear(cursor, transaccion[0], usuario_actual, "vendedor")
+        if transaccion[1] == 'donacion':
+            _exigir(op, 'pendiente')
+        else:
+            _exigir_contacto_visto(op)
+            _anular_qr(cursor, op) # Que no se pague dos veces: en efectivo y con el QR
+        _cerrar(cursor, op["id"], 'concretado', op["publicacion_id"], 'vendido')
 
-        _cerrar(cursor, transaccion_id, 'concretado', publicacion_id, 'vendido')
-
-    return {"status": "success", "message": "¡Escaneo exitoso! La donación quedó entregada."}
+    return {"status": "success", "message": "¡Escaneo exitoso! La entrega quedó confirmada."}
 
 
 @router.post("/{id}/pago", status_code=status.HTTP_200_OK)
@@ -256,7 +269,7 @@ def iniciar_pago(
 ):
     """
     Devuelve la URL de Mercado Pago (Checkout Pro) para pagar la comisión de una reserva.
-    El precio del artículo se paga en el encuentro, con el QR del vendedor.
+    El precio del artículo se paga en el encuentro, con el QR del vendedor o en efectivo.
     Se puede volver a llamar si el comprador cerró la ventana sin pagar.
     """
     conexion = get_db_connection()
@@ -303,7 +316,7 @@ def _bloquear(cursor, id: UUID, usuario_actual: dict, rol: str = None) -> dict:
     """
     cursor.execute('''
         SELECT t.id, t.publicacion_id, t.comprador_id, t.vendedor_id, t.monto, t.estado_pago, t.id_pago_externo,
-               t.extendida, t.orden_id, t.orden_qr, t.orden_vence, t.orden_vence > now() AS qr_vigente,
+               t.extendida, t.contacto_visto_en, t.orden_id, t.orden_qr, t.orden_vence, t.orden_vence > now() AS qr_vigente,
                t.orden_vence > now() - interval '5 minutes' AS qr_reciente
         FROM transacciones_escrow t
         WHERE t.id = %s
@@ -327,6 +340,12 @@ def _exigir(op: dict, *estados) -> None:
         raise HTTPException(status_code=400, detail=f"No se puede hacer esto con la operación en estado: {op['estado_pago']}")
 
 
+def _exigir_contacto_visto(op: dict) -> None:
+    _exigir(op, 'confirmado') # Una donación nunca llega a este estado
+    if not op["contacto_visto_en"]:
+        raise HTTPException(status_code=400, detail="El comprador todavía no vio el contacto.")
+
+
 def _cerrar(cursor, transaccion_id, estado, publicacion_id=None, estado_publicacion=None) -> None:
     """
     Pasa la operación a su nuevo estado y, si hace falta, el artículo.
@@ -343,7 +362,16 @@ def devolver_comision(transaccion_id, id_pago_externo) -> None:
         raise error_interno("Mercado Pago no pudo procesar la devolución", 502)
 
 
-def _anular_qr(op: dict) -> None:
+def devolver_por_falla(cursor, transaccion_id, id_pago_externo) -> None:
+    """
+    Resuelve el reclamo a favor del comprador. Cuenta como una venta fallida del vendedor.
+    """
+    devolver_comision(transaccion_id, id_pago_externo)
+    cursor.execute("UPDATE reclamos SET devuelta = true, fecha_resolucion = now() WHERE transaccion_id = %s;", (str(transaccion_id),))
+    _cerrar(cursor, transaccion_id, 'reembolsado')
+
+
+def _anular_qr(cursor, op: dict) -> None:
     """
     Antes de cerrar una operación por otro camino, anula el QR que el vendedor haya mostrado:
     si no, el comprador podría pagar una operación ya cancelada.
@@ -354,6 +382,8 @@ def _anular_qr(op: dict) -> None:
         pagos.cancelar_orden(cuentas.obtener(op["vendedor_id"])[0], op["orden_id"])
     except Exception:
         raise error_interno("Hay un pago con QR en curso. Esperá unos minutos y probá de nuevo.", 409)
+    # Ya anulado, no hay que volver a anularlo (por ejemplo, si después reclaman)
+    cursor.execute("UPDATE transacciones_escrow SET orden_vence = NULL WHERE id = %s;", (str(op["id"]),))
 
 
 def registrar_cobro(cursor, transaccion_id, monto, orden: dict) -> bool:
@@ -387,11 +417,11 @@ def generar_qr_de_cobro(id: UUID, usuario_actual: dict = Depends(get_usuario_act
     """
     with cursor_db("Error al generar el QR") as cursor:
         op = _bloquear(cursor, id, usuario_actual, "vendedor")
-        _exigir(op, 'confirmado') # Una donación nunca llega a este estado
+        _exigir_contacto_visto(op)
 
         cuenta = cuentas.obtener(op["vendedor_id"])
         if not cuenta:
-            raise HTTPException(status_code=400, detail="Primero vinculá tu cuenta de Mercado Pago.")
+            raise HTTPException(status_code=400, detail="Para cobrar con QR, primero vinculá tu cuenta de Mercado Pago.")
         token, caja_id = cuenta
 
         if op["qr_vigente"]:
@@ -412,6 +442,22 @@ def generar_qr_de_cobro(id: UUID, usuario_actual: dict = Depends(get_usuario_act
         return {"qr": qr, "vence_el": cursor.fetchone()[0], "pagado": False}
 
 
+@router.post("/{id}/ver-contacto", status_code=status.HTTP_200_OK)
+def ver_contacto(id: UUID, usuario_actual: dict = Depends(get_usuario_actual)):
+    """
+    El comprador usa el servicio que pagó: desde acá las dos partes ven sus contactos, corre el plazo
+    para encontrarse y arrepentirse ya no devuelve la comisión.
+    """
+    with cursor_db("Error al mostrar el contacto") as cursor:
+        op = _bloquear(cursor, id, usuario_actual, "comprador")
+        _exigir(op, 'confirmado')
+        if not op["contacto_visto_en"]: # Tocarlo otra vez no alarga el plazo
+            cursor.execute('''
+                UPDATE transacciones_escrow SET contacto_visto_en = now(), vence_el = now() + make_interval(days => %s) WHERE id = %s;
+            ''', (PLAZO_ENCUENTRO_DIAS['venta'], str(id)))
+    return {"status": "success"}
+
+
 @router.post("/{id}/extender", status_code=status.HTTP_200_OK)
 def extender_plazo(id: UUID, usuario_actual: dict = Depends(get_usuario_actual)):
     """
@@ -419,7 +465,7 @@ def extender_plazo(id: UUID, usuario_actual: dict = Depends(get_usuario_actual))
     """
     with cursor_db("Error al extender el plazo") as cursor:
         op = _bloquear(cursor, id, usuario_actual)
-        _exigir(op, 'confirmado')
+        _exigir_contacto_visto(op)
         if op["extendida"]:
             raise HTTPException(status_code=400, detail="El plazo ya se extendió una vez.")
         cursor.execute('''
@@ -433,17 +479,21 @@ def extender_plazo(id: UUID, usuario_actual: dict = Depends(get_usuario_actual))
 def cancelar_transaccion(id: UUID, usuario_actual: dict = Depends(get_usuario_actual)):
     """
     Cancela una operación no concretada. El artículo vuelve al catálogo.
-    Con la comisión pagada, se devuelve solo si cancela el vendedor.
+    Con la comisión pagada y sin ver el contacto, se devuelve en el momento, cancele quien cancele.
+    Con el contacto visto, el comprador la pierde; si cancela el vendedor, el comprador puede pedirla.
     """
     with cursor_db("Error al cancelar") as cursor:
         op = _bloquear(cursor, id, usuario_actual)
         _exigir(op, 'pendiente', 'confirmado')
-        _anular_qr(op)
+        _anular_qr(cursor, op)
 
+        cancela_el_vendedor = str(op["vendedor_id"]) == str(usuario_actual["id"])
         nuevo_estado = 'cancelado'
-        if op["estado_pago"] == 'confirmado' and str(op["vendedor_id"]) == str(usuario_actual["id"]):
+        if op["estado_pago"] == 'confirmado' and not op["contacto_visto_en"]:
             devolver_comision(id, op["id_pago_externo"])
-            nuevo_estado = 'reembolsado'
+            nuevo_estado = 'reembolsado' if cancela_el_vendedor else 'arrepentido'
+        elif op["estado_pago"] == 'confirmado' and cancela_el_vendedor:
+            nuevo_estado = 'cancelo_vendedor'
         _cerrar(cursor, id, nuevo_estado, op["publicacion_id"], 'disponible')
 
     return {"status": "success", "estado_pago": nuevo_estado, "message": "Operación cancelada"}
@@ -457,8 +507,8 @@ def avisar_que_no_vino(id: UUID, usuario_actual: dict = Depends(get_usuario_actu
     """
     with cursor_db("Error al registrar el aviso") as cursor:
         op = _bloquear(cursor, id, usuario_actual, "vendedor")
-        _exigir(op, 'confirmado')
-        _anular_qr(op)
+        _exigir_contacto_visto(op)
+        _anular_qr(cursor, op)
         _cerrar(cursor, id, 'no_vino', op["publicacion_id"], 'disponible')
     return {"status": "success", "estado_pago": "no_vino"}
 
@@ -467,7 +517,11 @@ def avisar_que_no_vino(id: UUID, usuario_actual: dict = Depends(get_usuario_actu
 def reclamar(id: UUID, datos: ReclamoCreate, usuario_actual: dict = Depends(get_usuario_actual)):
     """
     El comprador reclama la comisión porque falló el vendedor. Un solo reclamo por operación.
+    Si el vendedor canceló no hay nada que discutir: se devuelve en el momento.
     """
+    if datos.foto and not fotos.es_foto_del_usuario(datos.foto, usuario_actual["id"]):
+        raise HTTPException(status_code=400, detail="La foto no fue subida por este usuario.")
+
     with cursor_db("Error al registrar el reclamo") as cursor:
         op = _bloquear(cursor, id, usuario_actual, "comprador")
         cursor.execute(f'''
@@ -477,9 +531,17 @@ def reclamar(id: UUID, datos: ReclamoCreate, usuario_actual: dict = Depends(get_
         ''', (str(id),))
         if not cursor.fetchone():
             raise HTTPException(status_code=400, detail="Esta operación ya no admite reclamos.")
-        _anular_qr(op)
+        cancelo_el_vendedor = op["estado_pago"] == 'cancelo_vendedor'
+        if cancelo_el_vendedor != (datos.motivo == 'vendedor_cancelo'):
+            raise HTTPException(status_code=400, detail="Ese motivo no corresponde a esta operación.")
+        _anular_qr(cursor, op)
 
-        cursor.execute("INSERT INTO reclamos (transaccion_id, motivo, detalle) VALUES (%s, %s, %s);", (str(id), datos.motivo, datos.detalle))
+        cursor.execute("INSERT INTO reclamos (transaccion_id, motivo, detalle, foto) VALUES (%s, %s, %s, %s);",
+                       (str(id), datos.motivo, datos.detalle, datos.foto))
+        if cancelo_el_vendedor:
+            devolver_por_falla(cursor, id, op["id_pago_externo"])
+            return {"status": "success", "estado_pago": "reembolsado"}
+
         # Con la operación en curso el artículo queda en pausa: puede estar roto. Si ya se había liberado, no se toca,
         # porque puede estar reservado por otra persona
         _cerrar(cursor, id, 'en_reclamo', op["publicacion_id"] if op["estado_pago"] == 'confirmado' else None, 'pausada')
@@ -490,18 +552,23 @@ def reclamar(id: UUID, datos: ReclamoCreate, usuario_actual: dict = Depends(get_
 def responder_reclamo(id: UUID, datos: ReclamoRespuesta, usuario_actual: dict = Depends(get_usuario_actual)):
     """
     El vendedor confirma el reclamo (se devuelve la comisión) o lo niega (decide el administrador).
+    Tiene 48 horas para negarlo; después, la tarea diaria devuelve la comisión.
     """
     with cursor_db("Error al responder el reclamo") as cursor:
         op = _bloquear(cursor, id, usuario_actual, "vendedor")
         _exigir(op, 'en_reclamo')
-        cursor.execute("SELECT fecha_respuesta FROM reclamos WHERE transaccion_id = %s;", (str(id),))
-        if cursor.fetchone()[0]:
+        cursor.execute('''
+            SELECT fecha_respuesta, fecha_creacion > now() - make_interval(hours => %s) FROM reclamos WHERE transaccion_id = %s;
+        ''', (PLAZO_RECLAMO_HORAS, str(id)))
+        respondido, en_plazo = cursor.fetchone()
+        if respondido:
             raise HTTPException(status_code=400, detail="Ya respondiste este reclamo.")
 
         if datos.confirma:
-            devolver_comision(id, op["id_pago_externo"])
-            cursor.execute("UPDATE reclamos SET fecha_respuesta = now(), devuelta = true, fecha_resolucion = now() WHERE transaccion_id = %s;", (str(id),))
-            _cerrar(cursor, id, 'reembolsado')
+            cursor.execute("UPDATE reclamos SET fecha_respuesta = now() WHERE transaccion_id = %s;", (str(id),))
+            devolver_por_falla(cursor, id, op["id_pago_externo"])
+        elif not en_plazo:
+            raise HTTPException(status_code=400, detail="Pasaron las 48 horas para responder: la comisión se devuelve.")
         else:
             cursor.execute("UPDATE reclamos SET fecha_respuesta = now(), respuesta = %s WHERE transaccion_id = %s;", (datos.respuesta, str(id)))
     return {"status": "success"}
@@ -514,24 +581,42 @@ def vencer_transacciones():
     """
     Cierra las operaciones con el plazo vencido:
     - ventas sin la comisión pagada y donaciones sin entregar: se cancelan y el artículo vuelve al catálogo;
-    - ventas con la comisión pagada: vencen sin devolución y el vendedor decide si vuelve a publicar.
+    - ventas pagadas en las que el comprador no vio el contacto: se devuelve la comisión y el artículo vuelve al catálogo;
+    - ventas con el contacto visto: vencen sin devolución y el vendedor decide si vuelve a publicar;
+    - reclamos que el vendedor no respondió: se devuelve la comisión.
     """
     with cursor_db("Error al vencer transacciones") as cursor:
-        # Con un QR recién mostrado se espera a mañana: pueden estar pagando en este momento
-        cursor.execute('''
-            SELECT id, publicacion_id, estado_pago FROM transacciones_escrow
-            WHERE estado_pago IN ('pendiente', 'confirmado') AND vence_el < now()
-              AND (orden_vence IS NULL OR orden_vence < now() - interval '5 minutes')
-            FOR UPDATE;
-        ''')
-        vencidas = cursor.fetchall()
-        for transaccion_id, publicacion_id, estado_actual in vencidas:
-            if estado_actual == 'pendiente':
-                _cerrar(cursor, transaccion_id, 'cancelado', publicacion_id, 'disponible')
-            else:
-                _cerrar(cursor, transaccion_id, 'vencido', publicacion_id, 'pausada')
+        cursor.execute(f"SELECT t.id FROM transacciones_escrow t LEFT JOIN reclamos r ON r.transaccion_id = t.id WHERE {VENCIO};")
+        vencidas = [fila[0] for fila in cursor.fetchall()]
 
-    return {"status": "success", "vencidas": len(vencidas)}
+    cerradas = 0
+    for transaccion_id in vencidas:
+        # Una por una: si Mercado Pago rechaza una devolución, las demás se cierran igual y esa se reintenta mañana
+        try:
+            with cursor_db("Error al vencer una operación") as cursor:
+                cursor.execute(f'''
+                    SELECT t.publicacion_id, t.estado_pago, t.contacto_visto_en, t.id_pago_externo
+                    FROM transacciones_escrow t LEFT JOIN reclamos r ON r.transaccion_id = t.id
+                    WHERE t.id = %s AND {VENCIO} FOR UPDATE OF t;
+                ''', (str(transaccion_id),))
+                vencida = cursor.fetchone()
+                if not vencida:
+                    continue # Cambió mientras tanto
+                publicacion_id, estado_actual, contacto_visto_en, pago_id = vencida
+                if estado_actual == 'en_reclamo':
+                    devolver_por_falla(cursor, transaccion_id, pago_id)
+                elif estado_actual == 'pendiente':
+                    _cerrar(cursor, transaccion_id, 'cancelado', publicacion_id, 'disponible')
+                elif contacto_visto_en:
+                    _cerrar(cursor, transaccion_id, 'vencido', publicacion_id, 'pausada')
+                else:
+                    devolver_comision(transaccion_id, pago_id)
+                    _cerrar(cursor, transaccion_id, 'arrepentido', publicacion_id, 'disponible')
+                cerradas += 1
+        except HTTPException:
+            pass # Ya quedó en los logs
+
+    return {"status": "success", "vencidas": cerradas}
 
 
 @router.get("/{id}/contacto", response_model=ContactoResponse, status_code=status.HTTP_200_OK)
@@ -542,7 +627,7 @@ def obtener_datos_contacto(
     """
     Devuelve los datos de contacto de la otra parte involucrada en la transacción.
     Solo el comprador y el vendedor de esta orden tienen permiso para acceder,
-    y en las ventas recién después de pagar la comisión.
+    y en las ventas recién cuando el comprador, con la comisión pagada, tocó "Ver contacto".
     """
     usuario_id = usuario_actual["id"]
 
@@ -555,7 +640,7 @@ def obtener_datos_contacto(
 
         # 1. Buscamos la transacción para ver quiénes son los involucrados
         cursor.execute('''
-            SELECT t.comprador_id, t.vendedor_id, t.estado_pago, p.tipo
+            SELECT t.comprador_id, t.vendedor_id, t.estado_pago, p.tipo, t.contacto_visto_en
             FROM transacciones_escrow t
             JOIN publicaciones p ON p.id = t.publicacion_id
             WHERE t.id = %s;
@@ -566,7 +651,7 @@ def obtener_datos_contacto(
         if not transaccion:
             raise HTTPException(status_code=404, detail="Transacción no encontrada")
 
-        comprador_id, vendedor_id, estado_actual, tipo = transaccion
+        comprador_id, vendedor_id, estado_actual, tipo, contacto_visto_en = transaccion
 
         # 2. Barrera de Privacidad: ¿El usuario que pregunta es parte de la transacción?
         if str(usuario_id) != str(comprador_id) and str(usuario_id) != str(vendedor_id):
@@ -575,8 +660,8 @@ def obtener_datos_contacto(
                 detail="Acceso denegado. Solo las partes involucradas pueden ver los datos de contacto."
             )
 
-        # 3. Sin pago confirmado no se comparten datos: evita reservar solo para conseguir el teléfono
-        if estado_actual not in ESTADOS_CON_CONTACTO[tipo]:
+        # 3. Sin la comisión pagada y el contacto pedido no se comparten datos
+        if estado_actual not in ESTADOS_CON_CONTACTO[tipo] or (tipo == 'venta' and not contacto_visto_en):
             raise HTTPException(
                 status_code=400,
                 detail=f"Los datos de contacto no están disponibles con la operación en estado: {estado_actual}"

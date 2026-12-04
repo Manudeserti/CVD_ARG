@@ -36,7 +36,9 @@ export default function Reclamos() {
             <p className="text-sm text-suave">Comisión: {precioTexto('venta', r.comision_plataforma)}</p>
             <p className="font-semibold">{MOTIVOS_RECLAMO[r.motivo]}</p>
             <p className="leading-normal whitespace-pre-line"><strong>{r.comprador}</strong> (comprador): {r.detalle}</p>
-            <p className="leading-normal whitespace-pre-line"><strong>{r.vendedor}</strong> (vendedor): {r.respuesta ?? 'No respondió en 48 horas.'}</p>
+            {r.foto && <a href={r.foto} target="_blank" rel="noreferrer"><img src={r.foto} alt="Foto del reclamo" className="max-h-60 w-full rounded-2xl object-cover" /></a>}
+            <p className="leading-normal whitespace-pre-line"><strong>{r.vendedor}</strong> (vendedor): {r.respuesta}</p>
+            <p className="text-sm"><strong>Antecedentes:</strong> {r.reclamos_previos === 0 ? 'primer reclamo del comprador' : `el comprador ya reclamó ${r.reclamos_previos} ${r.reclamos_previos === 1 ? 'vez' : 'veces'}`} · ventas fallidas del vendedor: {r.fallidas}</p>
             <p className="text-sm text-suave">
               <a className="underline" href={`mailto:${r.comprador_email}`}>{r.comprador_email}</a> · <a className="underline" href={`mailto:${r.vendedor_email}`}>{r.vendedor_email}</a>
             </p>

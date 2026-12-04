@@ -49,11 +49,11 @@ export default function Cobros() {
       <Titulo>Cobros</Titulo>
       {vinculada && (
         <>
-          <Mensaje tipo="info">Tu cuenta de Mercado Pago está vinculada. Ya podés vender.</Mensaje>
+          <Mensaje tipo="info">Tu cuenta de Mercado Pago está vinculada. Ya podés cobrar con QR.</Mensaje>
           <Link to="/publicar" className={claseBoton}>Publicar un artículo</Link>
         </>
       )}
-      <p className="leading-normal">En el encuentro, el comprador te paga con un código QR y la plata va directo a tu cuenta de Mercado Pago. CVD no la toca.</p>
+      <p className="leading-normal">Es opcional: sin vincularla, cobrás en efectivo. Si la vinculás, en el encuentro el comprador también te puede pagar con un código QR y la plata va directo a tu cuenta de Mercado Pago. CVD no la toca.</p>
       <form className="flex flex-col gap-3" onSubmit={vincular}>
         <p className="text-sm text-suave">Mercado Pago pide una ubicación y puede mostrarla en su mapa. Usamos el centro de tu localidad, nunca tu domicilio.</p>
         <SelectorLugar lugar={lugar} setLugar={setLugar} />

@@ -13,6 +13,8 @@ export const ESTADOS_PAGO: Record<EstadoPago, string> = {
   vencido: 'Venció',
   no_vino: 'El comprador no fue',
   en_reclamo: 'En reclamo',
+  arrepentido: 'Cancelado, comisión devuelta',
+  cancelo_vendedor: 'Canceló el vendedor',
 }
 
 export default function Transacciones() {

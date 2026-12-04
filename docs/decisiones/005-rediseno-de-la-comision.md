@@ -135,7 +135,7 @@ El prototipo no opera con público real (R-02). El botón de arrepentimiento en 
 
 ## Consecuencias
 
-- El sistema ya está cambiado. Falta actualizar los requerimientos, los casos de uso, los diagramas, el plan de pruebas y el capítulo 04.
+- El sistema, la memoria y los diagramas ya están cambiados. Falta publicarlo.
 - Los informes de avance dicen que el precio se paga con QR: falta sumar el efectivo.
 - Al director se le había dicho que cancelar antes de las 24 horas devuelve la comisión. Hay que contarle la regla definitiva.
 - Estimado: de 12 a 16 horas.

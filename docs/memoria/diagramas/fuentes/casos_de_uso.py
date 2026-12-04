@@ -44,28 +44,29 @@ def linea(s, d):
 
 
 # --- Contexto: solo objetivos de usuario; actores principales a la izquierda y de apoyo a la derecha (fig. 6.3) ---
-s = cabecera(1060, 1010)
-limite(s, 225, 12, 620, 986)
+s = cabecera(1060, 1060)
+limite(s, 225, 12, 620, 1036)
 X, RX = 535, 190
 filas = ['CU-01 Registrarse', 'CU-03 Explorar el catálogo',
-         'CU-07 Reservar un artículo', 'CU-08 Pagar la comisión', 'CU-21 Reclamar la comisión',
+         'CU-07 Reservar un artículo', 'CU-08 Pagar la comisión', 'CU-09 Ver el contacto del vendedor',
+         'CU-21 Reclamar la comisión',
          'CU-13 Consultar las operaciones', 'CU-19 Extender el plazo del encuentro', 'CU-12 Cancelar una operación',
-         'CU-18 Cobrar una venta', 'CU-11 Confirmar la entrega de una donación', 'CU-20 Avisar que el comprador no fue',
+         'CU-18 Cobrar una venta con QR', 'CU-11 Confirmar la entrega', 'CU-20 Avisar que el comprador no fue',
          'CU-22 Responder un reclamo', 'CU-17 Vincular la cuenta de Mercado Pago', 'CU-04 Publicar un artículo',
          'CU-06 Gestionar las publicaciones propias',
          'CU-23 Resolver un reclamo', 'CU-16 Resolver una solicitud de colegio', 'CU-15 Gestionar las instituciones',
          'CU-14 Vencer las operaciones']
 Y = {f[:5]: 60 + 50 * i for i, f in enumerate(filas)}
-VIS, COM, VEN, ADM, MP = (90, 85), (90, 260), (90, 560), (90, 860), (900, 470)
+VIS, COM, VEN, ADM, MP = (90, 85), (90, 260), (90, 610), (90, 910), (900, 500)
 
-for actor, casos in [(VIS, '01 03'), (COM, '07 08 21 13 19 12'), (VEN, '13 19 12 18 11 20 22 17 04 06'), (ADM, '23 16 15')]:
+for actor, casos in [(VIS, '01 03'), (COM, '07 08 09 21 13 19 12'), (VEN, '13 19 12 18 11 20 22 17 04 06'), (ADM, '23 16 15')]:
     for c in casos.split():
         linea(s, f'M{actor[0]+22} {actor[1]}L{X-RX} {Y["CU-"+c]}')
 linea(s, f'M180 {Y["CU-14"]}H{X-RX}')
-for c in '08 12 18 22 17 23'.split():
+for c in '08 21 12 18 22 17 23 14'.split():
     linea(s, f'M{MP[0]} {MP[1]+19}L{X+RX} {Y["CU-"+c]}')
 # generalización: Comprador y Vendedor son Visitantes registrados
-linea(s, 'M90 170V206M62 560H30V188H90')
+linea(s, 'M90 170V206M62 610H30V188H90')
 s.append('<path d="M90 154L82 170H98Z" fill="#fff" stroke="#111" stroke-width="1.1"/>')
 persona(s, *VIS, 'Visitante')
 persona(s, *COM, 'Comprador', 'o receptor')
@@ -79,12 +80,12 @@ s.append('</svg>')
 open(f'{DESTINO}/casos-de-uso.svg', 'w', encoding='utf-8').write('\n'.join(s))
 
 # --- Inclusiones: el caso de uso base apunta al que incluye (fig. 25.1) ---
-s = cabecera(1000, 450)
-limite(s, 20, 12, 790, 425)
-BASES = {'CU-04 Publicar un artículo': 70, 'CU-08 Pagar la comisión': 125, 'CU-22 Responder un reclamo': 180,
-         'CU-23 Resolver un reclamo': 235, 'CU-12 Cancelar una operación': 290, 'CU-20 Avisar que el comprador no fue': 345,
-         'CU-21 Reclamar la comisión': 400}
-INCLUIDOS = {'CU-05 Pedir el alta de un colegio': 70, 'CU-24 Devolver la comisión': 195, 'CU-25 Anular el código de cobro': 345}
+s = cabecera(1000, 560)
+limite(s, 20, 12, 790, 535)
+BASES = {'CU-04 Publicar un artículo': 70, 'CU-08 Pagar la comisión': 125, 'CU-14 Vencer las operaciones': 180,
+         'CU-22 Responder un reclamo': 235, 'CU-23 Resolver un reclamo': 290, 'CU-12 Cancelar una operación': 345,
+         'CU-21 Reclamar la comisión': 400, 'CU-20 Avisar que el comprador no fue': 455, 'CU-11 Confirmar la entrega': 510}
+INCLUIDOS = {'CU-05 Pedir el alta de un colegio': 70, 'CU-24 Devolver la comisión': 235, 'CU-25 Anular el código de cobro': 430}
 
 
 def incluye(base, incluido, dx):
@@ -97,12 +98,12 @@ def incluye(base, incluido, dx):
 
 b, i = list(BASES), list(INCLUIDOS)
 incluye(b[0], i[0], .5)
-for n, dx in ((1, .3), (2, .3), (3, .25), (4, .3)):
+for n, dx in ((1, .3), (2, .3), (3, .25), (4, .3), (5, .25), (6, .4)):
     incluye(b[n], i[1], dx)
-for n, dx in ((4, .45), (5, .5), (6, .45)):
+for n, dx in ((5, .6), (6, .6), (7, .5), (8, .45)):
     incluye(b[n], i[2], dx)
-linea(s, 'M810 270M855 262L790 195M855 284L790 345')
-sistema(s, 855, 253, 130, 'Mercado Pago')
+linea(s, 'M855 300L790 235M855 325L790 430')
+sistema(s, 855, 293, 130, 'Mercado Pago')
 for n, y in BASES.items():
     caso(s, 195, y, n, 158)
 for n, y in INCLUIDOS.items():

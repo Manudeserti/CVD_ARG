@@ -1,6 +1,6 @@
 # 05 · Diseño de la interfaz
 
-> Borrador. Decisiones relacionadas: [001](../decisiones/001-stack-frontend.md), [004](../decisiones/004-comision-por-adelantado.md). Faltan las capturas de los bocetos y de las pantallas terminadas.
+> Borrador. Decisiones relacionadas: [001](../decisiones/001-stack-frontend.md), [004](../decisiones/004-comision-por-adelantado.md), [005](../decisiones/005-rediseno-de-la-comision.md). Faltan las capturas de los bocetos y de las pantallas terminadas.
 
 La interfaz se diseña primero para celular, porque el cobro y la entrega ocurren en el encuentro presencial. La navegación principal es una barra inferior con cuatro íconos: Catálogo, Publicar, Mis artículos y Operaciones; cada nombre es el título de su sección.
 
@@ -31,20 +31,20 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 - **`ingresar` y `crearCuenta` desde `Ingresar` o `Registro`** llegan al borde de `ConMenu`: como dice la nota, la aplicación vuelve a la pantalla en la que estaba el usuario. Desde la bienvenida, en cambio, se sigue al catálogo.
 - **Las dos guardas del estado inicial** eligen la primera pantalla: la bienvenida solo aparece en la primera visita.
 - **`MercadoPago` y `Escanear`** quedan fuera del menú: el primero es el sitio externo, al que se va a pagar la comisión o a autorizar la cuenta, y el segundo ocupa toda la pantalla con la cámara.
-- **`Cobros`** es donde el vendedor vincula su cuenta. Se llega desde sus artículos, o desde la publicación de una venta si todavía no la vinculó.
+- **`Cobros`** es donde el vendedor vincula su cuenta. Se llega desde sus artículos, o desde la publicación de una venta si todavía no la vinculó. Es opcional.
 
 | Ruta | Función | Requerimientos | Sesión |
 |---|---|---|---|
 | `/bienvenida` | Presentación, ubicación y cuenta (`?cuenta=ingresar` o `?cuenta=crear`), solo la primera vez | RF-01 | No |
 | `/` | Catálogo con filtros en cascada y scroll infinito | RF-03 | No |
-| `/publicaciones/:id` | Detalle y reserva | RF-05 | Solo para reservar |
+| `/publicaciones/:id` | Detalle, reputación del vendedor y reserva | RF-05, RF-20 | Solo para reservar |
 | `/ingresar`, `/registro` | Cuenta, cuando una acción la pide | RF-01 | No |
 | `/publicar` | Alta con fotos | RF-02 | Sí |
 | `/mis-publicaciones` | Ver, dar de baja y volver a publicar | RF-04, RF-19 | Sí |
 | `/cobros` | Vincular la cuenta de Mercado Pago | RF-14 | Sí |
 | `/transacciones` | Historial | RF-11 | Sí |
-| `/transacciones/:id` | Pagar la comisión, contacto, códigos QR, extender, avisar que no vino, cancelar y reclamar | RF-06 a RF-09, RF-15 a RF-18 | Sí |
-| `/escanear` | Cámara de quien dona | RF-07 | Sí |
+| `/transacciones/:id` | Pagar la comisión, ver el contacto o arrepentirse, códigos QR, extender, avisar que no vino, cancelar y reclamar | RF-06 a RF-09, RF-15 a RF-18 | Sí |
+| `/escanear` | Cámara de quien entrega: el donante o el vendedor que cobra en efectivo | RF-07 | Sí |
 | `/admin/solicitudes` | Resolver el alta de colegios | RF-13 | Administrador |
 | `/admin/reclamos` | Resolver los reclamos | RF-18 | Administrador |
 
@@ -53,14 +53,15 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 | Estado | Comprador o receptor | Vendedor o donante |
 |---|---|---|
 | Venta `pendiente` | Aviso de la comisión, pagar, cancelar | Espera del pago, cancelar |
-| Venta `confirmado` | Contacto, plazo y extensión, qué hacer en el encuentro, reclamar, cancelar sin devolución | Contacto, plazo y extensión, generar el código de cobro, avisar que no vino, cancelar con devolución |
+| Venta `confirmado`, sin ver el contacto | Aviso y botón para verlo, plazo, arrepentirse con devolución | Espera, cancelar con devolución |
+| Venta `confirmado`, con el contacto visto | Contacto, plazo y extensión, qué hacer en el encuentro, código de entrega, reclamar, cancelar sin devolución | Contacto, plazo y extensión, generar el código de cobro, escanear el de entrega, avisar que no vino, cancelar |
 | Donación `pendiente` | Código de entrega, contacto, cancelar | Escanear, contacto, cancelar |
 | `concretado` | Operación concretada, contacto | Operación concretada, contacto |
-| `vencido`, `no_vino` | Informativo; reclamar, hasta 48 horas después | Solo informativo |
-| `en_reclamo` | El reclamo, la respuesta y el contacto | El reclamo, responder y el contacto |
-| `cancelado`, `reembolsado` | Solo informativo, con el reclamo si lo hubo | Solo informativo, con el reclamo si lo hubo |
+| `vencido`, `no_vino`, `cancelo_vendedor` | Informativo; reclamar, hasta 48 horas después | Solo informativo |
+| `en_reclamo` | El reclamo con su foto, la respuesta y el contacto | El reclamo, responder y el contacto |
+| `cancelado`, `arrepentido`, `reembolsado` | Solo informativo, con el reclamo si lo hubo | Solo informativo, con el reclamo si lo hubo |
 
-Cada código se muestra únicamente a quien corresponde y mientras sirve: el de cobro al vendedor (RN-19) y el de entrega a quien recibe la donación (RN-04, RN-06). Toda acción que no se puede deshacer pide una confirmación que dice qué pasa con la comisión.
+Cada código se muestra únicamente a quien corresponde y mientras sirve: el de cobro al vendedor (RN-19) y el de entrega a quien recibe el artículo (RN-04, RN-06). Toda acción que no se puede deshacer pide una confirmación que dice qué pasa con la comisión.
 
 ## Referencias
 

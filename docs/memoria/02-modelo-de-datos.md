@@ -31,8 +31,10 @@ Decisiones del modelo:
 
 - **`vendedor_id` se repite en la transacción** aunque se podría obtener de la publicación. Así la transacción conserva quién vendió aunque la publicación cambie, y las consultas de historial no necesitan un JOIN.
 - **`monto` y `comision_plataforma` se guardan en la transacción** (precio congelado): si el vendedor edita el precio después, la operación en curso no cambia.
-- **`qr_token` es un UUID aleatorio** generado por la base. No se puede adivinar ni derivar de otros datos. Es el código de entrega de las donaciones: la API solo se lo muestra a quien recibe el artículo.
+- **`qr_token` es un UUID aleatorio** generado por la base. No se puede adivinar ni derivar de otros datos. Es el código de entrega de las donaciones y de las ventas en efectivo: la API solo se lo muestra a quien recibe el artículo.
 - **`vence_el` guarda el plazo de cada operación** en lugar de calcularlo desde la fecha de creación. Así, extender el plazo es cambiar una fecha y vencer es una sola consulta.
+- **`contacto_visto_en` es una fecha y no un estado más.** Dice si el comprador vio el contacto y deja registrado cuándo usó el servicio, que es lo que define si la comisión se puede devolver por arrepentimiento (capítulo 04).
+- **La reputación no se guarda:** se cuenta al mostrar la publicación, así no puede quedar distinta de las operaciones.
 - **`orden_id`, `orden_qr` y `orden_vence` guardan solo el último código de cobro.** Alcanza, porque antes de generar otro se verifica que el anterior no esté vigente ni pagado.
 - **Los tokens de `cuentas_mp` se guardan cifrados** con pgcrypto, y la clave es una variable del servidor. Se evaluó guardarlos sin cifrar, porque la base ya es privada. Se descartó: con una copia de la base se podrían generar cobros en cuentas ajenas.
 - **El reclamo es una tabla aparte** y no más columnas de la transacción, porque la mayoría de las operaciones no tiene ninguno.
@@ -67,25 +69,28 @@ El diagrama sigue la notación de Larman (2003, cap. 29):
 - Entre corchetes va la condición de guarda, que tiene que cumplirse para que la transición ocurra.
 - Después de la barra va la acción que se ejecuta al pasar de estado.
 
-Los estados llevan el mismo nombre que el valor de `estado_pago` en la base.
+Los estados llevan el mismo nombre que el valor de `estado_pago` en la base, con una excepción: `ConfirmadoSinContacto` y `ConfirmadoConContacto` son los dos `confirmado`, y los distingue `contacto_visto_en`.
 
 | Estado | Significado |
 |---|---|
 | `pendiente` | Venta reservada sin la comisión pagada, o donación sin entregar |
-| `confirmado` | La comisión está pagada y corre el plazo del encuentro |
-| `concretado` | Se pagó el precio (venta) o se escaneó el código de entrega (donación) |
+| `confirmado` | La comisión está pagada. Hasta que el comprador ve el contacto tiene 24 horas para arrepentirse; después corre el plazo del encuentro |
+| `concretado` | Se pagó el precio con el código de cobro, o se escaneó el código de entrega (donación o venta en efectivo) |
 | `cancelado` | Se cerró sin devolución: se canceló, venció sin pagar o se rechazó el reclamo |
-| `reembolsado` | Se cerró y la comisión se devolvió |
+| `arrepentido` | El comprador canceló antes de ver el contacto, o dejó pasar las 24 horas. La comisión se devolvió |
+| `cancelo_vendedor` | El vendedor canceló después de que se vio el contacto. El comprador puede pedir la comisión |
+| `reembolsado` | Se cerró y la comisión se devolvió por otro motivo |
 | `vencido` | Pasó el plazo del encuentro |
 | `no_vino` | El vendedor avisó que el comprador no fue |
 | `en_reclamo` | El comprador reclamó y falta resolver |
 
 - **Superestado `SinConcretar`:** agrupa los estados desde los que un precio pagado concreta la venta. El aviso del pago puede llegar cuando la operación ya se cerró por otro camino, y el pago prueba que la venta se hizo (RN-07). Los estados anidados evitan repetir la misma flecha (Larman, 2003, fig. 29.5).
-- **Superestado `Reclamable`:** agrupa los estados desde los que el comprador puede reclamar. La guarda `[en plazo]` es la de RN-23.
-- **`cancelar` desde `Confirmado` tiene dos transiciones con guarda:** si cancela el comprador no hay devolución; si cancela el vendedor, la acción es `devolverComisión` (RN-08).
-- **`vencerPlazo`** es un evento de tiempo. Lo detecta el Planificador de tareas (CU-14).
+- **Superestado `Reclamable`:** agrupa los estados desde los que el comprador puede abrir un reclamo. La guarda `[en plazo]` es la de RN-23. `CancelóVendedor` queda afuera porque ahí reclamar devuelve la comisión en el momento.
+- **`cancelar` depende de si ya se vio el contacto** (RN-08). Antes, se devuelve la comisión, cancele quien cancele. Después, el comprador la pierde, y si cancela el vendedor la operación pasa a `CancelóVendedor`.
+- **`Arrepentido` es un estado aparte de `Reembolsado`** para reconocer a quien no puede volver a reservar ese artículo (RN-28).
+- **`vencerPlazo`** es un evento de tiempo. Lo detecta el Planificador de tareas (CU-14). Desde `EnReclamo`, es el plazo de 48 horas del vendedor para responder.
 - **`comisiónPagada [sin pago anterior]` desde `Cancelado`** es el pago tardío: el comprador paga una reserva que ya se canceló, y el sistema se lo devuelve (RN-27).
-- **Desde `Reembolsado` no sale ninguna flecha:** si la comisión ya se devolvió, un pago del precio no cambia la operación, porque la comisión no se puede volver a cobrar.
+- **Desde `Reembolsado` y `Arrepentido` no sale ninguna flecha:** si la comisión ya se devolvió, un pago del precio no cambia la operación, porque la comisión no se puede volver a cobrar.
 
 Larman (2003, cap. 29) aclara que no hace falta dibujar todos los eventos posibles. Por eso no figuran los que no cambian el estado, como generar un código de cobro o negar un reclamo.
 
@@ -105,7 +110,7 @@ El diagrama de estados de la publicación está en el capítulo 07 (figura 7.4).
 
 ## Concurrencia
 
-Las operaciones que leen un estado y después lo cambian (reservar, cobrar, escanear, cancelar, extender, reclamar, vencer y dar de baja) bloquean la fila con `SELECT ... FOR UPDATE` dentro de la misma transacción. Si dos compradores intentan reservar el mismo artículo a la vez, el segundo espera a que termine el primero y después encuentra el artículo `reservado`. Lo mismo evita que una cancelación y un cobro simultáneos dejen la operación en un estado inconsistente.
+Las operaciones que leen un estado y después lo cambian (reservar, ver el contacto, cobrar, escanear, cancelar, extender, reclamar, vencer y dar de baja) bloquean la fila con `SELECT ... FOR UPDATE` dentro de la misma transacción. Si dos compradores intentan reservar el mismo artículo a la vez, el segundo espera a que termine el primero y después encuentra el artículo `reservado`. Lo mismo evita que una cancelación y un cobro simultáneos dejen la operación en un estado inconsistente.
 
 Con el código de cobro no alcanza el bloqueo de fila, porque el pago ocurre fuera del sistema. Por eso, antes de cerrar la operación por otro camino, el código se anula en Mercado Pago (RN-26).
 

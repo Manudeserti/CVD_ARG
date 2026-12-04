@@ -90,7 +90,7 @@ pago = diagrama(
               ('msg', 'mp', 'pant', 630, 'volver(idOperación)'),
               ('msg', 'pant', 'trans', 675, 'obtener_mis_transacciones()'),
               ('ret', 'trans', 'pant', 700, 'operaciones'),
-              ('ret', 'pant', 'actor', 745, 'contacto del vendedor')],
+              ('ret', 'pant', 'actor', 745, 'comisión pagada')],
     notas=[(437, 565, 160, ['Si el pago está aprobado,', 'la registra como confirmada.'], (605, 585))],
     marcos=[(150, 650, 520, 720, '* [cada 5 s, hasta que esté confirmada]')])
 
@@ -183,7 +183,7 @@ cancelar = diagrama(
               ('msg', 'trans', 'pagos', 285, '[hay un QR reciente] cancelar_orden(token, idOrden)', 8),
               ('msg', 'pagos', 'mp', 305, 'cancelarOrden(idOrden)'),
               ('ret', 'mp', 'pagos', 325, 'orden'),
-              ('self', 'trans', None, 377, '[comisión pagada y cancela el vendedor] devolver_comision(id, idPago)'),
+              ('self', 'trans', None, 377, '[comisión pagada y contacto sin ver] devolver_comision(id, idPago)'),
               ('msg', 'trans', 'pagos', 435, 'reembolsar(idPago, claveDeIdempotencia)', 8),
               ('msg', 'pagos', 'mp', 455, 'crearDevolución(idPago, clave)'),
               ('ret', 'mp', 'pagos', 475, 'devolución'),

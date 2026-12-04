@@ -51,7 +51,7 @@ export default function Escanear() {
             <Scanner
               onScan={(codigos) => codigos[0] && leer(codigos[0].rawValue)}
               onError={() => setError('No pudimos usar la cámara. Revisá que el navegador tenga permiso.')}
-              constraints={{ facingMode: 'environment' }}
+              constraints={{ facingMode: 'environment', width: { ideal: 720 }, height: { ideal: 720 } }} // sin mínimos: si no, rechaza cámaras de 480 px
               formats={['qr_code']}
               paused={procesando}
               sound={false}

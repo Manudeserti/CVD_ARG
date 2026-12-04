@@ -242,7 +242,7 @@
 - **Justificación:**
   1. Las pautas de los informes piden la justificación en los checklists, y la cátedra aceptó un solo Gantt para los dos informes.
   2. El lema dice "Comprá. Vendé. Doná.", pero solo estaba armado el camino de quien busca: quien quería vender o donar tenía que ir al catálogo y tocar Publicar.
-  3. *A completar por el autor.*
+  3. Pulir el boceto antes de bajarla a codigo.
   4. Es la notación que se enseña en la materia.
 - **Evidencia generada:** commits del 01/12 en git, `docs/informes/` (Gantt y checklists), capítulos 05, 06, 07 y 08, caso de prueba CP-37.
 - **Impacto sobre el proyecto:** la aplicación queda lista para mostrarle el avance al director.
@@ -274,14 +274,23 @@
 - **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, y orden real `ORD01M8W1RP0WCZXAY122WA0AND1M`, pagadas y con la venta cerrada; `backend/prueba_qr/prueba.py`; capítulos 00 a 08 y sus diagramas; `docs/fuentes/fuentes-marco-teorico.html`.
 - **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. El aviso de Mercado Pago cerró la venta sin intervención. El plan B no hace falta. El diferencial deja de ser la retención: pasa a ser la combinación de organización por colegio, venta y donación, y cobro directo al vendedor con un QR que cierra la venta.
 
-## 03/12/2026 · 1,5 h
+## 03/12/2026 · 5,3 h
 
-- **Actividad realizada:** revisión final de los informes de avance 1 y 2 y del Gantt, actualizados por el cambio en la forma de cobro. Las horas y el registro de uso de IA se ajustaron para que coincidan con el Gantt.
+- **Actividad realizada:** revisión final de los informes de avance 1 y 2 y del Gantt, actualizados por el cambio en la forma de cobro. Las horas y el registro de uso de IA se ajustaron para que coincidan con el Gantt. Después, rediseño de las reglas de la comisión, programación, pruebas, actualización de los capítulos 00 a 08 y de los diagramas, migración de la base y publicación. Lectura de las dos primeras fuentes del marco teórico (Ellen MacArthur Foundation y Kirchherr et al.).
 - **Decisión adoptada:**
-  1. Presentar los informes con fecha 04/12, sujeta a la revisión del director.
-  2. Dejar el marco teórico como cumplido parcialmente.
-  3. Dejar CP-52 como límite conocido del prototipo.
-  4. Repartir las horas del 09/11, 01/12 y 02/12 según las tareas del Gantt, sin cambiar el total de cada día.
-- **Justificación:** *A completar por el autor.*
-- **Evidencia generada:** `docs/informes/` (checklists y Gantt), `docs/horas.csv`, `docs/uso-de-ia.md`, capítulo 00.
-- **Impacto sobre el proyecto:** los informes quedan listos para la revisión del director. No cambia la fecha de entrega.
+  1. Mantener la comisión obligatoria.
+  2. Permitir que el precio se pague en efectivo, con el escaneo del código de entrega como comprobante.
+  3. Mostrar el contacto recién cuando el comprador lo pide. Antes, puede arrepentirse y recuperar la comisión.
+  4. Después de ver el contacto, la comisión se devuelve solo con un formulario y si falló el vendedor.
+  5. Mostrar una reputación simple del vendedor, calculada con sus operaciones.
+  6. Dejar para más adelante la devolución por fallas ocultas.
+- **Justificación:**
+  1. La plataforma se tiene que mantener sin aportes externos, y la encuesta respalda el cobro.
+  2. Mercado Pago le descuenta de cada cobro al vendedor, que por eso también prefiere el efectivo. Como la comisión ya está cobrada, a la plataforma no le cambia.
+  3. Deja registrado cuándo se usó el servicio, que es lo que define el derecho de arrepentimiento. Falta la consulta legal.
+  4. Las partes se pueden poner de acuerdo para no pagar la comisión. Como es un monto chico, pedir un formulario las desalienta.
+  5. Le da al vendedor un motivo para escanear y para no ayudar a recuperar la comisión.
+  6. no aporta valor hoy a la solución.
+- **Alternativas descartadas:** aporte voluntario; devolver con una reserva gratis; creerle siempre a una de las partes; estrellas y comentarios; reclamar hasta 10 días después de cerrada la venta.
+- **Evidencia generada:** `docs/informes/` (checklists y Gantt), `docs/horas.csv`, `docs/uso-de-ia.md`; `docs/decisiones/005-rediseno-de-la-comision.md`; commits 9f59c0b y fbc9788; 31 pruebas de la API y recorrido en el navegador, sin errores; migración `2026-12-rediseno-comision.sql`; capítulos 00 a 08 y sus diagramas.
+- **Impacto sobre el proyecto:** los informes quedan listos para la revisión del director. No cambia la fecha de entrega. Las reglas nuevas de la comisión quedan publicadas; los informes todavía no las incluyen. En la página se probó una venta en efectivo completa; las devoluciones, solo en la base local.

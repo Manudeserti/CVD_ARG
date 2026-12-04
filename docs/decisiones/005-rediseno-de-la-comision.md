@@ -1,8 +1,8 @@
 # 005 · Rediseño de la comisión
 
-**Fecha:** 03/12/2026 · **Estado:** Definida por el autor · programada y probada en una base local · **sin publicar**
+**Fecha:** 03/12/2026 · **Estado:** Definida por el autor · probada en una base local · **publicada** y probada en la página con una venta en efectivo
 
-> Cambia las formas de pago y las reglas de la comisión de la decisión [004](004-comision-por-adelantado.md). Hasta que se publique, el sistema en línea funciona como dice la 004.
+> Cambia las formas de pago y las reglas de la comisión de la decisión [004](004-comision-por-adelantado.md). Se publicó el 03/12/2026.
 
 ## Contexto
 
@@ -135,7 +135,7 @@ El prototipo no opera con público real (R-02). El botón de arrepentimiento en 
 
 ## Consecuencias
 
-- El sistema, la memoria y los diagramas ya están cambiados. Falta publicarlo.
+- El sistema publicado, la memoria y los diagramas ya están cambiados. El 03/12/2026 se probó en la página una venta en efectivo completa (CP-40, CP-53 y CP-60), con cuentas de prueba y cámara simulada. Las devoluciones se probaron solo en una base local, porque el entorno de pruebas de Mercado Pago las rechaza.
 - Los informes de avance dicen que el precio se paga con QR: falta sumar el efectivo.
 - Al director se le había dicho que cancelar antes de las 24 horas devuelve la comisión. Hay que contarle la regla definitiva.
-- Estimado: de 12 a 16 horas.
+- Se habían estimado de 12 a 16 horas. El 03/12 se registraron 2,8, incluida la definición de las reglas.

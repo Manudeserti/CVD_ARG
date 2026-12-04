@@ -54,3 +54,6 @@ fecha,actividad,horas,descripcion,fuente
 2026-12-02,8 Memoria y manuales,0.5,Búsqueda de fuentes para el cobro nuevo y revisión del estado del arte,estimado confirmado por el autor
 2026-12-03,8 Memoria y manuales,0.5,Informes de avance 1 y 2 y Gantt actualizados por el cambio de cobro; revisión,estimado confirmado por el autor
 2026-12-03,8 Memoria y manuales,1.0,Revisión final de los informes de avance 1 y 2; coherencia de horas con el Gantt,estimado del autor
+2026-12-03,4 Módulo transaccional,1.9,Rediseño de la comisión: definición de las reglas y decisión 005,estimado confirmado por el autor
+2026-12-03,4 Módulo transaccional,0.7,Programación y pruebas del rediseño de la comisión (decisión 005),estimado confirmado por el autor
+2026-12-03,8 Memoria y manuales,0.2,Capítulos y diagramas según la decisión 005,estimado confirmado por el autor

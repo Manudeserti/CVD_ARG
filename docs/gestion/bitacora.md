@@ -274,9 +274,9 @@
 - **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, y orden real `ORD01M8W1RP0WCZXAY122WA0AND1M`, pagadas y con la venta cerrada; `backend/prueba_qr/prueba.py`; capítulos 00 a 08 y sus diagramas; `docs/fuentes/fuentes-marco-teorico.html`.
 - **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. El aviso de Mercado Pago cerró la venta sin intervención. El plan B no hace falta. El diferencial deja de ser la retención: pasa a ser la combinación de organización por colegio, venta y donación, y cobro directo al vendedor con un QR que cierra la venta.
 
-## 03/12/2026 · 5,3 h
+## 03/12/2026 · 7,3 h
 
-- **Actividad realizada:** revisión final de los informes de avance 1 y 2 y del Gantt, actualizados por el cambio en la forma de cobro. Las horas y el registro de uso de IA se ajustaron para que coincidan con el Gantt. Después, rediseño de las reglas de la comisión, programación, pruebas, actualización de los capítulos 00 a 08 y de los diagramas, migración de la base y publicación. Lectura de las dos primeras fuentes del marco teórico (Ellen MacArthur Foundation y Kirchherr et al.).
+- **Actividad realizada:** revisión final de los informes de avance 1 y 2 y del Gantt, actualizados por el cambio en la forma de cobro. Las horas y el registro de uso de IA se ajustaron para que coincidan con el Gantt. Después, rediseño de las reglas de la comisión, programación, pruebas, actualización de los capítulos 00 a 08 y de los diagramas, migración de la base y publicación. Lectura de las dos primeras fuentes del marco teórico (Ellen MacArthur Foundation y Kirchherr et al.). Revisión de la lógica del código.
 - **Decisión adoptada:**
   1. Mantener la comisión obligatoria.
   2. Permitir que el precio se pague en efectivo, con el escaneo del código de entrega como comprobante.

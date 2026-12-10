@@ -294,3 +294,11 @@
 - **Alternativas descartadas:** aporte voluntario; devolver con una reserva gratis; creerle siempre a una de las partes; estrellas y comentarios; reclamar hasta 10 días después de cerrada la venta.
 - **Evidencia generada:** `docs/informes/` (checklists y Gantt), `docs/horas.csv`, `docs/uso-de-ia.md`; `docs/decisiones/005-rediseno-de-la-comision.md`; commits 9f59c0b y fbc9788; 31 pruebas de la API y recorrido en el navegador, sin errores; migración `2026-12-rediseno-comision.sql`; capítulos 00 a 08 y sus diagramas.
 - **Impacto sobre el proyecto:** los informes quedan listos para la revisión del director. No cambia la fecha de entrega. Las reglas nuevas de la comisión quedan publicadas; los informes todavía no las incluyen. En la página se probó una venta en efectivo completa; las devoluciones, solo en la base local.
+
+## 04/12/2026 al 06/12/2026 · 10,0 h
+
+- **Actividad realizada:** lectura de las fuentes del marco teórico y del estado del arte (8 h). Inicio de la redacción del marco teórico (2 h).
+- **Decisión adoptada:** ninguna.
+- **Justificación:** —
+- **Evidencia generada:** `docs/fuentes/fuentes-marco-teorico.html`, `docs/horas.csv`, `docs/uso-de-ia.md`.
+- **Impacto sobre el proyecto:** la tarea 8a (marco teórico y estado del arte) queda con la lectura terminada; la redacción sigue hasta el 13/12.

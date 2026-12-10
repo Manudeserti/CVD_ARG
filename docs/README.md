@@ -15,6 +15,7 @@ La memoria y los manuales se escriben a lo largo del proyecto, no al final. Cada
 | [06 · Casos de uso](memoria/06-casos-de-uso.md) | D | Borrador |
 | [07 · Diseño del sistema](memoria/07-diseno-del-sistema.md) | D | Borrador |
 | [08 · Plan de pruebas](memoria/08-plan-de-pruebas.md) | D | Borrador |
+| [09 · Marco teórico y estado del arte](memoria/09-marco-teorico-y-estado-del-arte.md) (en el informe va después del cap. 00) | D | Borrador |
 
 ## Manuales (`manuales/`)
 

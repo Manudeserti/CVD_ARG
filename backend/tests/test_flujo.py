@@ -951,3 +951,23 @@ def test_catalogo_paginado():
     primera, segunda = pagina(0), pagina(2)
     assert len(primera) == 2 and len(segunda) == 1
     assert set(primera) | set(segunda) == publicadas
+
+
+def test_el_admin_solo_gestiona_y_queda_registrado():
+    _, admin = usuario(admin=True)
+    _, vendedor = usuario()
+    pub = publicar(vendedor)
+
+    # No publica, no compra ni vincula cobros
+    datos = {"titulo": "Guardapolvo", "categoria": "indumentaria", "tipo": "venta", "precio": 1000, "institucion_id": institucion()}
+    assert client.post("/api/publicaciones/", headers=admin, json=datos).status_code == 403
+    assert client.post("/api/transacciones/", headers=admin, json={"publicacion_id": pub}).status_code == 403
+    assert client.post("/api/cobros/vincular", headers=admin, json={"provincia": "Buenos Aires", "localidad": "Mar del Plata"}).status_code == 403
+
+    # Lo que hace queda en el registro, con su autor; los demás no lo ven
+    nueva = client.post("/api/instituciones/", headers=admin, json={"nombre": "Escuela N° 9", "ciudad": "Tandil", "provincia": "Buenos Aires"}).json()["data"]
+    client.delete(f"/api/instituciones/{nueva['id']}", headers=admin)
+    registro = client.get("/api/admin/registro", headers=admin).json()
+    assert [a["accion"] for a in registro[:2]] == ["Borró un colegio", "Creó un colegio"]
+    assert "Escuela N° 9" in registro[0]["detalle"]
+    assert client.get("/api/admin/registro", headers=vendedor).status_code == 403

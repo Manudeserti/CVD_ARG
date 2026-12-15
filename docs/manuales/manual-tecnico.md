@@ -35,6 +35,8 @@
    ```sql
    UPDATE usuarios SET rol = 'admin' WHERE email = '...';
    ```
+   Conviene una cuenta aparte: un administrador solo resuelve solicitudes de colegios y reclamos, y no puede publicar, comprar ni vincular cobros. Cada una de sus acciones queda en la tabla `acciones_admin`, que se ve en la sección Registro del panel.
+4. Si la base ya existía, ejecutar una sola vez `backend/database/migraciones/2026-12-registro-admin.sql`.
 
 ## Fotos de las publicaciones
 

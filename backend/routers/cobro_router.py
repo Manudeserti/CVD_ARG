@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from database.database import cursor_db, error_interno
 from utils import cuentas, pagos
-from utils.security import ALGORITHM, SECRET_KEY, get_usuario_actual
+from utils.security import ALGORITHM, SECRET_KEY, get_usuario_actual, requerir_usuario_comun
 
 router = APIRouter(
     prefix="/api/cobros",
@@ -34,7 +34,7 @@ def estado_de_la_cuenta(usuario_actual: dict = Depends(get_usuario_actual)):
 
 
 @router.post("/vincular", status_code=status.HTTP_200_OK)
-def empezar_vinculacion(lugar: Lugar, usuario_actual: dict = Depends(get_usuario_actual)):
+def empezar_vinculacion(lugar: Lugar, usuario_actual: dict = Depends(requerir_usuario_comun)):
     """
     Devuelve la página de Mercado Pago donde el vendedor autoriza a CVD a generar cobros en su cuenta.
     """
@@ -55,7 +55,7 @@ def empezar_vinculacion(lugar: Lugar, usuario_actual: dict = Depends(get_usuario
 
 
 @router.post("/autorizacion", status_code=status.HTTP_200_OK)
-def terminar_vinculacion(datos: Autorizacion, usuario_actual: dict = Depends(get_usuario_actual)):
+def terminar_vinculacion(datos: Autorizacion, usuario_actual: dict = Depends(requerir_usuario_comun)):
     """
     Recibe el código que Mercado Pago le dio al navegador del vendedor y guarda su cuenta.
     """

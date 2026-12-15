@@ -119,6 +119,9 @@ const iconos = {
   publicar: <><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>,
   articulos: <><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="8" cy="8" r="1.5" /></>,
   operaciones: <path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />,
+  solicitudes: <><path d="M3 21h18M5 21V10l7-5 7 5v11" /><path d="M10 21v-5h4v5" /></>,
+  reclamos: <><circle cx="12" cy="12" r="9" /><path d="M12 8v4M12 16h.01" /></>,
+  registro: <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />,
 }
 
 export function Icono({ d, children, tamano = 24 }: { d?: string; children?: ReactNode; tamano?: number }) {
@@ -136,8 +139,19 @@ const destinos = [
   { a: '/transacciones', nombre: 'Operaciones', icono: iconos.operaciones },
 ]
 
+const destinosAdmin = [
+  { a: '/admin/solicitudes', nombre: 'Solicitudes', icono: iconos.solicitudes },
+  { a: '/admin/reclamos', nombre: 'Reclamos', icono: iconos.reclamos },
+  { a: '/admin/registro', nombre: 'Registro', icono: iconos.registro },
+]
+
+function useDestinos() {
+  return useSesion().usuario?.rol === 'admin' ? destinosAdmin : destinos
+}
+
 export function MenuSuperior() {
   const { usuario, salir } = useSesion()
+  const destinos = useDestinos()
   return (
     <header className="sticky top-0 z-10 hidden bg-tinta text-white md:block">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-6 lg:px-10">
@@ -161,8 +175,9 @@ export function MenuSuperior() {
 }
 
 export function MenuInferior() {
+  const destinos = useDestinos()
   return (
-    <nav aria-label="Principal" className="fixed inset-x-3 bottom-3 z-10 mx-auto grid h-17 max-w-md grid-cols-4 items-center rounded-full bg-tinta px-2 md:hidden">
+    <nav aria-label="Principal" className={`fixed inset-x-3 bottom-3 z-10 mx-auto grid h-17 max-w-md ${destinos.length === 3 ? 'grid-cols-3' : 'grid-cols-4'} items-center rounded-full bg-tinta px-2 md:hidden`}>
       {destinos.map((d) => (
         <NavLink key={d.a} to={d.a} end={d.a === '/'} aria-label={d.nombre} className={({ isActive }) => `flex size-13 items-center justify-center justify-self-center rounded-full ${isActive ? 'bg-naranja text-tinta' : 'text-white'}`}>
           <Icono>{d.icono}</Icono>

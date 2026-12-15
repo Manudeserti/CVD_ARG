@@ -1,6 +1,6 @@
 -- Esquema completo de la base de datos (PostgreSQL / Supabase).
 -- Reconstruido a partir del código en noviembre 2026 porque el original solo vivía en Supabase.
--- Verificar contra Supabase (Table Editor o pg_dump --schema-only) cuando el proyecto esté activo.
+-- Verificado contra Supabase el 14/12/2026 (catálogo de la base: columnas, restricciones, índices y RLS coinciden).
 -- Los tests lo usan para crear una base limpia, así que tiene que poder correrse de cero.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto; -- gen_random_uuid() y cifrado de los tokens de Mercado Pago
@@ -102,6 +102,15 @@ CREATE TABLE solicitudes_institucion (
     fecha_creacion  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Lo que hace cada administrador. Se escribe en la misma transacción que la acción y no se edita ni se borra.
+CREATE TABLE acciones_admin (
+    id        UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    admin_id  UUID NOT NULL REFERENCES usuarios(id),
+    accion    VARCHAR(60) NOT NULL,
+    detalle   TEXT NOT NULL,
+    fecha     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 -- Supabase expone el esquema public en su API REST con la clave anon (que va a estar en el frontend).
 -- El backend se conecta como dueño de las tablas y RLS no le aplica, así que activarlo
 -- sin políticas cierra el acceso directo desde la API REST sin afectar a la app.
@@ -112,3 +121,4 @@ ALTER TABLE transacciones_escrow ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cuentas_mp ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reclamos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE solicitudes_institucion ENABLE ROW LEVEL SECURITY;
+ALTER TABLE acciones_admin ENABLE ROW LEVEL SECURITY;

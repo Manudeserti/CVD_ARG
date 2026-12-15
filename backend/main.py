@@ -8,6 +8,7 @@ from routers import transaccion_router
 from routers import pago_router
 from routers import cobro_router
 from routers import reclamo_router
+from routers import admin_router
 
 # Inicializamos la API
 app = FastAPI(
@@ -30,6 +31,7 @@ app.include_router(transaccion_router.router)
 app.include_router(pago_router.router)
 app.include_router(cobro_router.router)
 app.include_router(reclamo_router.router)
+app.include_router(admin_router.router)
 # Endpoint 1: Health Check
 @app.get("/", tags=["Estado"])
 def read_root():

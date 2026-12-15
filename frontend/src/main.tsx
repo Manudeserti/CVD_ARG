@@ -11,10 +11,11 @@ import { Ingresar, Registro } from './pages/Cuenta'
 import MisPublicaciones from './pages/MisPublicaciones'
 import Publicar from './pages/Publicar'
 import Reclamos from './pages/Reclamos'
+import RegistroAdmin from './pages/RegistroAdmin'
 import Solicitudes from './pages/Solicitudes'
 import Transaccion from './pages/Transaccion'
 import Transacciones from './pages/Transacciones'
-import { Privada, ProveedorSesion } from './sesion'
+import { Privada, ProveedorSesion, SinAdmin } from './sesion'
 import { MenuInferior, MenuSuperior } from './ui'
 
 function ConMenu() {
@@ -41,17 +42,22 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/bienvenida" element={<Bienvenida />} />
           <Route path="/ingresar" element={<Ingresar />} />
           <Route path="/registro" element={<Registro />} />
-          <Route path="/escanear" element={<Privada motivo="Para confirmar una entrega necesitás una cuenta."><Escanear /></Privada>} />
+          <Route element={<SinAdmin />}>
+            <Route path="/escanear" element={<Privada motivo="Para confirmar una entrega necesitás una cuenta."><Escanear /></Privada>} />
+          </Route>
           <Route element={<ConMenu />}>
-            <Route path="/" element={<Inicio />} />
-            <Route path="/publicaciones/:id" element={<Detalle />} />
-            <Route path="/publicar" element={<Privada motivo="Para publicar necesitás una cuenta."><Publicar /></Privada>} />
-            <Route path="/mis-publicaciones" element={<Privada motivo="Para ver tus artículos necesitás una cuenta."><MisPublicaciones /></Privada>} />
-            <Route path="/transacciones" element={<Privada motivo="Para ver tus operaciones necesitás una cuenta."><Transacciones /></Privada>} />
-            <Route path="/transacciones/:id" element={<Privada motivo="Para ver esta operación necesitás una cuenta."><Transaccion /></Privada>} />
-            <Route path="/cobros" element={<Privada motivo="Para vincular tu cuenta de Mercado Pago necesitás una cuenta."><Cobros /></Privada>} />
+            <Route element={<SinAdmin />}>
+              <Route path="/" element={<Inicio />} />
+              <Route path="/publicaciones/:id" element={<Detalle />} />
+              <Route path="/publicar" element={<Privada motivo="Para publicar necesitás una cuenta."><Publicar /></Privada>} />
+              <Route path="/mis-publicaciones" element={<Privada motivo="Para ver tus artículos necesitás una cuenta."><MisPublicaciones /></Privada>} />
+              <Route path="/transacciones" element={<Privada motivo="Para ver tus operaciones necesitás una cuenta."><Transacciones /></Privada>} />
+              <Route path="/transacciones/:id" element={<Privada motivo="Para ver esta operación necesitás una cuenta."><Transaccion /></Privada>} />
+              <Route path="/cobros" element={<Privada motivo="Para vincular tu cuenta de Mercado Pago necesitás una cuenta."><Cobros /></Privada>} />
+            </Route>
             <Route path="/admin/reclamos" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Reclamos /></Privada>} />
             <Route path="/admin/solicitudes" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Solicitudes /></Privada>} />
+            <Route path="/admin/registro" element={<Privada motivo="Esta sección es para administradores." soloAdmin><RegistroAdmin /></Privada>} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

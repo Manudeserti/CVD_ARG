@@ -3,7 +3,7 @@ from fastapi import APIRouter, HTTPException, status, Depends, Query
 from database.database import cursor_db, get_db_connection, error_interno
 from schemas.publicacion_schema import PublicacionCreate, PublicacionResponse, PublicacionDetalle, PublicacionPropia, FotoSubida, CambioDeColegio
 from utils import fotos
-from utils.security import get_usuario_actual
+from utils.security import get_usuario_actual, requerir_usuario_comun
 from uuid import UUID
 from typing import Optional
 
@@ -14,7 +14,7 @@ router = APIRouter(
 
 # --- ENDPOINT POST (Pedir URL para subir una foto) ---
 @router.post("/fotos", status_code=status.HTTP_200_OK)
-def pedir_url_de_foto(foto: FotoSubida, usuario_actual: dict = Depends(get_usuario_actual)):
+def pedir_url_de_foto(foto: FotoSubida, usuario_actual: dict = Depends(requerir_usuario_comun)):
     """
     Devuelve url_subida (el navegador hace PUT del archivo, con su Content-Type) y url_publica
     (se manda en imagenes_urls al crear la publicación).
@@ -29,7 +29,7 @@ def pedir_url_de_foto(foto: FotoSubida, usuario_actual: dict = Depends(get_usuar
 @router.post("/", response_model=PublicacionResponse, status_code=status.HTTP_201_CREATED)
 def crear_publicacion(
     publicacion: PublicacionCreate, 
-    usuario_actual: dict = Depends(get_usuario_actual)
+    usuario_actual: dict = Depends(requerir_usuario_comun)
 ):
     """
     Crea una nueva publicación en el Marketplace.

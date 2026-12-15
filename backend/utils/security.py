@@ -119,3 +119,14 @@ def requerir_admin(usuario_actual: dict = Depends(get_usuario_actual)):
             detail="Esta acción requiere permisos de administrador."
         )
     return usuario_actual
+
+def requerir_usuario_comun(usuario_actual: dict = Depends(get_usuario_actual)):
+    """
+    Igual que get_usuario_actual, pero rechaza a los administradores: sus cuentas solo gestionan, no publican ni compran.
+    """
+    if usuario_actual.get("rol") == "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Las cuentas de administrador no publican, compran ni cobran."
+        )
+    return usuario_actual

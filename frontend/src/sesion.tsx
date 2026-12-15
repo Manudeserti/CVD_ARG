@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { api, guardarSesion, leerSesion, type Sesion, type Usuario } from './api'
 
 interface ContextoSesion {
@@ -41,4 +41,10 @@ export function Privada({ children, motivo, soloAdmin }: { children: ReactNode; 
   if (!usuario) return <Navigate to="/ingresar" replace state={{ desde: ubicacion.pathname, motivo }} />
   if (soloAdmin && usuario.rol !== 'admin') return <Navigate to="/" replace />
   return children
+}
+
+/** Las cuentas de administrador solo gestionan: lo que es de compra y venta las manda a su panel. */
+export function SinAdmin() {
+  const { usuario } = useSesion()
+  return usuario?.rol === 'admin' ? <Navigate to="/admin/solicitudes" replace /> : <Outlet />
 }

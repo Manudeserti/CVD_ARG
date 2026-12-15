@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, mensajeDe, type EstadoPublicacion, type Publicacion } from '../api'
-import { useSesion } from '../sesion'
 import { SelectorColegio, SIN_LUGAR } from '../ubicacion'
 import { Cargando, claseBoton, claseSecundario, Mensaje, Panel, precioTexto, TarjetaArticulo, Titulo, detalleDe, useInstituciones } from '../ui'
 
@@ -17,7 +16,6 @@ const ESTADOS: Record<EstadoPublicacion, string> = {
 const SE_PUEDE_DAR_DE_BAJA: EstadoPublicacion[] = ['disponible', 'pendiente_colegio', 'borrador', 'pausada']
 
 export default function MisPublicaciones() {
-  const { usuario } = useSesion()
   const instituciones = useInstituciones()
   const [items, setItems] = useState<Publicacion[] | null>(null)
   const [error, setError] = useState('')
@@ -72,8 +70,6 @@ export default function MisPublicaciones() {
         <Titulo>Mis artículos</Titulo>
         <div className="flex flex-wrap justify-end gap-2">
           <Link to="/cobros" className={`${claseSecundario} text-sm`}>Cobros</Link>
-          {usuario?.rol === 'admin' && <Link to="/admin/reclamos" className={`${claseSecundario} text-sm`}>Reclamos</Link>}
-          {usuario?.rol === 'admin' && <Link to="/admin/solicitudes" className={`${claseSecundario} text-sm`}>Solicitudes</Link>}
         </div>
       </div>
       <Mensaje>{error}</Mensaje>

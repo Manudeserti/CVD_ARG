@@ -97,6 +97,13 @@ export interface Contacto {
   email: string
   telefono: string | null
 }
+export interface AccionAdmin {
+  id: string
+  fecha: string
+  accion: string
+  detalle: string
+  autor: string
+}
 export interface Solicitud {
   id: string
   nombre: string

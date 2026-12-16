@@ -13,6 +13,7 @@ import hmac
 import os
 import re
 import sys
+import threading
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from uuid import uuid4
@@ -43,6 +44,7 @@ from main import app  # noqa: E402
 from utils import fotos, pagos  # noqa: E402
 
 client = TestClient(app)
+CREAR_CAJA = pagos.crear_caja  # la real, antes de que el doble la reemplace
 CRON = {"Authorization": f"Bearer {os.environ['CRON_SECRET']}"}
 
 
@@ -994,3 +996,68 @@ def test_el_admin_solo_gestiona_y_queda_registrado():
     assert [a["accion"] for a in registro[:2]] == ["Borró un colegio", "Creó un colegio"]
     assert "Escuela N° 9" in registro[0]["detalle"]
     assert client.get("/api/admin/registro", headers=vendedor).status_code == 403
+
+
+def test_no_se_compra_el_articulo_propio():  # CP-32
+    _, vendedor = usuario()
+    pub = publicar(vendedor)
+    r = comprar(vendedor, pub)
+    assert r.status_code == 400 and "propio" in r.json()["detail"]
+    assert estado_publicacion(pub) == "disponible"
+
+
+def test_dos_reservas_simultaneas_solo_una_se_concreta():  # CP-33
+    _, vendedor = usuario()
+    compradores = [usuario()[1] for _ in range(2)]
+    pub = publicar(vendedor)
+    largada, codigos = threading.Barrier(2), []
+
+    def reservar(headers):
+        cliente = TestClient(app)  # un cliente por hilo: dos pedidos en paralelo de verdad
+        largada.wait()
+        codigos.append(cliente.post("/api/transacciones/", headers=headers, json={"publicacion_id": pub}).status_code)
+
+    hilos = [threading.Thread(target=reservar, args=(h,)) for h in compradores]
+    for h in hilos:
+        h.start()
+    for h in hilos:
+        h.join()
+    assert sorted(codigos) == [201, 400]
+    assert sql("SELECT count(*) FROM transacciones_escrow WHERE publicacion_id = %s", (pub,))[0][0] == 1
+
+
+def test_un_error_interno_no_muestra_detalles(mp, monkeypatch, caplog):  # CP-34
+    _, vendedor = usuario()
+    _, comprador = usuario()
+    compra = comprar(comprador, publicar(vendedor)).json()
+
+    def falla(*_):
+        raise RuntimeError("detalle-interno: token APP_USR-123 en /var/task/utils/pagos.py")
+    monkeypatch.setattr(pagos, "crear_preferencia", falla)
+    r = accion("pago", comprador, compra["id"])
+    assert r.status_code == 502
+    assert r.json() == {"detail": "Mercado Pago no respondió correctamente"}
+    assert "detalle-interno" in caplog.text  # queda en el log del servidor
+
+
+def test_la_contrasena_se_guarda_con_hash():  # CP-62
+    email = f"{uuid4().hex[:8]}@test.com"
+    r = client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    assert r.status_code == 201 and "password" not in r.text
+    guardada = sql("SELECT password_hash FROM usuarios WHERE email = %s", (email,))[0][0]
+    assert guardada.startswith("$2b$") and "clave-segura-123" not in guardada
+
+
+def test_la_sucursal_va_al_centro_de_la_localidad(monkeypatch):  # CP-63
+    enviados = []
+
+    class Respuesta:
+        status_code, is_error = 201, False
+        def json(self):
+            return {"id": 1}
+
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: enviados.append(kw["json"]) or Respuesta())
+    CREAR_CAJA("token", 77, "Buenos Aires", "Mar del Plata", {"lat": -38.0, "lon": -57.55})
+    lugar = enviados[0]["location"]
+    assert (lugar["latitude"], lugar["longitude"]) == (-38.0, -57.55)
+    assert (lugar["street_name"], lugar["street_number"], lugar["city_name"]) == ("Centro", "0", "Mar del Plata")

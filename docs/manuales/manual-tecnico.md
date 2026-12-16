@@ -90,7 +90,7 @@ Prueba de navegador del recorrido completo: necesita Chrome, la base de prueba d
 
 1. Si la base ya existía, ejecutar una sola vez `backend/database/migraciones/2026-11-colegios-a-pedido.sql` en el SQL Editor de Supabase.
 2. En Vercel: Add New → Project → el mismo repositorio, con **Root Directory** `frontend`. Vercel detecta Vite.
-3. Si la URL del backend no es `https://cvd-arg.vercel.app`, cambiarla en `frontend/vercel.json`: esa regla reenvía `/api/...` al backend. Desplegar.
+3. Si la URL del backend no es `https://cvd-arg.vercel.app`, cambiarla en `frontend/vercel.json`: esa regla reenvía `/api/...` al backend. Desplegar. Después de desplegar, verificar que `https://<frontend>/api/instituciones/` devuelva JSON y no la página: el proxy de Vite no reproduce esa regla, así que las pruebas locales no la cubren.
 4. En el proyecto del backend, cargar `FRONTEND_URL` con la URL del frontend, sin barra final, y volver a desplegar.
 
 ## Mercado Pago: QR de cobro

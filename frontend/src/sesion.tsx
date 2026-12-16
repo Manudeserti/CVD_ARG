@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { api, guardarSesion, leerSesion, type Sesion, type Usuario } from './api'
+import { api, guardarUsuario, leerUsuario, type Usuario } from './api'
 
 interface ContextoSesion {
   usuario: Usuario | null
@@ -11,21 +11,21 @@ interface ContextoSesion {
 const Contexto = createContext<ContextoSesion | null>(null)
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
-  const [sesion, setSesion] = useState<Sesion | null>(leerSesion)
+  const [usuario, setUsuario] = useState<Usuario | null>(leerUsuario)
 
   async function ingresar(email: string, password: string) {
-    const r = await api<{ access_token: string; usuario: Usuario }>('/api/usuarios/login', 'POST', { email, password })
-    const nueva = { token: r.access_token, usuario: r.usuario }
-    guardarSesion(nueva)
-    setSesion(nueva)
+    const r = await api<{ usuario: Usuario }>('/api/usuarios/login', 'POST', { email, password })
+    guardarUsuario(r.usuario)
+    setUsuario(r.usuario)
   }
 
   function salir() {
-    guardarSesion(null)
-    setSesion(null)
+    guardarUsuario(null)
+    setUsuario(null)
+    api('/api/usuarios/logout', 'POST').catch(() => {}) // la cookie es httpOnly: solo el backend puede borrarla
   }
 
-  return <Contexto.Provider value={{ usuario: sesion?.usuario ?? null, ingresar, salir }}>{children}</Contexto.Provider>
+  return <Contexto.Provider value={{ usuario, ingresar, salir }}>{children}</Contexto.Provider>
 }
 
 export function useSesion() {

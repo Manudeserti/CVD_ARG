@@ -1,15 +1,13 @@
-const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
-const CLAVE_SESION = 'cvd_sesion'
+// La API se llama en el mismo dominio del sitio (/api): Vercel la reenvía al backend y, en local, el proxy de Vite.
+// La sesión es una cookie httpOnly que maneja el navegador; acá solo se guardan los datos para mostrar.
+const CLAVE_USUARIO = 'cvd_usuario'
+localStorage.removeItem('cvd_sesion') // sesiones viejas, que guardaban el token
 
 export interface Usuario {
   id: string
   nombre: string
   apellido: string
   rol: 'usuario' | 'admin'
-}
-export interface Sesion {
-  token: string
-  usuario: Usuario
 }
 export interface Institucion {
   id: number
@@ -113,37 +111,33 @@ export interface Solicitud {
   publicacion_titulo: string
 }
 
-export function leerSesion(): Sesion | null {
-  const guardada = localStorage.getItem(CLAVE_SESION)
-  return guardada ? (JSON.parse(guardada) as Sesion) : null
+export function leerUsuario(): Usuario | null {
+  const guardado = localStorage.getItem(CLAVE_USUARIO)
+  return guardado ? (JSON.parse(guardado) as Usuario) : null
 }
 
-export function guardarSesion(sesion: Sesion | null) {
-  if (sesion) localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion))
-  else localStorage.removeItem(CLAVE_SESION)
+export function guardarUsuario(usuario: Usuario | null) {
+  if (usuario) localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario))
+  else localStorage.removeItem(CLAVE_USUARIO)
 }
 
 export class ErrorApi extends Error {}
 
-/** Llama a la API con la sesión actual. Si el token venció, cierra la sesión y lleva a ingresar. */
+/** Llama a la API; el navegador agrega la cookie de sesión. Si la sesión venció, la cierra y lleva a ingresar. */
 export async function api<T>(ruta: string, metodo = 'GET', cuerpo?: unknown): Promise<T> {
-  const sesion = leerSesion()
   let respuesta: Response
   try {
-    respuesta = await fetch(`${API}${ruta}`, {
+    respuesta = await fetch(ruta, {
       method: metodo,
-      headers: {
-        ...(cuerpo === undefined ? {} : { 'Content-Type': 'application/json' }),
-        ...(sesion ? { Authorization: `Bearer ${sesion.token}` } : {}),
-      },
+      headers: cuerpo === undefined ? {} : { 'Content-Type': 'application/json' },
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
     })
   } catch {
     throw new ErrorApi('No pudimos conectarnos. Revisá tu internet y probá de nuevo.')
   }
 
-  if (respuesta.status === 401 && sesion) {
-    guardarSesion(null)
+  if (respuesta.status === 401 && leerUsuario()) {
+    guardarUsuario(null)
     window.location.assign('/ingresar')
   }
   if (!respuesta.ok) {

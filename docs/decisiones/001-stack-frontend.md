@@ -30,5 +30,5 @@ Piezas complementarias: Tailwind CSS para el diseño responsive, `qrcode.react` 
 
 ## Consecuencias
 
-- El backend necesita habilitar CORS para el dominio de Vercel (Sprint C).
+- El backend necesita habilitar CORS para el dominio de Vercel (Sprint C). Desde la [decisión 006](006-sesion-en-cookie.md), la API se llama en el dominio del frontend y ya no hace falta.
 - El SEO del catálogo queda fuera del alcance del prototipo; no es un objetivo del protocolo.

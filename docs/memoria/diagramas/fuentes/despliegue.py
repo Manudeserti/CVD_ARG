@@ -61,7 +61,7 @@ nodo(870, 750, 280, 100, ': Georef (datos.gob.ar)')
 componente(910, 785, 220, 50, 'servicio', ':APIGeoref')
 
 # interfaces que ofrece cada componente
-interfaz(407, 140, 422, 'HTTPS', 404, 126, 'end')
+interfaz(407, 140, 422, 'HTTPS (sitio y /api)', 404, 126, 'end')
 interfaz(407, 330, 422, 'API REST', 404, 316, 'end')
 interfaz(785, 380, 760, 'webhooks', 792, 370, 'start')
 interfaz(1020, 92, None, 'HTTPS', 1030, 90, 'start', ybase=110)
@@ -72,8 +72,8 @@ interfaz(1020, 680, None, 'HTTPS', 1030, 684, 'start', ybase=665)
 interfaz(888, 810, 902, 'API REST', 885, 798, 'end')
 
 # dependencias hacia las interfaces que se usan
-dependencia('M260 352L403 144')          # la SPA se descarga del hosting estático
-dependencia('M260 372L401 330')          # la SPA llama a la API REST
+dependencia('M260 352L403 144')          # la SPA se descarga del sitio y llama a /api en el mismo dominio (cookie de sesión del sitio)
+dependencia('M445 170V240H407V323')      # Vercel reenvía /api/* al backend (decisión 006)
 dependencia('M170 270V30H1020V85')  # la SPA sube las fotos a Storage con una URL firmada
 dependencia('M170 460V870H826V720H1020V687')  # el comprador paga en Checkout Pro
 dependencia('M220 460V700H840L885 566')  # el vendedor autoriza a CVD en Mercado Pago

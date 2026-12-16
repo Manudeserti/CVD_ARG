@@ -4,7 +4,7 @@
 
 ## Requisitos
 
-- Python 3.12 o superior
+- Python 3.12 (en Vercel queda fijado por `backend/.python-version`)
 - Docker (solo para correr los tests)
 - Cuentas gratuitas en Supabase, Vercel, GitHub y Mercado Pago Developers
 
@@ -24,7 +24,7 @@
 | `MP_QR_PRUEBA` | Con valor `1`, solo deja vincular usuarios de prueba, para no mover plata real. Sin definir, acepta cuentas reales | — |
 | `CLAVE_CIFRADO` | Cifra los tokens de los vendedores. Si se cambia, todos tienen que vincularse de nuevo | Se genera igual que `SECRET_KEY` |
 | `BACKEND_URL` | URL pública del backend, sin barra final | Vercel, después del primer despliegue |
-| `FRONTEND_URL` | URL pública del frontend (opcional hasta que exista) | Vercel |
+| `FRONTEND_URL` | URL pública del frontend, sin barra final. El backend rechaza los pedidos que modifican datos si vienen de otro origen, y Mercado Pago vuelve a esta dirección | Vercel |
 | `CRON_SECRET` | Autoriza la tarea programada diaria | Se genera igual que `SECRET_KEY` |
 
 ## Base de datos
@@ -79,18 +79,19 @@ Los tests borran y recrean la base indicada en `TEST_DATABASE_URL`: nunca apunta
 ```powershell
 cd frontend
 npm install
-$env:VITE_API_URL = "http://localhost:8000"
 npm run dev
 ```
 
-Prueba de navegador del recorrido completo: necesita Chrome, la base de prueba de la sección Tests, el backend en el puerto 8001 apuntando a esa base (`DATABASE_URL`, con valores falsos en `MP_ACCESS_TOKEN` y `SUPABASE_URL`) y el frontend en el 5173 con `VITE_API_URL` en `http://localhost:8001`. Se corre con `..\backend\venv\Scripts\python.exe e2e\reset.py` y `node e2e\flujo.mjs` desde `frontend`, y deja capturas en `e2e/capturas`.
+El frontend llama a la API en su mismo dominio (`/api/...`): Vite reenvía esos pedidos al backend en `http://localhost:8000`, o al que indique la variable `API_LOCAL`. Así la cookie de sesión es del sitio, igual que en Vercel ([decisión 006](../decisiones/006-sesion-en-cookie.md)).
+
+Prueba de navegador del recorrido completo: necesita Chrome, la base de prueba de la sección Tests, el backend en el puerto 8001 apuntando a esa base (`DATABASE_URL`, con `SUPABASE_URL=https://proyecto-prueba.supabase.co`, `FRONTEND_URL=http://localhost:5173` y valores falsos en las demás credenciales) y el frontend en el 5173 con `API_LOCAL` en `http://localhost:8001`. Se corre con `..\backend\venv\Scripts\python.exe e2e\reset.py` y `node e2e\flujo.mjs` desde `frontend`, y deja capturas en `e2e/capturas`.
 
 ### Despliegue en Vercel
 
 1. Si la base ya existía, ejecutar una sola vez `backend/database/migraciones/2026-11-colegios-a-pedido.sql` en el SQL Editor de Supabase.
 2. En Vercel: Add New → Project → el mismo repositorio, con **Root Directory** `frontend`. Vercel detecta Vite.
-3. Cargar `VITE_API_URL` con la URL del backend, sin barra final, y desplegar.
-4. En el proyecto del backend, cargar `FRONTEND_URL` con la URL del frontend, sin barra final, y volver a desplegar. Habilita CORS y la vuelta desde Mercado Pago.
+3. Si la URL del backend no es `https://cvd-arg.vercel.app`, cambiarla en `frontend/vercel.json`: esa regla reenvía `/api/...` al backend. Desplegar.
+4. En el proyecto del backend, cargar `FRONTEND_URL` con la URL del frontend, sin barra final, y volver a desplegar.
 
 ## Mercado Pago: QR de cobro
 

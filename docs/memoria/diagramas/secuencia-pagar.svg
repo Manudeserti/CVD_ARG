@@ -20,8 +20,8 @@
 <rect x="910" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="990" y="51" text-anchor="middle" text-decoration="underline">:MercadoPago</text>
 <path d="M990 62V770" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="150" y="650" width="370" height="70" fill="none" stroke="#111"/>
-<text x="514" y="714" text-anchor="end">* [cada 5 s, hasta que esté confirmada]</text>
+<rect x="150" y="650" width="445" height="70" fill="none" stroke="#111"/>
+<text x="589" y="714" text-anchor="end">* [cada 3 s, hasta 10 veces, mientras siga pendiente]</text>
 <rect x="225" y="90" width="10" height="250" fill="#fff" stroke="#111"/>
 <rect x="225" y="630" width="10" height="115" fill="#fff" stroke="#111"/>
 <rect x="415" y="120" width="10" height="195" fill="#fff" stroke="#111"/>

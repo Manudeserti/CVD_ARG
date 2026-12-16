@@ -1,16 +1,14 @@
 # 09 · Marco teórico y estado del arte
 
-> Borrador para reescribir con la voz del autor. En el informe final va después de los objetivos (cap. 00), como pide la estructura de la cátedra. Cada afirmación sobre una fuente sale de la lista de lectura (`docs/fuentes/fuentes-marco-teorico.html`): el autor tiene que confirmarla con lo que leyó y borrar lo que no coincida. Todas las citas son paráfrasis; si se agrega una cita textual, lleva número de página.
-
 ## Marco teórico
 
 Se presentan los conceptos que sostienen las decisiones del trabajo y, en cada caso, dónde se aplican.
 
 ### Economía circular y reutilización
 
-La industria textil produce mucho y aprovecha poco lo que produce. Según la Ellen MacArthur Foundation (2017), menos del 1 % de la ropa usada se recicla para hacer ropa nueva, y la forma más directa de reducir el desperdicio es mantener las prendas en uso durante más tiempo. Los uniformes y guardapolvos son un caso claro: se dejan de usar por el crecimiento del alumno, no por el desgaste de la prenda.
+La industria textil produce mucho y aprovecha poco lo que produce. Según la Ellen MacArthur Foundation (2017), menos del 1 % del material con que se produce la ropa se recicla para fabricar ropa nueva, y la forma más directa de reducir el desperdicio es mantener las prendas en uso durante más tiempo. Los uniformes y guardapolvos son un caso claro: se dejan de usar por el crecimiento del alumno, no por el desgaste de la prenda.
 
-Kirchherr et al. (2017) analizaron 114 definiciones de economía circular y encontraron que la mayoría la describe como una combinación de reducir, reutilizar, reciclar y recuperar, en ese orden de preferencia. 
+Kirchherr et al. (2017) analizaron 114 definiciones de economía circular y encontraron que la mayoría la describe como una combinación de reducir, reutilizar, reciclar y recuperar, en ese orden de preferencia.
 
 CVD trabaja en la reutilización: un artículo pasa de una familia a otra sin cambios. Es el fundamento del objetivo general, del módulo de donaciones y de la venta de segunda mano (OE-4).
 
@@ -45,8 +43,8 @@ Los reclamos de la comisión de CVD siguen ese esquema: el comprador reclama, el
 CVD no procesa pagos: usa la pasarela de Mercado Pago. Intervienen tres conceptos:
 
 - **Autorización delegada (OAuth 2.0).** La norma RFC 6749 (Hardt, 2012) define cómo una aplicación obtiene permiso para actuar sobre la cuenta de un usuario sin conocer su contraseña. En el flujo de código de autorización, el usuario aprueba el permiso en el sitio del proveedor, y el parámetro `state` impide que un tercero inyecte su propia autorización. Mercado Pago aplica este flujo para que una plataforma cobre en la cuenta de un vendedor, con un permiso que vence a los 180 días (Mercado Pago, s. f.-d). En CVD se usa para que el vendedor cobre con QR en su propia cuenta (RF-14, CU-17).
-- **Avisos firmados.** Mercado Pago avisa cada pago con una notificación (*webhook*) firmada con HMAC-SHA256 (Mercado Pago, s. f.-a). Un HMAC es un código que solo puede generar quien conoce la clave secreta (Krawczyk et al., 1997), así que un aviso con firma inválida se rechaza. Ademas, CVD verifica la transaccion en Mercado Pago antes de tomarla como valida (RNF-07).  
-- **Idempotencia.** Una operación es idempotente si repetirla tiene el mismo efecto que hacerla una vez (Fielding et al., 2022). Mercado Pago reintenta los avisos, así que el mismo pago puede llegar dos veces. El backend procesa cada aviso como idempotente. Las devoluciones, llevan una clave para que no se dupliquen (cap. 03 y 07, CP-13).
+- **Avisos firmados.** Mercado Pago avisa cada pago con una notificación (*webhook*) firmada con HMAC-SHA256 (Mercado Pago, s. f.-a). Un HMAC es un código que solo puede generar quien conoce la clave secreta (Krawczyk et al., 1997), así que un aviso con firma inválida se rechaza. Además, CVD verifica la transacción en Mercado Pago antes de tomarla como válida (RNF-07).
+- **Idempotencia.** Una operación es idempotente si repetirla tiene el mismo efecto que hacerla una vez (Fielding et al., 2022). Mercado Pago reintenta los avisos, así que el mismo pago puede llegar dos veces. El backend procesa cada aviso como idempotente. Las devoluciones llevan una clave para que no se dupliquen (cap. 03 y 07, CP-13).
 
 La comisión se cobra con Checkout Pro (Mercado Pago, s. f.-b). El precio, con un código QR generado para cada venta (Mercado Pago, s. f.-c).
 
@@ -72,7 +70,7 @@ La tabla de amenazas del cap. 07 parte de esta lista. El control de acceso se ex
 
 ### Metodología de desarrollo y de pruebas
 
-El trabajo se desarrolló en iteraciones cortas, cada una con un producto ejecutable (cap. 00). Larman (2003) presenta el desarrollo iterativo y el proceso unificado: el sistema crece por incrementos que se prueban al final de cada iteración, y los requerimientos se ajustan con lo aprendido. Es lo que pasó con el cobro. El cual cambió dos veces durante el desarrollo (decisiones 004 y 005). Los requerimientos, casos de uso y diagramas siguen la notación de Larman.
+El trabajo se desarrolló en iteraciones cortas, cada una con un producto ejecutable (cap. 00). Larman (2003) presenta el desarrollo iterativo y el proceso unificado: el sistema crece por incrementos que se prueban al final de cada iteración, y los requerimientos se ajustan con lo aprendido. Es lo que pasó con el cobro, que cambió dos veces durante el desarrollo (decisiones 004 y 005). Los requerimientos, casos de uso y diagramas siguen la notación de Larman.
 
 Para el diseño de los casos de prueba, Myers et al. (2011) proponen dividir los datos de entrada en clases de equivalencia y probar los valores límite. El plan de pruebas aplica esa idea para cada regla. Hay al menos un camino válido y uno prohibido (cap. 08).
 

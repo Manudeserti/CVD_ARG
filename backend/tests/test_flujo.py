@@ -11,6 +11,7 @@ Corren contra un Postgres de prueba (NUNCA contra Supabase: borran todo).
 import hashlib
 import hmac
 import os
+import re
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -120,7 +121,7 @@ def base_limpia():
 
 
 def usuario(admin=False):
-    """Registra un usuario nuevo y devuelve (id, headers con su token)."""
+    """Registra un usuario nuevo y devuelve (id, headers con su cookie de sesión)."""
     email = f"{uuid4().hex[:8]}@test.com"
     r = client.post("/api/usuarios/", json={
         "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"
@@ -129,7 +130,12 @@ def usuario(admin=False):
     if admin:
         sql("UPDATE usuarios SET rol = 'admin' WHERE email = %s", (email,))
     r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
-    return r.json()["usuario"]["id"], {"Authorization": f"Bearer {r.json()['access_token']}"}
+    return r.json()["usuario"]["id"], {"Cookie": f"sesion={token_de(r)}"}
+
+
+def token_de(respuesta):
+    """El JWT que el login dejó en la cookie (el cliente de prueba no reenvía cookies Secure por http)."""
+    return re.search(r"sesion=([^;]+)", respuesta.headers["set-cookie"]).group(1)
 
 
 def institucion(provincia="Buenos Aires", ciudad="Mar del Plata"):
@@ -332,9 +338,9 @@ def test_vincular_la_cuenta(mp):
 
     # El pedido es de quien lo empezó, no se puede falsificar y no sirve como sesión
     assert client.post("/api/cobros/autorizacion", headers=otro, json={"code": "x", "state": state}).status_code == 403
-    sesion = vendedor["Authorization"].split()[1]
+    sesion = vendedor["Cookie"].split("=", 1)[1]
     assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": sesion}).status_code == 400
-    assert client.get("/api/cobros/", headers={"Authorization": f"Bearer {state}"}).status_code == 401
+    assert client.get("/api/cobros/", headers={"Cookie": f"sesion={state}"}).status_code == 401
 
     assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": state}).status_code == 200
     assert client.get("/api/cobros/", headers=vendedor).json()["vinculada"] is True
@@ -600,8 +606,8 @@ def test_reclamo_que_niega_el_vendedor(mp):
     reclamo_id = sql("SELECT id::text FROM reclamos WHERE transaccion_id = %s", (compra["id"],))[0][0]
     sql("UPDATE usuarios SET rol = 'admin' WHERE id = %s", (compra["comprador_id"],))
     email = sql("SELECT email FROM usuarios WHERE id = %s", (compra["comprador_id"],))[0][0]
-    token = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"}).json()["access_token"]
-    assert resolver({"Authorization": f"Bearer {token}"}, True).status_code == 403
+    r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
+    assert resolver({"Cookie": f"sesion={token_de(r)}"}, True).status_code == 403
 
 
 def test_reclamo_sin_respuesta_se_devuelve_solo(mp):
@@ -720,7 +726,8 @@ def test_vencimientos(mp):
     vencer(donacion_vieja)
 
     # Solo el cron de Vercel puede ejecutarlo
-    assert client.get("/api/transacciones/vencer", headers=comprador).status_code == 403
+    # La sesión de un usuario no sirve: hace falta la clave de la tarea programada
+    assert client.get("/api/transacciones/vencer", headers=comprador).status_code == 401
 
     assert client.get("/api/transacciones/vencer", headers=CRON).status_code == 200
     estado = lambda t: sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (t["id"],))[0][0]  # noqa: E731
@@ -934,11 +941,27 @@ def test_historial_trae_datos_del_articulo():
     assert fila["qr_token"] is None
 
 
-def test_cors_permite_solo_el_frontend():
-    pedir = lambda origen: client.options("/api/publicaciones/", headers={  # noqa: E731
-        "Origin": origen, "Access-Control-Request-Method": "GET"}).headers.get("access-control-allow-origin")
-    assert pedir("http://localhost:5173") == "http://localhost:5173"
-    assert pedir("https://otro-sitio.test") is None
+def test_la_sesion_viaja_en_una_cookie_protegida():
+    email = f"{uuid4().hex[:8]}@test.com"
+    client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
+    # JavaScript nunca ve el token: no viene en el cuerpo y la cookie es httpOnly
+    assert "access_token" not in r.json() and r.json()["usuario"]["nombre"] == "Test"
+    cookie = r.headers["set-cookie"].lower()
+    assert all(x in cookie for x in ("httponly", "secure", "samesite=lax", "path=/api", "max-age=7200"))
+    sesion = {"Cookie": f"sesion={token_de(r)}"}
+    assert client.get("/api/usuarios/mi-perfil", headers=sesion).status_code == 200
+    assert client.get("/api/usuarios/mi-perfil").status_code == 401
+
+    # Una página de otro sitio no puede modificar datos, aunque el navegador mandara la cookie
+    pedido = {"publicacion_id": str(uuid4())}
+    ajeno = client.post("/api/transacciones/", headers={**sesion, "Origin": "https://otro-sitio.test"}, json=pedido)
+    assert ajeno.status_code == 403
+    propio = client.post("/api/transacciones/", headers={**sesion, "Origin": "https://frontend.test"}, json=pedido)
+    assert propio.status_code != 403
+
+    # Cerrar la sesión borra la cookie
+    assert "max-age=0" in client.post("/api/usuarios/logout").headers["set-cookie"].lower()
 
 
 def test_catalogo_paginado():

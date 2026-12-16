@@ -1,12 +1,12 @@
 // Recorrido completo en Chrome (celular). Mercado Pago y Storage se simulan: no hace llamadas externas.
-// Necesita la base de prueba, el backend en :8001 apuntando a ella y el frontend en :5173. Ver docs/manuales/manual-tecnico.md.
+// Necesita la base de prueba, el backend en :8001 apuntando a ella y el frontend en :5173 con API_LOCAL=http://localhost:8001. Ver docs/manuales/manual-tecnico.md.
 import { mkdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 
 const WEB = 'http://localhost:5173'
-const API = 'http://localhost:8001'
+const API = WEB // el frontend llama a la API en su mismo dominio; Vite la reenvía al backend
 const SUPA = 'https://proyecto-prueba.supabase.co'
 const PY = new URL('../../backend/venv/Scripts/python.exe', import.meta.url).pathname.replace(/^\//, '')
 const CAPT = new URL('./capturas/', import.meta.url).pathname.replace(/^\//, '')
@@ -29,7 +29,7 @@ async function persona(nombre, viewport = { width: 390, height: 844 }) {
   page.on('dialog', (d) => d.accept())
   await page.route(`${SUPA}/**`, (r) => r.fulfill({ status: 200, body: r.request().method() === 'GET' ? PNG : '{}', contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }))
   await page.route(`${API}/api/publicaciones/fotos`, async (r) => {
-    const uid = await page.evaluate(() => JSON.parse(localStorage.getItem('cvd_sesion')).usuario.id)
+    const uid = await page.evaluate(() => JSON.parse(localStorage.getItem('cvd_usuario')).id)
     const nombre = `${randomUUID()}.jpg`
     r.fulfill({ json: { url_subida: `${SUPA}/subida/${nombre}?token=t`, url_publica: `${SUPA}/storage/v1/object/public/publicaciones/${uid}/${nombre}` }, headers: { 'access-control-allow-origin': WEB } })
   })
@@ -146,9 +146,7 @@ await a.page.getByRole('link', { name: 'Ingresar' }).click()
 await a.page.getByLabel('Correo').fill('ada@test.com')
 await a.page.getByLabel('Contraseña').fill('clave-segura-123')
 await a.page.getByRole('button', { name: 'Ingresar' }).click()
-await a.page.getByRole('heading', { name: 'Catálogo' }).waitFor()
-await a.page.getByRole('link', { name: 'Mis artículos' }).click()
-await a.page.getByRole('link', { name: 'Solicitudes' }).click()
+await a.page.waitForURL('**/admin/solicitudes') // la cuenta de administrador solo gestiona: entra directo al panel
 await a.page.getByRole('heading', { name: 'Escuela Nueva' }).waitFor()
 await foto(a.page, '06-solicitudes')
 const tarjeta = (n) => a.page.locator('article', { has: a.page.getByRole('heading', { name: n }) })
@@ -298,10 +296,12 @@ paso('quien dona escanea y no ve el QR')
 await c.page.getByRole('button', { name: 'Cancelar la reserva' }).click()
 await c.page.getByText('La operación se canceló.').waitFor()
 paso('cancelar devuelve la operación a cancelada')
-await c.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('cvd_sesion')); s.token = 'vencido'; localStorage.setItem('cvd_sesion', JSON.stringify(s)) })
+const legible = await c.page.evaluate(() => document.cookie.includes('sesion') || JSON.stringify(localStorage).includes('eyJ'))
+afirmar(!legible && (await c.ctx.cookies()).some((k) => k.name === 'sesion' && k.httpOnly), 'el token de sesión no es legible desde JavaScript')
+await c.ctx.clearCookies() // la cookie de sesión vence y el navegador la descarta
 await c.page.goto(WEB + '/transacciones')
 await c.page.waitForURL('**/ingresar')
-paso('token vencido lleva a ingresar')
+paso('sesión vencida lleva a ingresar')
 
 const e = await persona('escritorio', { width: 1280, height: 800 })
 await e.page.addInitScript(() => localStorage.setItem('cvd_vio_bienvenida', 'si'))

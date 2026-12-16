@@ -44,31 +44,33 @@ def linea(s, d):
 
 
 # --- Contexto: solo objetivos de usuario; actores principales a la izquierda y de apoyo a la derecha (fig. 6.3) ---
-s = cabecera(1060, 1060)
-limite(s, 225, 12, 620, 1036)
+s = cabecera(1060, 1210)
+limite(s, 225, 12, 620, 1186)
 X, RX = 535, 190
 filas = ['CU-01 Registrarse', 'CU-03 Explorar el catálogo',
+         'CU-13 Consultar las operaciones', 'CU-19 Extender el plazo del encuentro', 'CU-12 Cancelar una operación',
          'CU-07 Reservar un artículo', 'CU-08 Pagar la comisión', 'CU-09 Ver el contacto del vendedor',
          'CU-21 Reclamar la comisión',
-         'CU-13 Consultar las operaciones', 'CU-19 Extender el plazo del encuentro', 'CU-12 Cancelar una operación',
          'CU-18 Cobrar una venta con QR', 'CU-11 Confirmar la entrega', 'CU-20 Avisar que el comprador no fue',
          'CU-22 Responder un reclamo', 'CU-17 Vincular la cuenta de Mercado Pago', 'CU-04 Publicar un artículo',
-         'CU-06 Gestionar las publicaciones propias',
+         'CU-06 Dar de baja una publicación', 'CU-27 Volver a publicar un artículo', 'CU-28 Elegir otro colegio',
          'CU-23 Resolver un reclamo', 'CU-16 Resolver una solicitud de colegio', 'CU-15 Gestionar las instituciones',
-         'CU-14 Vencer las operaciones']
+         'CU-26 Consultar el registro de acciones',          'CU-14 Vencer las operaciones']
 Y = {f[:5]: 60 + 50 * i for i, f in enumerate(filas)}
-VIS, COM, VEN, ADM, MP = (90, 85), (90, 260), (90, 610), (90, 910), (900, 500)
+VIS, USU, COM, VEN, ADM, MP = (90, 85), (90, 240), (90, 420), (90, 635), (90, 1035), (900, 500)
 
-for actor, casos in [(VIS, '01 03'), (COM, '07 08 09 21 13 19 12'), (VEN, '13 19 12 18 11 20 22 17 04 06'), (ADM, '23 16 15')]:
+for actor, casos in [(VIS, '01 03'), (USU, '13 19 12'), (COM, '07 08 09 21'), (VEN, '18 11 20 22 17 04 06 27 28'), (ADM, '23 16 15 26')]:
     for c in casos.split():
         linea(s, f'M{actor[0]+22} {actor[1]}L{X-RX} {Y["CU-"+c]}')
 linea(s, f'M180 {Y["CU-14"]}H{X-RX}')
 for c in '08 21 12 18 22 17 23 14'.split():
     linea(s, f'M{MP[0]} {MP[1]+19}L{X+RX} {Y["CU-"+c]}')
-# generalización: Comprador y Vendedor son Visitantes registrados
-linea(s, 'M90 170V206M62 610H30V188H90')
-s.append('<path d="M90 154L82 170H98Z" fill="#fff" stroke="#111" stroke-width="1.1"/>')
+# generalización: el Usuario es un Visitante registrado; Comprador y Vendedor son roles del Usuario
+linea(s, 'M90 170V190M90 321V370M62 635H30V345H90')
+for y in (154, 305):
+    s.append(f'<path d="M90 {y}L82 {y+16}H98Z" fill="#fff" stroke="#111" stroke-width="1.1"/>')
 persona(s, *VIS, 'Visitante')
+persona(s, *USU, 'Usuario')
 persona(s, *COM, 'Comprador', 'o receptor')
 persona(s, *VEN, 'Vendedor', 'o donante')
 persona(s, *ADM, 'Administrador')

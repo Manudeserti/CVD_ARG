@@ -10,9 +10,9 @@ DESTINO = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().par
 # se dibujan con sus coordenadas de siempre, corridas DX hacia la derecha
 DX = 120
 
-s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">',
+s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">',
      '<defs><marker id="f" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.2"/></marker></defs>',
-     '<rect width="1240" height="670" fill="#fff"/>']
+     '<rect width="1330" height="670" fill="#fff"/>']
 
 
 def estado(x0, y0, x1, y1, nombre):
@@ -84,8 +84,6 @@ s.append('<text x="292" y="50" font-weight="700">ConMenu</text>')
 estado(380, 70, 520, 110, 'Catálogo')
 estado(620, 70, 760, 110, 'Detalle')
 estado(380, 200, 520, 240, 'MisPublicaciones')
-estado(620, 155, 760, 190, 'Solicitudes')
-estado(620, 205, 760, 240, 'Reclamos')
 estado(620, 330, 760, 370, 'Cobros')
 estado(380, 330, 520, 370, 'Publicar')
 estado(380, 460, 520, 500, 'Operaciones')
@@ -102,8 +100,6 @@ t('M280 480H379', (286, 474, 'irAOperaciones'))
 # dentro del menú
 t('M520 90H619', (570, 84, 'abrirArtículo', 'middle'))
 t('M760 90H850V420H690V459', (700, 414, 'reservar [con sesión]'))
-t('M520 208L619 175', (570, 163, 'verSolicitudes', 'middle'), (570, 176, '[admin]', 'middle'))
-t('M520 226H619', (571, 221, 'verReclamos', 'middle'), (571, 239, '[admin]', 'middle'))
 t('M505 240L640 329', (588, 285, 'irACobros'))
 t('M520 340H619', (571, 334, 'vincularCuenta', 'middle'))
 t('M620 362H521', (571, 376, 'publicar', 'middle'))
@@ -118,6 +114,18 @@ t('M930 478H761', (845, 494, 'volver', 'middle'))
 t('M670 500V585H929', (676, 545, 'escanear [vendedor]'))
 t('M960 560V525H720V501', (840, 519, 'volver', 'middle'))
 t('M1060 600V635H450V501', (755, 629, 'verOperaciones', 'middle'))
+
+# ConMenuAdmin: el administrador solo gestiona y tiene su propio menú. Con su sesión, cualquier
+# pantalla de ConMenu lo lleva a Solicitudes (SinAdmin en main.tsx)
+s.append('<rect x="920" y="30" width="270" height="280" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>')
+s.append('<text x="932" y="50" font-weight="700">ConMenuAdmin</text>')
+estado(1040, 80, 1170, 115, 'Solicitudes')
+estado(1040, 165, 1170, 200, 'Reclamos')
+estado(1040, 235, 1170, 270, 'Registro')
+t('M920 106H1039', (926, 100, 'irASolicitudes'))
+t('M920 191H1039', (926, 185, 'irAReclamos'))
+t('M920 261H1039', (926, 255, 'irARegistro'))
+t('M880 140H900V62H1105V79', (906, 135, '[admin]'))
 s.append('</g>')
 
 s.append('</svg>')

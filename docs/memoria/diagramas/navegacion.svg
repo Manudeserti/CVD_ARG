@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
 <defs><marker id="f" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.2"/></marker></defs>
-<rect width="1240" height="670" fill="#fff"/>
+<rect width="1330" height="670" fill="#fff"/>
 <circle cx="30" cy="60" r="7" fill="#111"/>
 <path d="M30 67V99" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="36" y="88" font-size="11" text-anchor="start">[primera visita]</text>
@@ -62,10 +62,6 @@
 <text x="690.0" y="94.0" text-anchor="middle">Detalle</text>
 <rect x="380" y="200" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="450.0" y="224.0" text-anchor="middle">MisPublicaciones</text>
-<rect x="620" y="155" width="140" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="690.0" y="176.5" text-anchor="middle">Solicitudes</text>
-<rect x="620" y="205" width="140" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<text x="690.0" y="226.5" text-anchor="middle">Reclamos</text>
 <rect x="620" y="330" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="690.0" y="354.0" text-anchor="middle">Cobros</text>
 <rect x="380" y="330" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
@@ -90,12 +86,6 @@
 <text x="570" y="84" font-size="11" text-anchor="middle">abrirArtículo</text>
 <path d="M760 90H850V420H690V459" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="700" y="414" font-size="11" text-anchor="start">reservar [con sesión]</text>
-<path d="M520 208L619 175" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
-<text x="570" y="163" font-size="11" text-anchor="middle">verSolicitudes</text>
-<text x="570" y="176" font-size="11" text-anchor="middle">[admin]</text>
-<path d="M520 226H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
-<text x="571" y="221" font-size="11" text-anchor="middle">verReclamos</text>
-<text x="571" y="239" font-size="11" text-anchor="middle">[admin]</text>
 <path d="M505 240L640 329" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="588" y="285" font-size="11" text-anchor="start">irACobros</text>
 <path d="M520 340H619" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
@@ -120,5 +110,21 @@
 <text x="840" y="519" font-size="11" text-anchor="middle">volver</text>
 <path d="M1060 600V635H450V501" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="755" y="629" font-size="11" text-anchor="middle">verOperaciones</text>
+<rect x="920" y="30" width="270" height="280" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="932" y="50" font-weight="700">ConMenuAdmin</text>
+<rect x="1040" y="80" width="130" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1105.0" y="101.5" text-anchor="middle">Solicitudes</text>
+<rect x="1040" y="165" width="130" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1105.0" y="186.5" text-anchor="middle">Reclamos</text>
+<rect x="1040" y="235" width="130" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1105.0" y="256.5" text-anchor="middle">Registro</text>
+<path d="M920 106H1039" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="926" y="100" font-size="11" text-anchor="start">irASolicitudes</text>
+<path d="M920 191H1039" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="926" y="185" font-size="11" text-anchor="start">irAReclamos</text>
+<path d="M920 261H1039" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="926" y="255" font-size="11" text-anchor="start">irARegistro</text>
+<path d="M880 140H900V62H1105V79" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="906" y="135" font-size="11" text-anchor="start">[admin]</text>
 </g>
 </svg>

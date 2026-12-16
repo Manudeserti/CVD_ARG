@@ -92,7 +92,7 @@ pago = diagrama(
               ('ret', 'trans', 'pant', 700, 'operaciones'),
               ('ret', 'pant', 'actor', 745, 'comisión pagada')],
     notas=[(437, 565, 160, ['Si el pago está aprobado,', 'la registra como confirmada.'], (605, 585))],
-    marcos=[(150, 650, 520, 720, '* [cada 5 s, hasta que esté confirmada]')])
+    marcos=[(150, 650, 595, 720, '* [cada 3 s, hasta 10 veces, mientras siga pendiente]')])
 
 cobrar = diagrama(
     [('actor', 50, ': Vendedor', True), ('pant', 200, ':PantallaDeOperación', True),

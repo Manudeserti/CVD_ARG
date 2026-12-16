@@ -39,6 +39,6 @@ El navegador le habla a la API en el dominio del frontend. Una regla de `fronten
 - Un script inyectado en la página ya no puede leer el token.
 - Las pantallas de vista previa de Vercel no pueden operar: su origen no es `FRONTEND_URL` y su regla de reenvío apunta al backend de producción. Ya pasaba con CORS.
 - Las pruebas de la API mandan la cookie en el encabezado `Cookie`. Se agregó `test_la_sesion_viaja_en_una_cookie_protegida` y la prueba del navegador verifica que el token no se pueda leer desde la página.
-- La primera regla de reenvío (`/api/:path*`) no tomaba las rutas con barra final, como `/api/publicaciones/`, y el sitio publicado devolvió la página en lugar de la API durante unas horas del 16/12. Se cambió por `/api/:path(.*)`. El proxy de Vite sí las reenvía, por eso las pruebas locales no lo detectaron; el manual técnico agrega una verificación después de cada despliegue.
+- La primera regla de reenvío (`/api/:path*`) no tomaba las rutas con barra final, como `/api/publicaciones/`, y el sitio publicado devolvió la página en lugar de la API durante alrededor de una hora del 16/12. Se cambió por `/api/:path(.*)`. El proxy de Vite sí las reenvía, por eso las pruebas locales no lo detectaron; el manual técnico agrega una verificación después de cada despliegue.
 - La variable `VITE_API_URL` del proyecto del frontend en Vercel queda sin uso.
 - Falta probar el inicio de sesión en un iPhone real.

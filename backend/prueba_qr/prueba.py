@@ -134,7 +134,7 @@ conexion = psycopg2.connect(os.environ["DATABASE_URL"])
 operacion = cargar_datos(conexion, caja)
 procesos = [subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", "8001", "--log-level", "warning"], cwd=BACKEND)]
 procesos.append(subprocess.Popen("npx vite --port 5173 --strictPort", cwd=BACKEND.parent / "frontend", shell=True,
-                                 env={**os.environ, "VITE_API_URL": API}, stdout=subprocess.DEVNULL))
+                                 env={**os.environ, "API_LOCAL": API}, stdout=subprocess.DEVNULL))
 print(f"\n{'COBRO REAL' if REAL else 'Prueba'} de $ {PRECIO}. Entrá a {WEB}/transacciones/{operacion}\n  vendedor@test.com  /  clave-prueba-123\nGenerá el código de cobro y escanealo con el celular.\n")
 try:
     seguir(conexion, operacion)

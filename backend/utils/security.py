@@ -4,8 +4,8 @@ import jwt
 import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
-from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi import Depends, HTTPException, Response, status
+from fastapi.security import APIKeyCookie, HTTPBearer, HTTPAuthorizationCredentials
 
 
 load_dotenv()
@@ -65,17 +65,35 @@ def crear_token_acceso(data: dict) -> str:
     return encoded_jwt
 
 
-# Le avisamos a FastAPI que vamos a usar tokens tipo "Bearer" (el estándar)
-# Esto además hace que en Swagger aparezca mágicamente un botón verde de "Authorize"
+# La sesión viaja en una cookie que JavaScript no puede leer (httpOnly): un script inyectado no puede robar el token.
+# SameSite=Lax: el navegador no la manda en pedidos que otros sitios disparan contra la API.
+COOKIE_SESION = "sesion"
+cookie_sesion = APIKeyCookie(name=COOKIE_SESION, auto_error=False)
+# Las tareas programadas de Vercel siguen mandando "Authorization: Bearer <CRON_SECRET>"
 seguridad_token = HTTPBearer()
 
-def get_usuario_actual(credenciales: HTTPAuthorizationCredentials = Depends(seguridad_token)):
+
+def poner_cookie_sesion(response: Response, token: str):
+    response.set_cookie(
+        COOKIE_SESION, token, max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        httponly=True, secure=True, samesite="lax", path="/api",
+    )
+
+
+def borrar_cookie_sesion(response: Response):
+    response.delete_cookie(COOKIE_SESION, httponly=True, secure=True, samesite="lax", path="/api")
+
+
+def get_usuario_actual(token: str | None = Depends(cookie_sesion)):
     """
-    Intercepta la request, extrae el JWT, 
-    verifica su firma y devuelve los datos del usuario.
+    Lee el JWT de la cookie de sesión, verifica su firma y devuelve los datos del usuario.
     """
-    token = credenciales.credentials
-    
+    if not token:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Iniciá sesión para continuar."
+        )
+
     try:
         # Intentamos decodificar el token usando tu súper clave  .env
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
@@ -117,5 +135,16 @@ def requerir_admin(usuario_actual: dict = Depends(get_usuario_actual)):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Esta acción requiere permisos de administrador."
+        )
+    return usuario_actual
+
+def requerir_usuario_comun(usuario_actual: dict = Depends(get_usuario_actual)):
+    """
+    Igual que get_usuario_actual, pero rechaza a los administradores: sus cuentas solo gestionan, no publican ni compran.
+    """
+    if usuario_actual.get("rol") == "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Las cuentas de administrador no publican, compran ni cobran."
         )
     return usuario_actual

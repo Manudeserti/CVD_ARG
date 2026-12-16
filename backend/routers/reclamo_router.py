@@ -2,6 +2,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from database.database import cursor_db
+from routers.admin_router import registrar_accion
 from routers.transaccion_router import devolver_comision
 from utils.security import requerir_admin
 
@@ -53,22 +54,25 @@ def resolver_reclamo(id: UUID, datos: Resolucion, admin: dict = Depends(requerir
     """
     with cursor_db("Error al resolver el reclamo") as cursor:
         cursor.execute(f'''
-            SELECT t.id, t.id_pago_externo, t.comprador_id, t.vendedor_id, {LE_TOCA_AL_ADMIN}
+            SELECT t.id, t.id_pago_externo, t.comprador_id, t.vendedor_id, {LE_TOCA_AL_ADMIN}, p.titulo
             FROM transacciones_escrow t
             JOIN reclamos r ON r.transaccion_id = t.id
+            JOIN publicaciones p ON p.id = t.publicacion_id
             WHERE r.id = %s AND t.estado_pago = 'en_reclamo'
             FOR UPDATE;
         ''', (str(id),))
         reclamo = cursor.fetchone()
         if not reclamo:
             raise HTTPException(status_code=404, detail="Reclamo no encontrado o ya resuelto")
-        transaccion_id, pago_id, comprador_id, vendedor_id, le_toca = reclamo
+        transaccion_id, pago_id, comprador_id, vendedor_id, le_toca, titulo = reclamo
 
         if str(admin["id"]) in (str(comprador_id), str(vendedor_id)):
             raise HTTPException(status_code=403, detail="No podés resolver un reclamo de tu propia operación")
         if not le_toca:
             raise HTTPException(status_code=400, detail="El vendedor todavía está en plazo para responder")
 
+        registrar_accion(cursor, admin, "Devolvió la comisión de un reclamo" if datos.devolver else "Rechazó un reclamo",
+                         f'"{titulo}" (operación {transaccion_id})')
         if datos.devolver:
             devolver_comision(transaccion_id, pago_id)
         cursor.execute("UPDATE reclamos SET devuelta = %s, fecha_resolucion = now() WHERE id = %s;", (datos.devolver, str(id)))

@@ -3,7 +3,7 @@ from decimal import Decimal
 from uuid import UUID
 from schemas.transaccion_schema import TransaccionCreate, TransaccionResponse, TransaccionEntregar, ContactoResponse, ReclamoCreate, ReclamoRespuesta
 from database.database import cursor_db, get_db_connection, error_interno
-from utils.security import get_usuario_actual, requerir_cron
+from utils.security import get_usuario_actual, requerir_cron, requerir_usuario_comun
 from utils import cuentas, fotos, pagos
 
 
@@ -35,7 +35,7 @@ ESTADOS_CON_CONTACTO = {'venta': ('confirmado', 'concretado', 'en_reclamo'), 'do
 @router.post("/", response_model=TransaccionResponse, status_code=status.HTTP_201_CREATED)
 def iniciar_transaccion(
     compra: TransaccionCreate,
-    usuario_actual = Depends(get_usuario_actual) # ¡La barrera VIP!
+    usuario_actual = Depends(requerir_usuario_comun) # Los administradores no compran
 ):
     """
     Inicia una operación.

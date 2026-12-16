@@ -1,7 +1,7 @@
-from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi import APIRouter, HTTPException, Response, status, Depends
 from database.database import get_db_connection, error_interno
 from schemas.usuario_schema import UsuarioCreate, UsuarioResponse, UsuarioLogin
-from utils.security import hash_password, verify_password, crear_token_acceso, get_usuario_actual
+from utils.security import hash_password, verify_password, crear_token_acceso, get_usuario_actual, poner_cookie_sesion, borrar_cookie_sesion
 
 router = APIRouter(
     prefix="/api/usuarios",
@@ -77,9 +77,10 @@ def registrar_usuario(usuario: UsuarioCreate):
 
 # --- ENDPOINT POST (Login) ---
 @router.post("/login", status_code=status.HTTP_200_OK)
-def login_usuario(credenciales: UsuarioLogin):
+def login_usuario(credenciales: UsuarioLogin, response: Response):
     """
-    Verifica las credenciales y, si son válidas, devuelve un Token JWT de acceso.
+    Verifica las credenciales y, si son válidas, guarda el token JWT en la cookie de sesión.
+    El token no va en el cuerpo de la respuesta, para que JavaScript nunca lo vea.
     """
     conexion = None
     cursor = None
@@ -137,10 +138,9 @@ def login_usuario(credenciales: UsuarioLogin):
         # 2. Fabricamos el token
         token = crear_token_acceso(token_data)
         
-        # 3. Devolvemos la respuesta usando el formato OAuth2
+        # 3. Lo guardamos en la cookie y devolvemos solo los datos para mostrar
+        poner_cookie_sesion(response, token)
         return {
-            "access_token": token,
-            "token_type": "bearer",
             "usuario": {
                 "id": usuario_db[0],
                 "nombre": usuario_db[2],
@@ -158,6 +158,16 @@ def login_usuario(credenciales: UsuarioLogin):
             cursor.close()
         if conexion:
             conexion.close()
+
+
+# --- ENDPOINT POST (Cierre de sesión) ---
+@router.post("/logout", status_code=status.HTTP_200_OK)
+def logout_usuario(response: Response):
+    """
+    Borra la cookie de sesión. JavaScript no puede borrarla por su cuenta porque es httpOnly.
+    """
+    borrar_cookie_sesion(response)
+    return {"ok": True}
 
 
 # --- ENDPOINT GET (Perfil Privado) ---

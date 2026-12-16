@@ -73,3 +73,6 @@ fecha,actividad,horas,descripcion,fuente
 2026-12-14,8 Memoria y manuales,3.0,"Revisión de los caps. 01, 02 y 07 en Google Docs y verificación de schema.sql",estimado del autor
 2026-12-15,3 Backend y API,2.0,"Cuentas de administrador: solo gestión (solicitudes y reclamos), registro de sus acciones y bloqueo de compra y venta; migración, despliegue y envío de los informes de avance a la cátedra",estimado del autor
 2026-12-15,8 Memoria y manuales,5.0,"Revisión de los caps. 03 a 08 en Google Docs, revisión del índice según la plantilla Tipo 1 y creación del documento del informe final",estimado del autor
+2026-12-16,3 Backend y API,2.0,"Python 3.12 fijado y sesión en una cookie httpOnly con reenvío de /api desde el dominio del frontend (decisión 006); despliegue",estimado del autor
+2026-12-16,7 Testing y despliegue,1.0,"Arreglo del reenvío de /api con barra final; CP-32, CP-33, CP-34, CP-62 y CP-63 automatizados; medición del tiempo de respuesta del catálogo (CP-35)",estimado del autor
+2026-12-16,8 Memoria y manuales,5.0,"Tandas 1 y 2 del informe final (secs. 5, 6, 7, 10.1 a 10.3, 11.2, 11.3, 12, 13, anexo A y resumen), repaso general contra los documentos de la cátedra, correcciones de los capítulos en Google Docs, Gantt al 16/12 y manual técnico",estimado del autor

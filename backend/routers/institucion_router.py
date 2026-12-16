@@ -4,6 +4,7 @@ from typing import Optional
 from uuid import UUID
 from database.database import get_db_connection, error_interno
 from schemas.institucion_schema import InstitucionCreate, InstitucionResponse, SolicitudResolucion
+from routers.admin_router import registrar_accion
 from utils.security import requerir_admin
 
 # Inicializamos el router para esta entidad
@@ -84,8 +85,8 @@ def listar_solicitudes():
             conexion.close()
 
 
-@router.post("/solicitudes/{id}/resolver", status_code=status.HTTP_200_OK, dependencies=[Depends(requerir_admin)])
-def resolver_solicitud(id: UUID, resolucion: SolicitudResolucion):
+@router.post("/solicitudes/{id}/resolver", status_code=status.HTTP_200_OK)
+def resolver_solicitud(id: UUID, resolucion: SolicitudResolucion, admin: dict = Depends(requerir_admin)):
     """
     aceptada: crea el colegio y publica el artículo.
     duplicada: el colegio ya existía; se le asigna ese y se publica, avisando al dueño con cuál quedó.
@@ -117,7 +118,9 @@ def resolver_solicitud(id: UUID, resolucion: SolicitudResolucion):
             raise HTTPException(status_code=409, detail="La solicitud ya fue resuelta")
 
         # Solo se toca la publicación si sigue esperando: su dueño pudo haberla dado de baja mientras tanto
+        lugar = f'"{nombre}" ({ciudad}, {provincia})'
         if resolucion.resultado == 'rechazada':
+            registrar_accion(cursor, admin, "Rechazó el alta de un colegio", lugar)
             cursor.execute("""
                 UPDATE publicaciones SET estado = 'borrador', aviso = %s
                 WHERE id = %s AND estado = 'pendiente_colegio';
@@ -129,6 +132,7 @@ def resolver_solicitud(id: UUID, resolucion: SolicitudResolucion):
                 """, (nombre, ciudad, provincia))
                 institucion_id = cursor.fetchone()[0]
                 aviso = None
+                registrar_accion(cursor, admin, "Aceptó el alta de un colegio", lugar)
             else:
                 institucion_id = resolucion.institucion_id
                 cursor.execute("SELECT nombre FROM instituciones WHERE id = %s;", (institucion_id,))
@@ -136,6 +140,7 @@ def resolver_solicitud(id: UUID, resolucion: SolicitudResolucion):
                 if not existente:
                     raise HTTPException(status_code=400, detail="El colegio indicado no existe")
                 aviso = f'Tu publicación ya está activa con el colegio "{existente[0]}".'
+                registrar_accion(cursor, admin, "Marcó un colegio como repetido", f'{lugar} ya existía como "{existente[0]}"')
 
             cursor.execute("""
                 UPDATE publicaciones
@@ -163,8 +168,8 @@ def resolver_solicitud(id: UUID, resolucion: SolicitudResolucion):
             conexion.close()
 
 
-@router.post("/", status_code=status.HTTP_201_CREATED, dependencies=[Depends(requerir_admin)])
-def crear_institucion(institucion: InstitucionCreate):
+@router.post("/", status_code=status.HTTP_201_CREATED)
+def crear_institucion(institucion: InstitucionCreate, admin: dict = Depends(requerir_admin)):
     """
     Crea una nueva institución en la base de datos.
     """
@@ -189,6 +194,7 @@ def crear_institucion(institucion: InstitucionCreate):
             institucion.provincia
         ))
         nueva_inst = cursor.fetchone()
+        registrar_accion(cursor, admin, "Creó un colegio", f'"{nueva_inst[1]}" ({nueva_inst[2]}, {nueva_inst[3]})')
         
         # IMPORTANTE: Confirmamos la transacción para que se guarde de verdad
         conexion.commit()
@@ -220,8 +226,8 @@ def crear_institucion(institucion: InstitucionCreate):
     
 
     # --- ENDPOINT PUT (Editar) ---
-@router.put("/{id}", status_code=status.HTTP_200_OK, dependencies=[Depends(requerir_admin)])
-def actualizar_institucion(id: int, institucion: InstitucionCreate):
+@router.put("/{id}", status_code=status.HTTP_200_OK)
+def actualizar_institucion(id: int, institucion: InstitucionCreate, admin: dict = Depends(requerir_admin)):
     """
     Actualiza el nombre, la ciudad o la provincia de una institución existente.
     """
@@ -247,7 +253,8 @@ def actualizar_institucion(id: int, institucion: InstitucionCreate):
         if not inst_actualizada:
             conexion.rollback()
             raise HTTPException(status_code=404, detail="Institución no encontrada")
-            
+
+        registrar_accion(cursor, admin, "Editó un colegio", f'#{id}: ahora "{inst_actualizada[1]}" ({inst_actualizada[2]}, {inst_actualizada[3]})')
         conexion.commit()
         
         return {
@@ -277,8 +284,8 @@ def actualizar_institucion(id: int, institucion: InstitucionCreate):
 
 
 # --- ENDPOINT DELETE (Borrar) ---
-@router.delete("/{id}", status_code=status.HTTP_200_OK, dependencies=[Depends(requerir_admin)])
-def eliminar_institucion(id: int):
+@router.delete("/{id}", status_code=status.HTTP_200_OK)
+def eliminar_institucion(id: int, admin: dict = Depends(requerir_admin)):
     """
     Elimina permanentemente una institución por su ID.
     """
@@ -289,7 +296,7 @@ def eliminar_institucion(id: int):
         conexion = get_db_connection()
         cursor = conexion.cursor()
         
-        delete_query = "DELETE FROM instituciones WHERE id = %s RETURNING id;"
+        delete_query = "DELETE FROM instituciones WHERE id = %s RETURNING id, nombre, ciudad, provincia;"
         
         cursor.execute(delete_query, (id,))
         inst_eliminada = cursor.fetchone()
@@ -297,7 +304,8 @@ def eliminar_institucion(id: int):
         if not inst_eliminada:
             conexion.rollback()
             raise HTTPException(status_code=404, detail="Institución no encontrada")
-            
+
+        registrar_accion(cursor, admin, "Borró un colegio", f'#{id}: "{inst_eliminada[1]}" ({inst_eliminada[2]}, {inst_eliminada[3]})')
         conexion.commit()
         
         return {

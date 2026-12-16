@@ -11,7 +11,9 @@ Corren contra un Postgres de prueba (NUNCA contra Supabase: borran todo).
 import hashlib
 import hmac
 import os
+import re
 import sys
+import threading
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from uuid import uuid4
@@ -42,6 +44,7 @@ from main import app  # noqa: E402
 from utils import fotos, pagos  # noqa: E402
 
 client = TestClient(app)
+CREAR_CAJA = pagos.crear_caja  # la real, antes de que el doble la reemplace
 CRON = {"Authorization": f"Bearer {os.environ['CRON_SECRET']}"}
 
 
@@ -120,7 +123,7 @@ def base_limpia():
 
 
 def usuario(admin=False):
-    """Registra un usuario nuevo y devuelve (id, headers con su token)."""
+    """Registra un usuario nuevo y devuelve (id, headers con su cookie de sesión)."""
     email = f"{uuid4().hex[:8]}@test.com"
     r = client.post("/api/usuarios/", json={
         "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"
@@ -129,7 +132,12 @@ def usuario(admin=False):
     if admin:
         sql("UPDATE usuarios SET rol = 'admin' WHERE email = %s", (email,))
     r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
-    return r.json()["usuario"]["id"], {"Authorization": f"Bearer {r.json()['access_token']}"}
+    return r.json()["usuario"]["id"], {"Cookie": f"sesion={token_de(r)}"}
+
+
+def token_de(respuesta):
+    """El JWT que el login dejó en la cookie (el cliente de prueba no reenvía cookies Secure por http)."""
+    return re.search(r"sesion=([^;]+)", respuesta.headers["set-cookie"]).group(1)
 
 
 def institucion(provincia="Buenos Aires", ciudad="Mar del Plata"):
@@ -332,9 +340,9 @@ def test_vincular_la_cuenta(mp):
 
     # El pedido es de quien lo empezó, no se puede falsificar y no sirve como sesión
     assert client.post("/api/cobros/autorizacion", headers=otro, json={"code": "x", "state": state}).status_code == 403
-    sesion = vendedor["Authorization"].split()[1]
+    sesion = vendedor["Cookie"].split("=", 1)[1]
     assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": sesion}).status_code == 400
-    assert client.get("/api/cobros/", headers={"Authorization": f"Bearer {state}"}).status_code == 401
+    assert client.get("/api/cobros/", headers={"Cookie": f"sesion={state}"}).status_code == 401
 
     assert client.post("/api/cobros/autorizacion", headers=vendedor, json={"code": "x", "state": state}).status_code == 200
     assert client.get("/api/cobros/", headers=vendedor).json()["vinculada"] is True
@@ -600,8 +608,8 @@ def test_reclamo_que_niega_el_vendedor(mp):
     reclamo_id = sql("SELECT id::text FROM reclamos WHERE transaccion_id = %s", (compra["id"],))[0][0]
     sql("UPDATE usuarios SET rol = 'admin' WHERE id = %s", (compra["comprador_id"],))
     email = sql("SELECT email FROM usuarios WHERE id = %s", (compra["comprador_id"],))[0][0]
-    token = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"}).json()["access_token"]
-    assert resolver({"Authorization": f"Bearer {token}"}, True).status_code == 403
+    r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
+    assert resolver({"Cookie": f"sesion={token_de(r)}"}, True).status_code == 403
 
 
 def test_reclamo_sin_respuesta_se_devuelve_solo(mp):
@@ -720,7 +728,8 @@ def test_vencimientos(mp):
     vencer(donacion_vieja)
 
     # Solo el cron de Vercel puede ejecutarlo
-    assert client.get("/api/transacciones/vencer", headers=comprador).status_code == 403
+    # La sesión de un usuario no sirve: hace falta la clave de la tarea programada
+    assert client.get("/api/transacciones/vencer", headers=comprador).status_code == 401
 
     assert client.get("/api/transacciones/vencer", headers=CRON).status_code == 200
     estado = lambda t: sql("SELECT estado_pago FROM transacciones_escrow WHERE id = %s", (t["id"],))[0][0]  # noqa: E731
@@ -934,11 +943,27 @@ def test_historial_trae_datos_del_articulo():
     assert fila["qr_token"] is None
 
 
-def test_cors_permite_solo_el_frontend():
-    pedir = lambda origen: client.options("/api/publicaciones/", headers={  # noqa: E731
-        "Origin": origen, "Access-Control-Request-Method": "GET"}).headers.get("access-control-allow-origin")
-    assert pedir("http://localhost:5173") == "http://localhost:5173"
-    assert pedir("https://otro-sitio.test") is None
+def test_la_sesion_viaja_en_una_cookie_protegida():
+    email = f"{uuid4().hex[:8]}@test.com"
+    client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
+    # JavaScript nunca ve el token: no viene en el cuerpo y la cookie es httpOnly
+    assert "access_token" not in r.json() and r.json()["usuario"]["nombre"] == "Test"
+    cookie = r.headers["set-cookie"].lower()
+    assert all(x in cookie for x in ("httponly", "secure", "samesite=lax", "path=/api", "max-age=7200"))
+    sesion = {"Cookie": f"sesion={token_de(r)}"}
+    assert client.get("/api/usuarios/mi-perfil", headers=sesion).status_code == 200
+    assert client.get("/api/usuarios/mi-perfil").status_code == 401
+
+    # Una página de otro sitio no puede modificar datos, aunque el navegador mandara la cookie
+    pedido = {"publicacion_id": str(uuid4())}
+    ajeno = client.post("/api/transacciones/", headers={**sesion, "Origin": "https://otro-sitio.test"}, json=pedido)
+    assert ajeno.status_code == 403
+    propio = client.post("/api/transacciones/", headers={**sesion, "Origin": "https://frontend.test"}, json=pedido)
+    assert propio.status_code != 403
+
+    # Cerrar la sesión borra la cookie
+    assert "max-age=0" in client.post("/api/usuarios/logout").headers["set-cookie"].lower()
 
 
 def test_catalogo_paginado():
@@ -951,3 +976,88 @@ def test_catalogo_paginado():
     primera, segunda = pagina(0), pagina(2)
     assert len(primera) == 2 and len(segunda) == 1
     assert set(primera) | set(segunda) == publicadas
+
+
+def test_el_admin_solo_gestiona_y_queda_registrado():
+    _, admin = usuario(admin=True)
+    _, vendedor = usuario()
+    pub = publicar(vendedor)
+
+    # No publica, no compra ni vincula cobros
+    datos = {"titulo": "Guardapolvo", "categoria": "indumentaria", "tipo": "venta", "precio": 1000, "institucion_id": institucion()}
+    assert client.post("/api/publicaciones/", headers=admin, json=datos).status_code == 403
+    assert client.post("/api/transacciones/", headers=admin, json={"publicacion_id": pub}).status_code == 403
+    assert client.post("/api/cobros/vincular", headers=admin, json={"provincia": "Buenos Aires", "localidad": "Mar del Plata"}).status_code == 403
+
+    # Lo que hace queda en el registro, con su autor; los demás no lo ven
+    nueva = client.post("/api/instituciones/", headers=admin, json={"nombre": "Escuela N° 9", "ciudad": "Tandil", "provincia": "Buenos Aires"}).json()["data"]
+    client.delete(f"/api/instituciones/{nueva['id']}", headers=admin)
+    registro = client.get("/api/admin/registro", headers=admin).json()
+    assert [a["accion"] for a in registro[:2]] == ["Borró un colegio", "Creó un colegio"]
+    assert "Escuela N° 9" in registro[0]["detalle"]
+    assert client.get("/api/admin/registro", headers=vendedor).status_code == 403
+
+
+def test_no_se_compra_el_articulo_propio():  # CP-32
+    _, vendedor = usuario()
+    pub = publicar(vendedor)
+    r = comprar(vendedor, pub)
+    assert r.status_code == 400 and "propio" in r.json()["detail"]
+    assert estado_publicacion(pub) == "disponible"
+
+
+def test_dos_reservas_simultaneas_solo_una_se_concreta():  # CP-33
+    _, vendedor = usuario()
+    compradores = [usuario()[1] for _ in range(2)]
+    pub = publicar(vendedor)
+    largada, codigos = threading.Barrier(2), []
+
+    def reservar(headers):
+        cliente = TestClient(app)  # un cliente por hilo: dos pedidos en paralelo de verdad
+        largada.wait()
+        codigos.append(cliente.post("/api/transacciones/", headers=headers, json={"publicacion_id": pub}).status_code)
+
+    hilos = [threading.Thread(target=reservar, args=(h,)) for h in compradores]
+    for h in hilos:
+        h.start()
+    for h in hilos:
+        h.join()
+    assert sorted(codigos) == [201, 400]
+    assert sql("SELECT count(*) FROM transacciones_escrow WHERE publicacion_id = %s", (pub,))[0][0] == 1
+
+
+def test_un_error_interno_no_muestra_detalles(mp, monkeypatch, caplog):  # CP-34
+    _, vendedor = usuario()
+    _, comprador = usuario()
+    compra = comprar(comprador, publicar(vendedor)).json()
+
+    def falla(*_):
+        raise RuntimeError("detalle-interno: token APP_USR-123 en /var/task/utils/pagos.py")
+    monkeypatch.setattr(pagos, "crear_preferencia", falla)
+    r = accion("pago", comprador, compra["id"])
+    assert r.status_code == 502
+    assert r.json() == {"detail": "Mercado Pago no respondió correctamente"}
+    assert "detalle-interno" in caplog.text  # queda en el log del servidor
+
+
+def test_la_contrasena_se_guarda_con_hash():  # CP-62
+    email = f"{uuid4().hex[:8]}@test.com"
+    r = client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    assert r.status_code == 201 and "password" not in r.text
+    guardada = sql("SELECT password_hash FROM usuarios WHERE email = %s", (email,))[0][0]
+    assert guardada.startswith("$2b$") and "clave-segura-123" not in guardada
+
+
+def test_la_sucursal_va_al_centro_de_la_localidad(monkeypatch):  # CP-63
+    enviados = []
+
+    class Respuesta:
+        status_code, is_error = 201, False
+        def json(self):
+            return {"id": 1}
+
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: enviados.append(kw["json"]) or Respuesta())
+    CREAR_CAJA("token", 77, "Buenos Aires", "Mar del Plata", {"lat": -38.0, "lon": -57.55})
+    lugar = enviados[0]["location"]
+    assert (lugar["latitude"], lugar["longitude"]) == (-38.0, -57.55)
+    assert (lugar["street_name"], lugar["street_number"], lugar["city_name"]) == ("Centro", "0", "Mar del Plata")

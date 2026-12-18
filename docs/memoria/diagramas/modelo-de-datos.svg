@@ -97,6 +97,15 @@
 <text x="838" y="827" font-size="11.5">fecha_creacion : timestamptz</text>
 <text x="838" y="843" font-size="11.5">fecha_respuesta : timestamptz</text>
 <text x="838" y="859" font-size="11.5">fecha_resolucion : timestamptz</text>
+<rect x="420" y="740" width="260" height="128" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<path d="M420 780H680" stroke="#111"/>
+<text x="550.0" y="756" text-anchor="middle" font-size="11">«Table»</text>
+<text x="550.0" y="772" text-anchor="middle" font-weight="700">acciones_admin</text>
+<text x="428" y="800" font-size="11.5">«PK» id : uuid</text>
+<text x="428" y="816" font-size="11.5">«FK» admin_id : uuid</text>
+<text x="428" y="832" font-size="11.5">accion : varchar(60)</text>
+<text x="428" y="848" font-size="11.5">detalle : text</text>
+<text x="428" y="864" font-size="11.5">fecha : timestamptz</text>
 <path d="M290 100H420" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="300" y="94">1</text>
 <text x="300" y="114" font-style="italic">vendedor</text>
@@ -125,6 +134,10 @@
 <path d="M90 248V715" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="96" y="264">1</text>
 <text x="96" y="703">0..1</text>
+<path d="M290 230H330V804H420" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="298" y="224">1</text>
+<text x="298" y="244" font-style="italic">admin</text>
+<text x="390" y="798">0..*</text>
 <path d="M680 630H740V760H830" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="700" y="624">1</text>
 <text x="802" y="754">0..1</text>
@@ -136,4 +149,5 @@
 <path d="M60 248L65 256L60 264L55 256Z" fill="#111" stroke="#111"/>
 <path d="M90 248L95 256L90 264L85 256Z" fill="#111" stroke="#111"/>
 <path d="M680 630L688 625L696 630L688 635Z" fill="#111" stroke="#111"/>
+<path d="M290 230L298 225L306 230L298 235Z" fill="#111" stroke="#111"/>
 </svg>

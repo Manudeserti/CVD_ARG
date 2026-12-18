@@ -55,6 +55,8 @@ tabla(40, 715, 250, 'cuentas_mp', [
 tabla(830, 655, 230, 'reclamos', [
     '«PK» id : uuid', '«FK» transaccion_id : uuid', 'motivo : varchar(20)', 'detalle : text', 'foto : text', 'respuesta : text',
     'devuelta : boolean', 'fecha_creacion : timestamptz', 'fecha_respuesta : timestamptz', 'fecha_resolucion : timestamptz'])
+tabla(420, 740, 260, 'acciones_admin', [
+    '«PK» id : uuid', '«FK» admin_id : uuid', 'accion : varchar(60)', 'detalle : text', 'fecha : timestamptz'])
 
 # multiplicidad 1 = la clave ajena es obligatoria (NOT NULL); 0..1 = puede quedar vacía
 asociacion('M290 100H420', [(300, 94, '1'), (300, 114, 'vendedor', 1), (390, 94, '0..*')])
@@ -65,6 +67,7 @@ asociacion('M220 248V500H420', [(230, 264, '1'), (226, 280, 'vendedor', 1), (390
 asociacion('M680 270H760V420H830', [(690, 262, '1'), (802, 414, '0..1')])
 asociacion('M60 248V708H780V585H940V556', [(70, 264, '1'), (0, 296, 'solicitante', 1), (946, 572, '0..*')])
 asociacion('M90 248V715', [(96, 264, '1'), (96, 703, '0..1')])
+asociacion('M290 230H330V804H420', [(298, 224, '1'), (298, 244, 'admin', 1), (390, 798, '0..*')])
 asociacion('M680 630H740V760H830', [(700, 624, '1'), (802, 754, '0..1')])
 
 # rombo relleno del lado de la tabla referenciada: la clave ajena es obligatoria y no puede existir
@@ -74,7 +77,7 @@ def rombo(x, y, vertical):
     s.append(f'<path d="{d}" fill="#111" stroke="#111"/>')
 
 
-for x, y, v in [(290, 100, False), (680, 270, False), (550, 296, True), (120, 248, True), (220, 248, True), (60, 248, True), (90, 248, True), (680, 630, False)]:
+for x, y, v in [(290, 100, False), (680, 270, False), (550, 296, True), (120, 248, True), (220, 248, True), (60, 248, True), (90, 248, True), (680, 630, False), (290, 230, False)]:
     rombo(x, y, v)
 
 s.append('</svg>')

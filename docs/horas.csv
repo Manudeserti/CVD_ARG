@@ -76,5 +76,6 @@ fecha,actividad,horas,descripcion,fuente
 2026-12-16,3 Backend y API,2.0,"Python 3.12 fijado y sesión en una cookie httpOnly con reenvío de /api desde el dominio del frontend (decisión 006); despliegue",estimado del autor
 2026-12-16,7 Testing y despliegue,1.0,"Arreglo del reenvío de /api con barra final; CP-32, CP-33, CP-34, CP-62 y CP-63 automatizados; medición del tiempo de respuesta del catálogo (CP-35)",estimado del autor
 2026-12-16,8 Memoria y manuales,5.0,"Tandas 1 y 2 del informe final (secs. 5, 6, 7, 10.1 a 10.3, 11.2, 11.3, 12, 13, anexo A y resumen), repaso general contra los documentos de la cátedra, correcciones de los capítulos en Google Docs, Gantt al 16/12 y manual técnico",estimado del autor
+2026-12-17,7 Testing y despliegue,0.5,"Prueba con usuarios (CP-36) sobre el sistema publicado: cuatro personas, una venta y una donación; inicio de sesión verificado en un iPhone",estimado del autor
 2026-12-17,8 Memoria y manuales,1.5,"Revisión del informe final contra el Instructivo, bloque 1 (preliminares, caps. 1 y 2)",estimado del autor
 2026-12-18,8 Memoria y manuales,5.0,"Revisión del informe final contra el Instructivo, bloques 2 a 8 (caps. 3 a 13); prueba con usuarios (CP-36) en el informe; baja del RNF-13; tabla acciones_admin en el modelo de datos",estimado del autor

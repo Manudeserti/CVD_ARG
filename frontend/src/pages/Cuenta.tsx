@@ -67,7 +67,7 @@ export function FormRegistro({ alTerminar }: { alTerminar: () => void }) {
     setEnviando(true)
     setError('')
     try {
-      await api('/api/usuarios/', 'POST', { ...datos, telefono: datos.telefono || null })
+      await api('/api/usuarios/', 'POST', { ...datos, telefono: datos.telefono || null, acepta_privacidad: true })
       await ingresar(datos.email, datos.password)
       alTerminar()
     } catch (err) {
@@ -85,6 +85,11 @@ export function FormRegistro({ alTerminar }: { alTerminar: () => void }) {
       <label className={claseEtiqueta}>Correo<input {...campo('email')} type="email" autoComplete="email" required /></label>
       <label className={claseEtiqueta}>Teléfono (opcional)<input {...campo('telefono')} type="tel" autoComplete="tel" maxLength={20} /></label>
       <label className={claseEtiqueta}>Contraseña (8 caracteres o más)<input {...campo('password')} type="password" autoComplete="new-password" required minLength={8} /></label>
+      {/* El navegador no deja enviar el formulario sin marcarla; la política se abre aparte para no perder lo escrito */}
+      <label className="flex items-start gap-2.5 text-sm leading-normal">
+        <input type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-naranja" />
+        <span>Leí y acepto la <a href="/privacidad" target="_blank" rel="noreferrer" className="font-semibold underline">política de privacidad</a>.</span>
+      </label>
       <Mensaje>{error}</Mensaje>
       <button className={claseBoton} disabled={enviando}>Crear cuenta</button>
     </form>

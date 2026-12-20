@@ -1,14 +1,30 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, MOTIVOS_RECLAMO, mensajeDe, type ReclamoPendiente } from '../api'
-import { Cargando, claseSecundario, claseTarjeta, Mensaje, precioTexto, Titulo } from '../ui'
+import { Cargando, claseCampo, claseSecundario, claseTarjeta, Mensaje, precioTexto, Titulo } from '../ui'
+
+interface PedidoArrepentimiento { id: string; codigo: string; email: string; detalle: string; fecha: string }
 
 export default function Reclamos() {
   const [items, setItems] = useState<ReclamoPendiente[] | null>(null)
   const [error, setError] = useState('')
 
+  const [pedidos, setPedidos] = useState<PedidoArrepentimiento[]>([])
+  const [respuestas, setRespuestas] = useState<Record<string, string>>({})
+
   const cargar = useCallback(() => {
     api<ReclamoPendiente[]>('/api/reclamos/').then(setItems).catch((e) => setError(mensajeDe(e)))
+    api<PedidoArrepentimiento[]>('/api/arrepentimientos/').then(setPedidos).catch((e) => setError(mensajeDe(e)))
   }, [])
+
+  async function atender(p: PedidoArrepentimiento) {
+    setError('')
+    try {
+      await api(`/api/arrepentimientos/${p.id}/atender`, 'POST', { respuesta: respuestas[p.id] ?? '' })
+      cargar()
+    } catch (e) {
+      setError(mensajeDe(e))
+    }
+  }
 
   useEffect(cargar, [cargar])
 
@@ -49,6 +65,24 @@ export default function Reclamos() {
           </article>
         ))}
       </div>
+
+      {pedidos.length > 0 && (
+        <>
+          <h2 className="resaltado mt-4 w-fit px-2 font-mano text-[32px] leading-[1.1]">Pedidos de arrepentimiento</h2>
+          <p className="max-w-2xl text-sm leading-normal text-suave">Llegan por el botón de arrepentimiento, sin sesión. Si la comisión está pagada y el comprador no vio el contacto, se devuelve sola a las 24 horas. Respondé por correo y anotá acá qué se respondió.</p>
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {pedidos.map((p) => (
+              <article key={p.id} className={`${claseTarjeta} flex flex-col gap-2 p-4`}>
+                <p className="font-semibold">{p.codigo} · {new Date(p.fecha).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}</p>
+                <a className="text-sm underline" href={`mailto:${p.email}?subject=Pedido ${p.codigo}`}>{p.email}</a>
+                <p className="leading-normal whitespace-pre-line">{p.detalle}</p>
+                <input className={claseCampo} aria-label={`Respuesta al pedido ${p.codigo}`} placeholder="Qué se respondió" value={respuestas[p.id] ?? ''} onChange={(e) => setRespuestas({ ...respuestas, [p.id]: e.target.value })} />
+                <button type="button" className={`${claseSecundario} text-sm`} onClick={() => atender(p)}>Marcar atendido</button>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
     </>
   )
 }

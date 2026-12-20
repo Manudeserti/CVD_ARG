@@ -103,7 +103,7 @@ export default function Catalogo() {
       <div className="flex items-center justify-between">
         <Titulo>Catálogo</Titulo>
         {usuario
-          ? <button type="button" className={`${claseSecundario} md:hidden`} onClick={salir}>Salir</button>
+          ? <div className="flex gap-2 md:hidden"><Link to="/cuenta" className={claseSecundario}>Mi cuenta</Link><button type="button" className={claseSecundario} onClick={salir}>Salir</button></div>
           : <Link to="/ingresar" className="flex min-h-11 items-center rounded-full bg-naranja px-4.5 font-bold md:hidden">Ingresar</Link>}
       </div>
 

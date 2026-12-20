@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { guardarUbicacion, SelectorUbicacion, SIN_UBICACION } from '../ubicacion'
-import { claseBoton, Logo, useInstituciones } from '../ui'
+import { claseBoton, Logo, PiePagina, useInstituciones } from '../ui'
 import { FormIngresar, FormRegistro } from './Cuenta'
 
 const CLAVE = 'cvd_vio_bienvenida'
@@ -185,6 +185,7 @@ export default function Bienvenida() {
             </Fragment>
           )}
         </div>
+        <PiePagina className="mt-8" />
       </main>
     </div>
   )

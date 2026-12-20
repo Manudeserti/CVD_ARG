@@ -126,7 +126,7 @@ def usuario(admin=False):
     """Registra un usuario nuevo y devuelve (id, headers con su cookie de sesión)."""
     email = f"{uuid4().hex[:8]}@test.com"
     r = client.post("/api/usuarios/", json={
-        "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"
+        "acepta_privacidad": True, "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"
     })
     assert r.status_code == 201, r.text
     if admin:
@@ -791,7 +791,7 @@ def test_tope_de_donaciones_pendientes():
 
 def test_login_se_bloquea_temporalmente():
     email = f"{uuid4().hex[:8]}@test.com"
-    client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    client.post("/api/usuarios/", json={"acepta_privacidad": True, "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
     login = lambda password, mail=email: client.post("/api/usuarios/login", json={"email": mail, "password": password})  # noqa: E731
 
     # El email no distingue mayúsculas
@@ -820,7 +820,7 @@ def test_validaciones_de_datos():
         sql("UPDATE publicaciones SET precio = 0 WHERE tipo = 'venta'")
 
     # Contraseñas de más de 72 bytes: error claro en el registro, credenciales incorrectas en el login
-    r = client.post("/api/usuarios/", json={"email": f"{uuid4().hex[:8]}@test.com", "nombre": "Test", "apellido": "Usuario", "password": "x" * 73})
+    r = client.post("/api/usuarios/", json={"acepta_privacidad": True, "email": f"{uuid4().hex[:8]}@test.com", "nombre": "Test", "apellido": "Usuario", "password": "x" * 73})
     assert r.status_code == 422
     assert client.post("/api/usuarios/login", json={"email": "nadie@test.com", "password": "x" * 80}).status_code == 401
 
@@ -945,7 +945,7 @@ def test_historial_trae_datos_del_articulo():
 
 def test_la_sesion_viaja_en_una_cookie_protegida():
     email = f"{uuid4().hex[:8]}@test.com"
-    client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    client.post("/api/usuarios/", json={"acepta_privacidad": True, "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
     r = client.post("/api/usuarios/login", json={"email": email, "password": "clave-segura-123"})
     # JavaScript nunca ve el token: no viene en el cuerpo y la cookie es httpOnly
     assert "access_token" not in r.json() and r.json()["usuario"]["nombre"] == "Test"
@@ -1042,7 +1042,7 @@ def test_un_error_interno_no_muestra_detalles(mp, monkeypatch, caplog):  # CP-34
 
 def test_la_contrasena_se_guarda_con_hash():  # CP-62
     email = f"{uuid4().hex[:8]}@test.com"
-    r = client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
+    r = client.post("/api/usuarios/", json={"acepta_privacidad": True, "email": email, "nombre": "Test", "apellido": "Usuario", "password": "clave-segura-123"})
     assert r.status_code == 201 and "password" not in r.text
     guardada = sql("SELECT password_hash FROM usuarios WHERE email = %s", (email,))[0][0]
     assert guardada.startswith("$2b$") and "clave-segura-123" not in guardada
@@ -1061,3 +1061,84 @@ def test_la_sucursal_va_al_centro_de_la_localidad(monkeypatch):  # CP-63
     lugar = enviados[0]["location"]
     assert (lugar["latitude"], lugar["longitude"]) == (-38.0, -57.55)
     assert (lugar["street_name"], lugar["street_number"], lugar["city_name"]) == ("Centro", "0", "Mar del Plata")
+
+
+# --- Privacidad, cuenta y botón de arrepentimiento ---
+
+def registrar(email, password="clave-segura-123", **extra):
+    return client.post("/api/usuarios/", json={"email": email, "nombre": "Test", "apellido": "Usuario", "password": password, **extra})
+
+
+def ingresar(email, password="clave-segura-123"):
+    return client.post("/api/usuarios/login", json={"email": email, "password": password})
+
+
+def test_el_registro_exige_aceptar_la_politica_de_privacidad():  # CP-64
+    email = f"{uuid4().hex[:8]}@test.com"
+    assert registrar(email).status_code == 422
+    assert registrar(email, acepta_privacidad=False).status_code == 422
+    assert registrar(email, acepta_privacidad=True).status_code == 201
+    assert sql("SELECT acepto_privacidad_en IS NOT NULL FROM usuarios WHERE email = %s", (email,))[0][0]
+
+
+def test_modificar_los_datos_y_la_contrasena():  # CP-65
+    email = f"{uuid4().hex[:8]}@test.com"
+    registrar(email, acepta_privacidad=True)
+    sesion = {"Cookie": f"sesion={token_de(ingresar(email))}"}
+    r = client.put("/api/usuarios/mi-cuenta", headers=sesion, json={"nombre": "Ana", "apellido": "Pérez", "telefono": "223 555-0000"})
+    assert r.status_code == 200 and r.json()["usuario"]["nombre"] == "Ana"
+    assert client.get("/api/usuarios/mi-cuenta", headers=sesion).json() == {"email": email, "nombre": "Ana", "apellido": "Pérez", "telefono": "223 555-0000"}
+    cambio = lambda actual: client.post("/api/usuarios/mi-cuenta/password", headers=sesion, json={"actual": actual, "nueva": "otra-clave-456"})
+    assert cambio("equivocada").status_code == 400
+    assert cambio("clave-segura-123").status_code == 200
+    assert ingresar(email).status_code == 401
+    assert ingresar(email, "otra-clave-456").status_code == 200
+
+
+def test_borrar_la_cuenta_la_anonimiza(mp):  # CP-66
+    email = f"{uuid4().hex[:8]}@test.com"
+    registrar(email, acepta_privacidad=True)
+    uid = ingresar(email).json()["usuario"]["id"]
+    sesion = {"Cookie": f"sesion={token_de(ingresar(email))}"}
+    vincular(sesion)
+    pub = publicar(sesion)
+    borrar = lambda password: client.post("/api/usuarios/mi-cuenta/borrar", headers=sesion, json={"password": password})
+    assert borrar("equivocada").status_code == 400
+    assert borrar("clave-segura-123").status_code == 200
+    assert estado_publicacion(pub) == "baja"
+    assert sql("SELECT count(*) FROM cuentas_mp WHERE usuario_id = %s", (uid,))[0][0] == 0
+    nombre, correo, telefono = sql("SELECT nombre || ' ' || apellido, email, telefono FROM usuarios WHERE id = %s", (uid,))[0]
+    assert (nombre, telefono) == ("Cuenta borrada", None) and correo != email
+    assert ingresar(email).status_code == 401
+    # La sesión que quedó abierta en otro dispositivo ya no publica
+    r = client.post("/api/publicaciones/", headers=sesion, json={"titulo": "Buzo", "categoria": "indumentaria", "tipo": "donacion", "precio": 0})
+    assert r.status_code == 401
+    # El correo queda libre
+    assert registrar(email, acepta_privacidad=True).status_code == 201
+
+
+def test_no_se_borra_la_cuenta_con_una_operacion_en_curso(mp):  # CP-67
+    vendedor, comprador, pub, compra, _ = reservar_y_pagar_comision(mp)
+    for sesion in (vendedor, comprador):
+        r = client.post("/api/usuarios/mi-cuenta/borrar", headers=sesion, json={"password": "clave-segura-123"})
+        assert r.status_code == 400 and "en curso" in r.json()["detail"]
+    _, admin = usuario(admin=True)
+    assert client.post("/api/usuarios/mi-cuenta/borrar", headers=admin, json={"password": "clave-segura-123"}).status_code == 403
+
+
+def test_boton_de_arrepentimiento():  # CP-68
+    r = client.post("/api/arrepentimientos/", json={"email": "Alguien@Test.com", "detalle": "Pagué la comisión del buzo y me arrepentí."})
+    assert r.status_code == 201
+    codigo = r.json()["codigo"]
+    assert re.fullmatch(r"ARR-[0-9A-F]{8}", codigo)
+    _, comun = usuario()
+    assert client.get("/api/arrepentimientos/", headers=comun).status_code == 403
+    _, admin = usuario(admin=True)
+    pedido = next(p for p in client.get("/api/arrepentimientos/", headers=admin).json() if p["codigo"] == codigo)
+    assert pedido["email"] == "alguien@test.com"
+    r = client.post(f"/api/arrepentimientos/{pedido['id']}/atender", headers=admin, json={"respuesta": "Comisión devuelta el mismo día."})
+    assert r.status_code == 200
+    assert all(p["codigo"] != codigo for p in client.get("/api/arrepentimientos/", headers=admin).json())
+    assert client.post(f"/api/arrepentimientos/{pedido['id']}/atender", headers=admin, json={"respuesta": "Otra vez."}).status_code == 404
+    assert any(codigo in a["detalle"] for a in client.get("/api/admin/registro", headers=admin).json())
+

@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field, field_validator
-from typing import Optional
+from typing import Literal, Optional
 from uuid import UUID
 from datetime import datetime
 
@@ -19,6 +19,8 @@ class UsuarioBase(BaseModel):
 # 2. Molde de Entrada: Lo que pone alguien que se registra
 class UsuarioCreate(UsuarioBase):
     password: str = Field(..., min_length=8, description="La contraseña debe tener al menos 8 caracteres")
+    # Ley 25.326: sin aceptar la política de privacidad no se crea la cuenta
+    acepta_privacidad: Literal[True] = Field(..., description="Aceptación de la política de privacidad")
 
     # bcrypt solo procesa hasta 72 bytes y con más falla: lo avisamos en lugar de responder 500
     @field_validator("password")
@@ -45,4 +47,27 @@ class UsuarioLogin(BaseModel):
     @field_validator("email")
     @classmethod
     def email_en_minusculas(cls, v: str) -> str:
-        return v.lower()        
+        return v.lower()
+
+
+# 5. Mi cuenta: lo que el usuario puede cambiar. El correo identifica la cuenta y no se cambia
+class UsuarioDatos(BaseModel):
+    nombre: str = Field(..., min_length=2, max_length=100)
+    apellido: str = Field(..., min_length=2, max_length=100)
+    telefono: Optional[str] = Field(None, max_length=20)
+
+
+class CambioPassword(BaseModel):
+    actual: str
+    nueva: str = Field(..., min_length=8, description="La contraseña debe tener al menos 8 caracteres")
+
+    @field_validator("nueva")
+    @classmethod
+    def password_hasta_72_bytes(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("La contraseña no puede superar los 72 bytes")
+        return v
+
+
+class Confirmacion(BaseModel):
+    password: str

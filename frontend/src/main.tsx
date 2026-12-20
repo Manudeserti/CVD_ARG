@@ -7,6 +7,9 @@ import Catalogo from './pages/Catalogo'
 import Cobros from './pages/Cobros'
 import Detalle from './pages/Detalle'
 import Escanear from './pages/Escanear'
+import Arrepentimiento from './pages/Arrepentimiento'
+import MiCuenta from './pages/MiCuenta'
+import Privacidad from './pages/Privacidad'
 import { Ingresar, Registro } from './pages/Cuenta'
 import MisPublicaciones from './pages/MisPublicaciones'
 import Publicar from './pages/Publicar'
@@ -16,14 +19,16 @@ import Solicitudes from './pages/Solicitudes'
 import Transaccion from './pages/Transaccion'
 import Transacciones from './pages/Transacciones'
 import { Privada, ProveedorSesion, SinAdmin } from './sesion'
-import { MenuInferior, MenuSuperior } from './ui'
+import { FranjaArrepentimiento, MenuInferior, MenuSuperior, PiePagina } from './ui'
 
 function ConMenu() {
   return (
     <>
+      <FranjaArrepentimiento />
       <MenuSuperior />
       <main className="mx-auto flex max-w-7xl flex-col gap-3.5 px-4 pt-3.5 pb-24 md:gap-5 md:px-6 md:pt-8 md:pb-12 lg:px-10">
         <Outlet />
+        <PiePagina className="mt-6" />
       </main>
       <MenuInferior />
     </>
@@ -55,6 +60,9 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/transacciones/:id" element={<Privada motivo="Para ver esta operación necesitás una cuenta."><Transaccion /></Privada>} />
               <Route path="/cobros" element={<Privada motivo="Para vincular tu cuenta de Mercado Pago necesitás una cuenta."><Cobros /></Privada>} />
             </Route>
+            <Route path="/privacidad" element={<Privacidad />} />
+            <Route path="/arrepentimiento" element={<Arrepentimiento />} />
+            <Route path="/cuenta" element={<Privada motivo="Para ver tu cuenta tenés que ingresar."><MiCuenta /></Privada>} />
             <Route path="/admin/reclamos" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Reclamos /></Privada>} />
             <Route path="/admin/solicitudes" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Solicitudes /></Privada>} />
             <Route path="/admin/registro" element={<Privada motivo="Esta sección es para administradores." soloAdmin><RegistroAdmin /></Privada>} />

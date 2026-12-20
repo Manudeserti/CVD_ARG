@@ -24,7 +24,9 @@ CREATE TABLE usuarios (
     fecha_registro  TIMESTAMPTZ NOT NULL DEFAULT now(),
     -- Bloqueo temporal tras varios intentos de login fallidos
     intentos_fallidos INTEGER NOT NULL DEFAULT 0,
-    bloqueado_hasta   TIMESTAMPTZ
+    bloqueado_hasta   TIMESTAMPTZ,
+    acepto_privacidad_en TIMESTAMPTZ, -- Vacío en las cuentas creadas antes de la política de privacidad
+    borrado_en        TIMESTAMPTZ -- La cuenta borrada se anonimiza: sus operaciones quedan en el registro
 );
 
 CREATE TABLE publicaciones (
@@ -111,6 +113,17 @@ CREATE TABLE acciones_admin (
     fecha     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Pedidos hechos con el botón de arrepentimiento, sin iniciar sesión (Disposición 954/2025)
+CREATE TABLE pedidos_arrepentimiento (
+    id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    codigo       VARCHAR(12) NOT NULL UNIQUE,
+    email        VARCHAR(255) NOT NULL,
+    detalle      TEXT NOT NULL,
+    fecha        TIMESTAMPTZ NOT NULL DEFAULT now(),
+    atendido_en  TIMESTAMPTZ,
+    respuesta    TEXT
+);
+
 -- Supabase expone el esquema public en su API REST con la clave anon (que va a estar en el frontend).
 -- El backend se conecta como dueño de las tablas y RLS no le aplica, así que activarlo
 -- sin políticas cierra el acceso directo desde la API REST sin afectar a la app.
@@ -122,3 +135,4 @@ ALTER TABLE cuentas_mp ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reclamos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE solicitudes_institucion ENABLE ROW LEVEL SECURITY;
 ALTER TABLE acciones_admin ENABLE ROW LEVEL SECURITY;
+ALTER TABLE pedidos_arrepentimiento ENABLE ROW LEVEL SECURITY;

@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, Response, status
 from fastapi.security import APIKeyCookie, HTTPBearer, HTTPAuthorizationCredentials
+from database.database import cursor_db
 
 
 load_dotenv()
@@ -140,11 +141,18 @@ def requerir_admin(usuario_actual: dict = Depends(get_usuario_actual)):
 
 def requerir_usuario_comun(usuario_actual: dict = Depends(get_usuario_actual)):
     """
-    Igual que get_usuario_actual, pero rechaza a los administradores: sus cuentas solo gestionan, no publican ni compran.
+    Igual que get_usuario_actual, pero rechaza a los administradores (sus cuentas solo gestionan, no publican ni compran)
+    y las cuentas borradas.
     """
     if usuario_actual.get("rol") == "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Las cuentas de administrador no publican, compran ni cobran."
         )
+    # Una cuenta borrada puede tener todavía una sesión abierta en otro dispositivo (el token dura 2 horas):
+    # no la dejamos publicar, reservar ni vincular Mercado Pago
+    with cursor_db("Error al verificar la cuenta") as cursor:
+        cursor.execute("SELECT 1 FROM usuarios WHERE id = %s AND borrado_en IS NULL;", (usuario_actual["id"],))
+        if not cursor.fetchone():
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="La cuenta fue borrada.")
     return usuario_actual

@@ -79,3 +79,6 @@ fecha,actividad,horas,descripcion,fuente
 2026-12-17,7 Testing y despliegue,0.5,"Prueba con usuarios (CP-36) sobre el sistema publicado: cuatro personas, una venta y una donación; inicio de sesión verificado en un iPhone",estimado del autor
 2026-12-17,8 Memoria y manuales,1.5,"Revisión del informe final contra el Instructivo, bloque 1 (preliminares, caps. 1 y 2)",estimado del autor
 2026-12-18,8 Memoria y manuales,5.0,"Revisión del informe final contra el Instructivo, bloques 2 a 8 (caps. 3 a 13); prueba con usuarios (CP-36) en el informe; baja del RNF-13; tabla acciones_admin en el modelo de datos",estimado del autor
+2026-12-19,8 Memoria y manuales,4.0,"Correcciones del informe final y cambios de redacción; modelo de datos en notación entidad-relación de Chen",estimado del autor
+2026-12-19,3 Backend y API,5.0,"Política de privacidad y consentimiento al registrarse; Mi cuenta (datos, contraseña y baja con anonimización); botón de arrepentimiento; migración en Supabase y verificación en el sistema publicado",estimado del autor
+2026-12-20,7 Testing y despliegue,1.0,"Prueba de devolución real de la comisión desde el sistema publicado (OE-5): credenciales de producción, diagnóstico del aviso rechazado por la clave del webhook, arrepentimiento y verificación en la base; arreglo del precio que cambiaba con la rueda del mouse",estimado del autor

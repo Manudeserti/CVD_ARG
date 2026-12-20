@@ -123,7 +123,7 @@ export default function Publicar() {
       {tipo === 'venta' && (
         <label className={claseEtiqueta}>
           Precio
-          <input className={claseCampo} type="number" inputMode="decimal" min="1" step="0.01" required {...campo('precio')} />
+          <input className={claseCampo} type="number" inputMode="decimal" min="1" step="0.01" required {...campo('precio')} onWheel={(e) => e.currentTarget.blur()} />
           <span className="font-normal text-suave">El comprador te paga este precio y, aparte, le paga a CVD una comisión del 5 %. Si te paga con el QR, Mercado Pago puede descontarte cargos e impuestos; en efectivo cobrás todo.</span>
         </label>
       )}

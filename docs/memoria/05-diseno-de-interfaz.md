@@ -45,8 +45,13 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 | `/transacciones` | Historial | RF-11 | Sí |
 | `/transacciones/:id` | Pagar la comisión, ver el contacto o arrepentirse, códigos QR, extender, avisar que no vino, cancelar y reclamar | RF-06 a RF-09, RF-15 a RF-18 | Sí |
 | `/escanear` | Cámara de quien entrega: el donante o el vendedor que cobra en efectivo | RF-07 | Sí |
+| `/cuenta` | Modificar los datos, cambiar la contraseña y borrar la cuenta | RF-22 | Sí |
+| `/privacidad` | Política de privacidad | RF-01 | No |
+| `/arrepentimiento` | Botón de arrepentimiento | RF-23 | No |
+| `/ayuda` | Cómo comprar, vender y donar, y preguntas frecuentes | — | No |
 | `/admin/solicitudes` | Resolver el alta de colegios | RF-13 | Administrador |
-| `/admin/reclamos` | Resolver los reclamos | RF-18 | Administrador |
+| `/admin/reclamos` | Resolver los reclamos y atender los pedidos de arrepentimiento | RF-18, RF-23 | Administrador |
+| `/admin/registro` | Registro de las acciones de los administradores | RF-21 | Administrador |
 
 ## Qué muestra una operación según su estado
 

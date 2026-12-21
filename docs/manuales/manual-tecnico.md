@@ -106,7 +106,7 @@ Las reglas están en la [decisión 005](../decisiones/005-rediseno-de-la-comisio
 
 1. Crear una aplicación en Mercado Pago Developers (producto: Checkout Pro). Mercado Pago crea sola la cuenta vendedora de prueba; las **credenciales de prueba** de la aplicación (empiezan con `APP_USR-`) van en `MP_ACCESS_TOKEN`.
 2. En **Cuentas de prueba**, crear solo una cuenta **compradora**.
-3. En Webhooks, configurar la URL `{BACKEND_URL}/api/pagos/webhook` con el evento **Pagos** (la misma URL para modo de prueba y productivo), y copiar la clave secreta en `MP_WEBHOOK_SECRET`. Volver a desplegar en Vercel.
+3. En Webhooks, configurar la URL `{BACKEND_URL}/api/pagos/webhook` con el evento **Pagos** (la misma URL para modo de prueba y productivo), y copiar la clave secreta en `MP_WEBHOOK_SECRET`. Cada modo tiene su propia clave secreta: copiar la del modo que se use y, al pasar a producción, cambiarla junto con `MP_ACCESS_TOKEN`. Volver a desplegar en Vercel.
 
 ### Compra de prueba
 
@@ -115,4 +115,4 @@ Las reglas están en la [decisión 005](../decisiones/005-rediseno-de-la-comisio
 3. Pagar con la tarjeta de prueba Mastercard `5031 7557 3453 0604`, vencimiento `11/30`, CVV `123`, titular `APRO` (aprueba el pago), DNI `12345678`.
 4. La operación pasa a `confirmado` cuando llega el webhook.
 
-Limitación: el entorno de pruebas rechaza las devoluciones (`401 · Unauthorized use of live credentials`), así que cancelar una operación pagada da 502 y la deja como estaba. Detalle en el capítulo 04 de la memoria.
+Limitación: el entorno de pruebas rechaza las devoluciones (`401 · Unauthorized use of live credentials`), así que cancelar una operación pagada da 502 y la deja como estaba. La devolución se verificó con dinero real en el sistema publicado el 20/12/2026. Detalle en el capítulo 04 de la memoria.

@@ -147,7 +147,7 @@
 - **Evidencia generada:** capítulo 04 (tablas de las pruebas), capítulo 02, devolución aprobada por Mercado Pago (`201`, pago en estado `refunded`), `horas.csv`, `uso-de-ia.md`.
 - **Impacto sobre el proyecto:** queda probado que la devolución funciona contra Mercado Pago real. Las devoluciones de la plataforma se cubren con tests automáticos que simulan a Mercado Pago.
 
-## 09/11/2026 · 19,4 h
+## 08/11/2026 al 10/11/2026 · 19,4 h
 
 - **Actividad realizada:** lectura de los documentos de la cátedra; bocetos de interfaz; fotos de las publicaciones; colegios a pedido; frontend completo en React; diseño para PC y tablet; provincias y localidades oficiales; buscador de colegios; logo; despliegue del frontend; compra en el entorno de pruebas y escaneo del QR entre dos celulares reales, con la pantalla del QR actualizándose sola (CP-19); borradores de los informes de avance, casos de uso, diseño y plan de pruebas.
 - **Dificultad encontrada:** con un mail real o con la sesión de una cuenta real, Mercado Pago rechaza el pago con "una de las partes es de prueba". El pago funcionó como invitado, con la tarjeta de prueba aprobada.

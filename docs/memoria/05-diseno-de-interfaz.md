@@ -36,7 +36,7 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 | Ruta | Función | Requerimientos | Sesión |
 |---|---|---|---|
 | `/bienvenida` | Presentación, ubicación y cuenta (`?cuenta=ingresar` o `?cuenta=crear`), solo la primera vez | RF-01 | No |
-| `/` | Catálogo con filtros en cascada y scroll infinito | RF-03 | No |
+| `/` | Catálogo con filtros en cascada y carga por bloques | RF-03 | No |
 | `/publicaciones/:id` | Detalle, reputación del vendedor y reserva | RF-05, RF-20 | Solo para reservar |
 | `/ingresar`, `/registro` | Cuenta, cuando una acción la pide | RF-01 | No |
 | `/publicar` | Alta con fotos | RF-02 | Sí |

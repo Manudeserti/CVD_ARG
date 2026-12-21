@@ -87,7 +87,7 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Extensiones**
 - 1a. El Visitante ya eligió su ubicación en una visita anterior: el Sistema la recuerda y sigue en el paso 2.
 - 2-4a. Ningún artículo coincide: el Sistema informa que no hay artículos con esos filtros.
-- 2-4b. El Visitante llega al final de la lista y hay más artículos: el Sistema agrega los 20 siguientes.
+- 2-4b. El Visitante llega al final de la lista y hay más artículos: el Sistema agrega los 20 siguientes. A partir de los 80 artículos, los agrega cuando el Visitante elige "Cargar más".
 
 **Requisitos especiales:** el catálogo es público (RN-16). Responde en menos de 3 segundos (RNF-10) y se usa sin desplazamiento horizontal en el celular (RNF-08).
 

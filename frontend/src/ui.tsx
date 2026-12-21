@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { api, type Institucion, type Publicacion, type Tipo } from './api'
 import { useSesion } from './sesion'
 
@@ -30,29 +30,6 @@ export function Mensaje({ children, tipo = 'error' }: { children: ReactNode; tip
     <p role={tipo === 'error' ? 'alert' : 'status'} className={`rounded-2xl p-3 text-sm ${tipo === 'error' ? 'bg-rosa' : 'bg-menta'}`}>
       {children}
     </p>
-  )
-}
-
-/** Disposición 954/2025: el botón de arrepentimiento, a la vista en la página de inicio y sin iniciar sesión. */
-// Cerrada vuelve en la próxima visita (sessionStorage); el pie la muestra siempre
-const CLAVE_FRANJA = 'cvd_franja_cerrada'
-
-export function FranjaArrepentimiento() {
-  const { usuario } = useSesion()
-  const { pathname } = useLocation()
-  const [cerrada, setCerrada] = useState(() => sessionStorage.getItem(CLAVE_FRANJA) === 'si')
-  if (cerrada || usuario?.rol === 'admin' || pathname === '/arrepentimiento') return null
-  function cerrar() {
-    sessionStorage.setItem(CLAVE_FRANJA, 'si')
-    setCerrada(true)
-  }
-  return (
-    <div className="relative bg-amarillo py-2 pr-12 pl-4 text-center text-[13px] text-tinta md:px-12">
-      ¿Te arrepentiste de una reserva? <Link to="/arrepentimiento" className="font-bold underline">Botón de arrepentimiento</Link>
-      <button type="button" aria-label="Cerrar el aviso" onClick={cerrar} className="absolute top-1/2 right-1 flex size-10 -translate-y-1/2 items-center justify-center rounded-full hover:bg-black/10">
-        <Icono tamano={18} d="M6 6l12 12M18 6L6 18" />
-      </button>
-    </div>
   )
 }
 

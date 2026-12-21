@@ -55,7 +55,7 @@ Referencias: `API` es una función de `test_flujo.py`, `E2E` es el recorrido de 
 | CP-05 | Precio según el tipo | La API y la restricción de la base rechazan combinaciones inválidas | RN-01, RN-13 | API `test_validaciones_de_datos` | Automatizado |
 | CP-06 | Reglas de las fotos | Rechaza fotos ajenas, formatos no permitidos, rutas manipuladas y más de 5 | RN-14 | API `test_fotos_de_publicaciones` | Automatizado |
 | CP-07 | Filtros del catálogo sin sesión | Devuelve solo lo que corresponde y no muestra lo reservado | RF-03, RN-16 | API `test_catalogo_filtros_y_baja`; E2E | Automatizado |
-| CP-08 | Carga por bloques | Bloques sin repetidos ni faltantes; el scroll trae el siguiente | RF-03 | API `test_catalogo_paginado`; E2E | Automatizado |
+| CP-08 | Carga por bloques | Bloques sin repetidos ni faltantes; el scroll trae los bloques hasta los 80 artículos y después "Cargar más" trae el siguiente | RF-03 | API `test_catalogo_paginado`; E2E | Automatizado |
 | CP-09 | Dar de baja | Solo el dueño, y nunca con una operación en curso | RF-04, RN-11 | API `test_catalogo_filtros_y_baja` | Automatizado |
 | CP-10 | Reservar una venta | Operación `pendiente`, comisión del 5 % y artículo reservado | RF-05 | API `test_venta_completa` | Automatizado |
 | CP-11 | Reservar algo ya reservado | La segunda reserva se rechaza | RN-03 | API `test_venta_completa` | Automatizado |

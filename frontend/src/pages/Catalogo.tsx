@@ -6,6 +6,8 @@ import { guardarUbicacion, leerUbicacion, nombreUbicacion, SelectorUbicacion } f
 import { Cargando, claseCampo, claseEtiqueta, claseSecundario, claseTarjeta, detalleDe, Foto, Icono, Mensaje, Panel, precioTexto, Titulo, useInstituciones } from '../ui'
 
 const POR_PAGINA = 20
+// Al bajar se cargan solos los 3 bloques siguientes; después, con el botón, para que se llegue al pie
+const TOPE_AUTOMATICO = POR_PAGINA * 4
 export const CATEGORIAS = [['indumentaria', 'Indumentaria'], ['utiles', 'Útiles'], ['libros', 'Libros'], ['instrumentos', 'Instrumentos'], ['deportes', 'Deportes']]
 export const TALLES = ['4', '6', '8', '10', '12', '14', '16', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'Unico']
 
@@ -49,10 +51,10 @@ export default function Catalogo() {
     cargar(0)
   }, [cargar])
 
-  // Scroll infinito: al asomarse el final de la lista se pide el bloque siguiente
+  // Al asomarse el final de la lista se pide el bloque siguiente, hasta el tope automático
   const final = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (!final.current || !hayMas || cargando) return
+    if (!final.current || !hayMas || cargando || items.length >= TOPE_AUTOMATICO) return
     const observador = new IntersectionObserver(([entrada]) => {
       if (entrada.isIntersecting) cargar(items.length)
     }, { rootMargin: '300px' })
@@ -149,6 +151,9 @@ export default function Catalogo() {
             <p className="py-8 text-center text-suave">No hay artículos con esos filtros. Probá ampliar la búsqueda.</p>
           )}
           <div ref={final} />
+          {hayMas && !cargando && items.length >= TOPE_AUTOMATICO && (
+            <button type="button" className={`${claseSecundario} self-center font-semibold`} onClick={() => cargar(items.length)}>Cargar más</button>
+          )}
         </div>
       </div>
 

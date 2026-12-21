@@ -2,20 +2,22 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { claseTarjeta, Titulo } from '../ui'
 
+const CABECERAS: Record<string, string> = { Comprar: 'bg-naranja', Vender: 'bg-amarillo', Donar: 'bg-menta' }
+
 function Paso({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className={`${claseTarjeta} flex flex-col gap-2 p-5`}>
-      <h2 className="font-mano text-[30px] leading-[1.1]">{titulo}</h2>
-      <ol className="list-decimal pl-5">{children}</ol>
+    <section className={`${claseTarjeta} flex flex-col overflow-hidden`}>
+      <h2 className={`px-5 py-2.5 font-mano text-[30px] leading-[1.1] ${CABECERAS[titulo]}`}>{titulo}</h2>
+      <ol className="list-decimal pt-3 pr-5 pb-5 pl-10">{children}</ol>
     </section>
   )
 }
 
 function Pregunta({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <details className={`${claseTarjeta} px-5 py-3`}>
-      <summary className="min-h-8 cursor-pointer font-semibold">{titulo}</summary>
-      <p className="mt-2">{children}</p>
+    <details className={`${claseTarjeta} overflow-hidden`}>
+      <summary className="min-h-8 cursor-pointer bg-cielo px-5 py-3 font-semibold">{titulo}</summary>
+      <p className="px-5 pt-2 pb-4">{children}</p>
     </details>
   )
 }

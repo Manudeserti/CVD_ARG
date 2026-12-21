@@ -8,6 +8,7 @@ import Cobros from './pages/Cobros'
 import Detalle from './pages/Detalle'
 import Escanear from './pages/Escanear'
 import Arrepentimiento from './pages/Arrepentimiento'
+import Ayuda from './pages/Ayuda'
 import MiCuenta from './pages/MiCuenta'
 import Privacidad from './pages/Privacidad'
 import { Ingresar, Registro } from './pages/Cuenta'
@@ -61,6 +62,7 @@ createRoot(document.getElementById('root')!).render(
             </Route>
             <Route path="/privacidad" element={<Privacidad />} />
             <Route path="/arrepentimiento" element={<Arrepentimiento />} />
+            <Route path="/ayuda" element={<Ayuda />} />
             <Route path="/cuenta" element={<Privada motivo="Para ver tu cuenta tenés que ingresar."><MiCuenta /></Privada>} />
             <Route path="/admin/reclamos" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Reclamos /></Privada>} />
             <Route path="/admin/solicitudes" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Solicitudes /></Privada>} />

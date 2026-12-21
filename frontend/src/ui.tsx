@@ -38,6 +38,7 @@ export function PiePagina({ className = '' }: { className?: string }) {
   return (
     <footer className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm ${className}`}>
       <Link to="/arrepentimiento" className="flex min-h-11 items-center rounded-full border-2 border-tinta bg-white px-4 font-bold">Botón de arrepentimiento</Link>
+      <Link to="/ayuda" className="flex min-h-11 items-center underline">Ayuda</Link>
       <Link to="/privacidad" className="flex min-h-11 items-center underline">Política de privacidad</Link>
     </footer>
   )

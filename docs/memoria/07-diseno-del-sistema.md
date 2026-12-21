@@ -19,8 +19,6 @@ Sigue la notación de Larman (2003, cap. 38), que muestra en un solo diagrama lo
 
 Nodos y componentes van subrayados porque son instancias concretas.
 
-La estructura interna del backend (routers, schemas y servicios técnicos) no se repite acá: está en el diagrama de paquetes de la sección siguiente.
-
 | Dependencia | Para qué |
 |---|---|
 | `:Frontend` → HTTPS de `:FrontendCompilado` | El navegador descarga la aplicación |
@@ -37,14 +35,7 @@ La estructura interna del backend (routers, schemas y servicios técnicos) no se
 
 ### Arquitectura lógica en capas
 
-La arquitectura lógica sigue el patrón Capas (Larman, 2003, cap. 30) y se muestra con un diagrama de paquetes UML:
-- Cada capa es un paquete.
-- Las dependencias van en línea punteada, siempre hacia la capa de abajo o dentro de la misma capa.
-- Como recomienda el libro, el diagrama muestra solo los elementos que ayudan a entender la estructura.
-
-![Diagrama de paquetes de la arquitectura lógica](diagramas/paquetes.svg)
-
-**Figura 7.2.** Diagrama de paquetes de la arquitectura lógica. Fuente: elaboración propia.
+La arquitectura lógica sigue el patrón Capas (Larman, 2003, cap. 30), con las dependencias siempre hacia la capa de abajo o dentro de la misma capa.
 
 No hay una capa de Aplicación separada. Los routers cumplen a la vez el rol de controlador, porque reciben los pedidos de la presentación, y el de reglas del dominio. Es la misma decisión que toma Larman en su caso de estudio, donde el controlador vive en la capa del Dominio mientras el sistema es chico (2003, fig. 30.2). La presentación depende del dominio solo a través de `api`, que hace los pedidos HTTP a la API REST.
 
@@ -57,7 +48,7 @@ No hay una capa de Aplicación separada. Los routers cumplen a la vez el rol de 
 | Servicios Técnicos | `backend/utils` | Seguridad (JWT, bcrypt, roles), cuentas vinculadas e integraciones externas (Mercado Pago, Georef y Supabase Storage) |
 | Servicios Técnicos | `backend/database` | Conexión, esquema SQL y migraciones |
 
-`backend/main.py` crea la aplicación, configura CORS y registra los routers. No figura en el diagrama porque solo arma las piezas.
+`backend/main.py` crea la aplicación, configura CORS y registra los routers.
 
 ### Diagrama de clases de diseño
 
@@ -68,7 +59,7 @@ No se incluye un diagrama de clases de diseño (Larman, 2003, cap. 19). Ese diag
 - El frontend está hecho con componentes funcionales de React.
 - Las únicas clases propias son los schemas de Pydantic, que solo tienen campos con tipo y repiten lo que ya muestra el modelo de datos del capítulo 02.
 
-Dibujar clases con métodos que no existen en el código haría que el diseño y la implementación no coincidieran. Por eso la estructura del software se muestra con el diagrama de paquetes de esta sección y su comportamiento con los diagramas de secuencia del capítulo 03.
+Dibujar clases con métodos que no existen en el código haría que el diseño y la implementación no coincidieran. Por eso la estructura del software se muestra con la tabla de capas de esta sección y su comportamiento con los diagramas de secuencia del capítulo 03.
 
 ## Modelo de dominio
 
@@ -76,7 +67,7 @@ El modelo del dominio muestra las clases conceptuales del problema: cosas del mu
 
 ![Modelo del dominio](diagramas/modelo-del-dominio.svg)
 
-**Figura 7.3.** Modelo del dominio. Fuente: elaboración propia.
+**Figura 7.2.** Modelo del dominio. Fuente: elaboración propia.
 
 Las clases conceptuales salieron de los casos de uso del capítulo 06 y de la lista de categorías de Larman: lugares (Provincia, Localidad, Institución), transacciones (Operación, Pago), sistemas externos (MercadoPago) y registros (SolicitudDeColegio, Reclamo, CuentaDeMercadoPago).
 
@@ -98,7 +89,7 @@ El diagrama de estados de la operación está en el capítulo 02, y los de secue
 
 ![Diagrama de estados de una publicación](diagramas/estados-publicacion.svg)
 
-**Figura 7.4.** Diagrama de estados de una publicación. Fuente: elaboración propia.
+**Figura 7.3.** Diagrama de estados de una publicación. Fuente: elaboración propia.
 
 Sigue la misma notación que el de la operación: evento, `[condición de guarda]` y `/ acción`. Los estados llevan el nombre del valor de `estado` en la base.
 

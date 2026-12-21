@@ -20,9 +20,9 @@ El diagrama se genera con `python docs/gestion/edt.py` (las horas reales se leen
 | **2** | **Arquitectura, datos y UI/UX** (prev. 30 h) | | En revisión |
 | 2.1 | Elección del stack y de la plataforma de despliegue | Decisiones [001](../decisiones/001-stack-frontend.md) y [003](../decisiones/003-backend-en-vercel.md) | Terminado |
 | 2.2 | Modelo del dominio y modelo de datos | [Cap. 02](../memoria/02-modelo-de-datos.md), `modelo-del-dominio.svg`, `modelo-de-datos.svg` | En revisión |
-| 2.3 | Arquitectura en capas y despliegue | [Cap. 07](../memoria/07-diseno-del-sistema.md), `paquetes.svg`, `despliegue.svg` | En revisión |
+| 2.3 | Arquitectura en capas y despliegue | [Cap. 07](../memoria/07-diseno-del-sistema.md), `despliegue.svg` | En revisión |
 | 2.4 | Diagramas de secuencia y de estados | `secuencia-pagar.svg`, `secuencia-cancelar.svg`, `estados-operacion.svg`, `estados-publicacion.svg` | En revisión |
-| 2.5 | Bocetos de interfaz y mapa de navegación | [Cap. 05](../memoria/05-diseno-de-interfaz.md), `navegacion.svg` | En revisión |
+| 2.5 | Bocetos de interfaz y mapa de navegación | [Cap. 05](../memoria/05-diseno-de-interfaz.md) | En revisión |
 | **3** | **Backend y API** (prev. 40 h) | | Terminado |
 | 3.1 | Estructura base (FastAPI y Supabase) | `backend/` | Terminado |
 | 3.2 | Registro y login con JWT | Contraseñas con bcrypt, bloqueo temporal del login | Terminado |

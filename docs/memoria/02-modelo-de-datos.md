@@ -106,7 +106,7 @@ Larman (2003, cap. 29) aclara que no hace falta dibujar todos los eventos posibl
 | `pendiente_colegio` | Espera que se resuelva el alta de su colegio | No |
 | `borrador` | El alta del colegio se rechazó y el dueño tiene que elegir otro | No |
 
-El diagrama de estados de la publicación está en el capítulo 07 (figura 7.4).
+El diagrama de estados de la publicación está en el capítulo 07 (figura 7.3).
 
 ## Concurrencia
 

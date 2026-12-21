@@ -118,7 +118,7 @@ La última ejecución fue el 03/12/2026, con las reglas de la decisión 005: pas
 | RF-01 | CU-01, CU-02 | Autenticación JWT | `usuario_router`, `security.py`, `Cuenta.tsx`, `Bienvenida.tsx` | CP-01, CP-02, CP-03, CP-37 |
 | RF-02 | CU-04 | Publicación con discriminador de tipo (figura 2.1) | `publicacion_router`, `fotos.py`, `Publicar.tsx` | CP-03, CP-04, CP-05, CP-06 |
 | RF-03 | CU-03 | Catálogo paginado | `publicacion_router`, `Catalogo.tsx`, `ubicacion.tsx` | CP-07, CP-08 |
-| RF-04 | CU-06 | Estados de la publicación (figura 7.4) | `publicacion_router`, `MisPublicaciones.tsx` | CP-09 |
+| RF-04 | CU-06 | Estados de la publicación (figura 7.3) | `publicacion_router`, `MisPublicaciones.tsx` | CP-09 |
 | RF-05 | CU-07 | Reserva con bloqueo de fila | `transaccion_router`, `Detalle.tsx` | CP-10, CP-11, CP-25 |
 | RF-06 | CU-08 | Gateway de pagos y webhook (figura 3.2) | `pagos.py`, `pago_router`, `Transaccion.tsx` | CP-12, CP-14, CP-15, CP-50 |
 | RF-07 | CU-10, CU-11 | Máquina de estados y código de entrega (figura 2.2) | `transaccion_router`, `Transaccion.tsx`, `Escanear.tsx` | CP-17, CP-18, CP-19, CP-25, CP-40, CP-59 |
@@ -127,13 +127,13 @@ La última ejecución fue el 03/12/2026, con las reglas de la decisión 005: pas
 | RF-10 | CU-14 | Tarea programada (figura 2.2) | `transaccion_router`, `vercel.json` | CP-24, CP-58 |
 | RF-11 | CU-13 | Historial con datos del artículo | `transaccion_router`, `Transacciones.tsx` | CP-27 |
 | RF-12 | CU-15 | Rol de administrador | `institucion_router` | CP-28 |
-| RF-13 | CU-05, CU-16 | Solicitudes y estados de espera (figura 7.4) | `institucion_router`, `publicacion_router`, `Solicitudes.tsx` | CP-29 |
+| RF-13 | CU-05, CU-16 | Solicitudes y estados de espera (figura 7.3) | `institucion_router`, `publicacion_router`, `Solicitudes.tsx` | CP-29 |
 | RF-14 | CU-17 | OAuth y credencial cifrada (figura 3.1) | `cobro_router`, `cuentas.py`, `pagos.py`, `Cobros.tsx` | CP-38, CP-39, CP-41, CP-51 |
 | RF-15 | CU-18 | Código de cobro y webhook (figura 3.3) | `transaccion_router`, `pago_router`, `pagos.py`, `Transaccion.tsx` | CP-19, CP-42, CP-43, CP-44, CP-51, CP-52 |
 | RF-16 | CU-19 | Plazo guardado en la operación (figura 2.1) | `transaccion_router`, `Transaccion.tsx` | CP-46 |
 | RF-17 | CU-20, CU-25 | Estado `no_vino` (figura 2.2) | `transaccion_router`, `Transaccion.tsx` | CP-47 |
 | RF-18 | CU-21 a CU-25 | Estado `en_reclamo` y tabla de reclamos (figuras 2.1 y 2.2) | `transaccion_router`, `reclamo_router`, `Transaccion.tsx`, `Reclamos.tsx` | CP-21, CP-47, CP-48, CP-49, CP-56, CP-57 |
-| RF-19 | CU-06 | Estado `pausada` (figura 7.4) | `publicacion_router`, `MisPublicaciones.tsx` | CP-48 |
+| RF-19 | CU-06 | Estado `pausada` (figura 7.3) | `publicacion_router`, `MisPublicaciones.tsx` | CP-48 |
 | RF-20 | CU-03 | Cuenta de operaciones y reclamos (figura 2.1) | `publicacion_router`, `Detalle.tsx` | CP-60 |
 
 ## Pendientes antes del cierre

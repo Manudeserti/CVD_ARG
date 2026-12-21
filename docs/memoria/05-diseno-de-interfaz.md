@@ -14,25 +14,6 @@ El estilo surgió de comparar cuatro direcciones visuales: fondo de hoja cuadric
 
 ## Mapa de navegación
 
-La navegación se modela con un diagrama de estados, como propone Larman (2003, cap. 29) para las ventanas de una aplicación:
-- Cada pantalla es un estado.
-- Cada acción del usuario es una transición, con su condición de guarda entre corchetes cuando la tiene.
-
-![Diagrama de estados de la navegación](diagramas/navegacion.svg)
-
-**Figura 5.1.** Diagrama de estados de la navegación. Fuente: elaboración propia.
-
-- **Superestado `Bienvenida`:** contiene el `Buscador` y la `Cuenta`, que también es un superestado, con una pestaña por subestado. Siguen la notación de estados anidados de Larman (2003, fig. 29.5):
-  - El pseudo-estado inicial de cada superestado marca el subestado con el que empieza.
-  - `volverAlInicio` sale del borde de `Cuenta`, así que vale desde las dos pestañas.
-  - La transición hacia el catálogo tiene dos eventos, `ingresar, crearCuenta`, uno por pestaña.
-- **Superestado `ConMenu`:** agrupa las pantallas que muestran el menú. Las cuatro opciones del menú (`irACatálogo`, `irAPublicar`, `irAMisArtículos` e `irAOperaciones`) salen del borde del superestado, así que valen desde cualquiera de esas pantallas.
-- **`pedirIngreso [sin sesión]`:** ocurre al tocar "Ingresar" o al intentar algo que requiere cuenta, como publicar, reservar o ver las operaciones.
-- **`ingresar` y `crearCuenta` desde `Ingresar` o `Registro`** llegan al borde de `ConMenu`: como dice la nota, la aplicación vuelve a la pantalla en la que estaba el usuario. Desde la bienvenida, en cambio, se sigue al catálogo.
-- **Las dos guardas del estado inicial** eligen la primera pantalla: la bienvenida solo aparece en la primera visita.
-- **`MercadoPago` y `Escanear`** quedan fuera del menú: el primero es el sitio externo, al que se va a pagar la comisión o a autorizar la cuenta, y el segundo ocupa toda la pantalla con la cámara.
-- **`Cobros`** es donde el vendedor vincula su cuenta. Se llega desde sus artículos, o desde la publicación de una venta si todavía no la vinculó. Es opcional.
-
 | Ruta | Función | Requerimientos | Sesión |
 |---|---|---|---|
 | `/bienvenida` | Presentación, ubicación y cuenta (`?cuenta=ingresar` o `?cuenta=crear`), solo la primera vez | RF-01 | No |

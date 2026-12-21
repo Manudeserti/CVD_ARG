@@ -98,3 +98,4 @@ fecha,actividad,horas,descripcion,fuente
 2026-12-19,2 Arquitectura y modelo de datos,1.0,Modelo de datos en notación entidad-relación de Chen,estimado del autor
 2026-12-19,3 Backend y API,5.0,"Política de privacidad y consentimiento al registrarse; Mi cuenta (datos, contraseña y baja con anonimización); botón de arrepentimiento; migración en Supabase y verificación en el sistema publicado",estimado del autor
 2026-12-20,7 Testing y despliegue,2.0,"Prueba de devolución real de la comisión desde el sistema publicado (OE-5): credenciales de producción, diagnóstico del aviso rechazado por la clave del webhook, arrepentimiento y verificación en la base; arreglo del precio que cambiaba con la rueda del mouse",estimado del autor
+2026-12-21,7 Testing y despliegue,2.0,Recorrido automático completo en local y capturas de Mi cuenta y del botón de arrepentimiento para el manual de usuario,estimado del autor

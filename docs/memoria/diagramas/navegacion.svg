@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 790" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
 <defs><marker id="f" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.2"/></marker></defs>
-<rect width="1330" height="670" fill="#fff"/>
+<rect width="1330" height="790" fill="#fff"/>
 <circle cx="30" cy="60" r="7" fill="#111"/>
 <path d="M30 67V99" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="36" y="88" font-size="11" text-anchor="start">[primera visita]</text>
@@ -54,7 +54,7 @@
 <path d="M130 599V511" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="136" y="585" font-size="11" text-anchor="start">irAIngresar</text>
 <g transform="translate(120,0)">
-<rect x="280" y="30" width="600" height="540" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>
+<rect x="280" y="30" width="600" height="710" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>
 <text x="292" y="50" font-weight="700">ConMenu</text>
 <rect x="380" y="70" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <text x="450.0" y="94.0" text-anchor="middle">Catálogo</text>
@@ -108,8 +108,30 @@
 <text x="676" y="545" font-size="11" text-anchor="start">escanear [vendedor]</text>
 <path d="M960 560V525H720V501" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
 <text x="840" y="519" font-size="11" text-anchor="middle">volver</text>
-<path d="M1060 600V635H450V501" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
-<text x="755" y="629" font-size="11" text-anchor="middle">verOperaciones</text>
+<path d="M1060 600V615H450V501" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="755" y="609" font-size="11" text-anchor="middle">verOperaciones</text>
+<rect x="300" y="650" width="120" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="360.0" y="674.0" text-anchor="middle">MiCuenta</text>
+<rect x="440" y="650" width="120" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="500.0" y="674.0" text-anchor="middle">Privacidad</text>
+<rect x="580" y="650" width="140" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="650.0" y="674.0" text-anchor="middle">Arrepentimiento</text>
+<rect x="740" y="650" width="120" height="40" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="800.0" y="674.0" text-anchor="middle">Ayuda</text>
+<path d="M360 740V691" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="366" y="722" font-size="11" text-anchor="start">irAMiCuenta</text>
+<text x="366" y="734" font-size="11" text-anchor="start">[con sesión]</text>
+<path d="M500 740V691" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="506" y="728" font-size="11" text-anchor="start">irAPrivacidad</text>
+<path d="M650 740V691" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="656" y="728" font-size="11" text-anchor="start">irAArrepentimiento</text>
+<path d="M800 740V691" fill="none" stroke="#111" stroke-width="1.1" marker-end="url(#f)"/>
+<text x="806" y="728" font-size="11" text-anchor="start">irAAyuda</text>
+<path d="M900 655H1150L1160 665V715H900Z" fill="#fff" stroke="#111"/><path d="M1150 655V665H1160" fill="none" stroke="#111"/>
+<text x="910" y="673" font-size="11">el pie también está en la</text>
+<text x="910" y="687" font-size="11">Bienvenida y en las pantallas</text>
+<text x="910" y="701" font-size="11">del administrador</text>
+<path d="M900 685H861" fill="none" stroke="#111" stroke-dasharray="3 3"/>
 <rect x="920" y="30" width="270" height="280" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>
 <text x="932" y="50" font-weight="700">ConMenuAdmin</text>
 <rect x="1040" y="80" width="130" height="35" rx="14" fill="#fff" stroke="#111" stroke-width="1.2"/>

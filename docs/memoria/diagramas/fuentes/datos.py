@@ -1,4 +1,6 @@
-"""Modelo de datos con el perfil UML de modelado de datos (Larman, cap. 34, fig. 34.2). Columnas y tipos de schema.sql."""
+"""Modelo de datos en notación entidad-relación de Chen: entidades, atributos (clave subrayada) y relaciones
+con su cardinalidad. Una entidad por tabla de schema.sql; las claves ajenas se muestran como relaciones."""
+import math
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -6,77 +8,121 @@ from xml.sax.saxutils import escape
 # Por defecto escribe en docs/memoria/diagramas; se puede pasar otra carpeta como argumento
 DESTINO = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parent.parent)
 
-s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">',
-     '<rect width="1100" height="900" fill="#fff"/>']
+ANCHO, ALTO = 1960, 1360
+lineas, formas = [], []  # las líneas van debajo: las formas, con relleno, tapan su tramo interior
+EW, EH = 190, 46  # tamaño de una entidad
+ent = {}
 
 
-def tabla(x, y, w, nombre, columnas):
-    h = 40 + 8 + 16 * len(columnas)
-    s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke="#111" stroke-width="1.2"/>')
-    s.append(f'<path d="M{x} {y+40}H{x+w}" stroke="#111"/>')
-    s.append(f'<text x="{x+w/2}" y="{y+16}" text-anchor="middle" font-size="11">«Table»</text>')
-    s.append(f'<text x="{x+w/2}" y="{y+32}" text-anchor="middle" font-weight="700">{escape(nombre)}</text>')
-    for i, c in enumerate(columnas):
-        s.append(f'<text x="{x+8}" y="{y+60+16*i}" font-size="11.5">{escape(c)}</text>')
-    return y + h
+def entidad(clave, nombre, x, y, debil=False):
+    ent[clave] = (x, y)
+    formas.append(f'<rect x="{x-EW/2}" y="{y-EH/2}" width="{EW}" height="{EH}" fill="#dae8fc" stroke="#111" stroke-width="1.3"/>')
+    if debil:  # entidad débil: rectángulo doble
+        formas.append(f'<rect x="{x-EW/2+4}" y="{y-EH/2+4}" width="{EW-8}" height="{EH-8}" fill="none" stroke="#111"/>')
+    formas.append(f'<text x="{x}" y="{y+5}" text-anchor="middle" font-weight="700" font-size="14">{escape(nombre)}</text>')
 
 
-def asociacion(d, textos):
-    s.append(f'<path d="{d}" fill="none" stroke="#111" stroke-width="1.1"/>')
-    for x, y, t, *it in textos:
-        estilo = ' font-style="italic"' if it else ''
-        s.append(f'<text x="{x}" y="{y}"{estilo}>{escape(t)}</text>')
+def atributos(clave, nombres, desde, hasta, rx, ry):
+    """Atributos sobre un arco alrededor de la entidad, entre los ángulos desde y hasta (grados; 0 = derecha,
+    90 = abajo). Se ubican en orden, cada uno en el primer ángulo en que no toca a los anteriores, y el conjunto
+    se centra en el arco. Un nombre que empieza con '_' es clave (subrayado); con '*', multivaluado (elipse doble)."""
+    cx, cy = ent[clave]
+    caja = lambda a, n: (cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a)), radio(n))
+    choca = lambda p, q: abs(p[0] - q[0]) < p[2] + q[2] + 8 and abs(p[1] - q[1]) < 2 * 16 + 6
+    angulos, puestas, a = [], [], desde
+    for n in nombres:
+        while puestas and any(choca(caja(a, n), q) for q in puestas):
+            a += 0.5
+        angulos.append(a); puestas.append(caja(a, n))
+    sobra = hasta - angulos[-1]
+    assert sobra >= 0, f'{clave}: faltan {-sobra:.0f} grados'
+    for a, n in zip(angulos, nombres):
+        x, y, _ = caja(a + sobra / 2, n)
+        elipse(round(x), round(y), n, cx, cy)
 
 
-tabla(40, 40, 250, 'usuarios', [
-    '«PK» id : uuid', 'email : varchar(255)', 'nombre : varchar(100)', 'apellido : varchar(100)',
-    'password_hash : text', 'telefono : varchar(20)', 'rol : varchar(20)', 'fecha_registro : timestamptz',
-    'intentos_fallidos : integer', 'bloqueado_hasta : timestamptz'])
-tabla(420, 40, 260, 'publicaciones', [
-    '«PK» id : uuid', '«FK» vendedor_id : uuid', '«FK» institucion_id : integer', 'titulo : varchar(100)',
-    'descripcion : text', 'categoria : varchar(20)', 'talle : varchar(10)', 'tipo : varchar(10)',
-    'precio : numeric(10, 2)', 'estado : varchar(20)', 'aviso : text', 'imagenes_urls : text[]',
-    'fecha_publicacion : timestamptz'])
-tabla(830, 40, 230, 'instituciones', [
-    '«PK» id : serial', 'nombre : varchar(150)', 'ciudad : varchar(100)', 'provincia : varchar(100)',
-    'fecha_creacion : timestamptz'])
-tabla(420, 380, 260, 'transacciones_escrow', [
-    '«PK» id : uuid', '«FK» publicacion_id : uuid', '«FK» comprador_id : uuid', '«FK» vendedor_id : uuid',
-    'monto : numeric(10, 2)', 'comision_plataforma : numeric(10, 2)', 'id_pago_externo : text',
-    'estado_pago : varchar(20)', 'qr_token : uuid', 'fecha_creacion : timestamptz', 'fecha_cierre : timestamptz',
-    'vence_el : timestamptz', 'contacto_visto_en : timestamptz', 'extendida : boolean', 'orden_id : text', 'orden_qr : text', 'orden_vence : timestamptz'])
-tabla(830, 380, 230, 'solicitudes_institucion', [
-    '«PK» id : uuid', '«FK» publicacion_id : uuid', '«FK» solicitante_id : uuid', 'nombre : varchar(150)',
-    'ciudad : varchar(100)', 'provincia : varchar(100)', 'estado : varchar(20)', 'fecha_creacion : timestamptz'])
-
-tabla(40, 715, 250, 'cuentas_mp', [
-    '«PK» «FK» usuario_id : uuid', 'access_token : bytea', 'refresh_token : bytea', 'token_vence : timestamptz',
-    'caja_id : varchar(40)', 'fecha_vinculacion : timestamptz'])
-tabla(830, 655, 230, 'reclamos', [
-    '«PK» id : uuid', '«FK» transaccion_id : uuid', 'motivo : varchar(20)', 'detalle : text', 'foto : text', 'respuesta : text',
-    'devuelta : boolean', 'fecha_creacion : timestamptz', 'fecha_respuesta : timestamptz', 'fecha_resolucion : timestamptz'])
-
-# multiplicidad 1 = la clave ajena es obligatoria (NOT NULL); 0..1 = puede quedar vacía
-asociacion('M290 100H420', [(300, 94, '1'), (300, 114, 'vendedor', 1), (390, 94, '0..*')])
-asociacion('M680 100H830', [(686, 94, '0..*'), (802, 94, '0..1')])
-asociacion('M550 296V380', [(560, 312, '1'), (556, 376, '0..*')])
-asociacion('M120 248V440H420', [(130, 264, '1'), (126, 280, 'comprador', 1), (390, 434, '0..*')])
-asociacion('M220 248V500H420', [(230, 264, '1'), (226, 280, 'vendedor', 1), (390, 494, '0..*')])
-asociacion('M680 270H760V420H830', [(690, 262, '1'), (802, 414, '0..1')])
-asociacion('M60 248V708H780V585H940V556', [(70, 264, '1'), (0, 296, 'solicitante', 1), (946, 572, '0..*')])
-asociacion('M90 248V715', [(96, 264, '1'), (96, 703, '0..1')])
-asociacion('M680 630H740V760H830', [(700, 624, '1'), (802, 754, '0..1')])
-
-# rombo relleno del lado de la tabla referenciada: la clave ajena es obligatoria y no puede existir
-# una fila sin la fila relacionada (Larman, fig. 34.2)
-def rombo(x, y, vertical):
-    d = f'M{x} {y}L{x+5} {y+8}L{x} {y+16}L{x-5} {y+8}Z' if vertical else f'M{x} {y}L{x+8} {y-5}L{x+16} {y}L{x+8} {y+5}Z'
-    s.append(f'<path d="{d}" fill="#111" stroke="#111"/>')
+def radio(n):
+    return len(n.lstrip('_*')) * 3.6 + 16
 
 
-for x, y, v in [(290, 100, False), (680, 270, False), (550, 296, True), (120, 248, True), (220, 248, True), (60, 248, True), (90, 248, True), (680, 630, False)]:
-    rombo(x, y, v)
+def elipse(x, y, n, cx, cy):
+    clave, multi = n.startswith('_'), n.startswith('*')
+    texto = n.lstrip('_*')
+    rx, ry = radio(n), 16
+    lineas.append(f'<path d="M{cx} {cy}L{x} {y}" stroke="#555" stroke-width="1"/>')
+    formas.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#d5e8d4" stroke="#555"/>')
+    if multi:  # atributo multivaluado: elipse doble
+        formas.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx-4}" ry="{ry-4}" fill="none" stroke="#555"/>')
+    sub = ' text-decoration="underline"' if clave else ''
+    formas.append(f'<text x="{x}" y="{y+4}" text-anchor="middle" font-size="12"{sub}>{escape(texto)}</text>')
 
-s.append('</svg>')
+
+def borde(cx, cy, px, py):
+    """Punto donde el segmento del centro de la entidad hacia (px, py) sale del rectángulo."""
+    dx, dy = px - cx, py - cy
+    t = min(EW / 2 / abs(dx) if dx else 1e9, EH / 2 / abs(dy) if dy else 1e9)
+    return cx + dx * t, cy + dy * t, math.hypot(dx, dy)
+
+
+def relacion(nombre, a, card_a, x, y, b, card_b, identificadora=False, por_a=(), por_b=()):
+    """Rombo en (x, y) unido a las entidades a y b; por_a/por_b son quiebres opcionales del recorrido."""
+    w, h = max(118, len(nombre) * 9 + 50), 58
+    for clave, card, quiebres in ((a, card_a, por_a), (b, card_b, por_b)):
+        cx, cy = ent[clave]
+        puntos = [(cx, cy), *quiebres, (x, y)]
+        lineas.append('<path d="M' + 'L'.join(f'{px} {py}' for px, py in puntos) + '" fill="none" stroke="#111" stroke-width="1.6"/>')
+        px, py = puntos[1]
+        bx, by, largo = borde(cx, cy, px, py)
+        ux, uy = (px - cx) / largo, (py - cy) / largo
+        lx, ly = bx + ux * 18 - uy * 13, by + uy * 18 + ux * 13
+        formas.append(f'<text x="{lx}" y="{ly+5}" text-anchor="middle" font-weight="700" font-size="13">{card}</text>')
+    rombo = lambda m: f'M{x} {y-h/2+m}L{x+w/2-m*1.8} {y}L{x} {y+h/2-m}L{x-w/2+m*1.8} {y}Z'
+    formas.append(f'<path d="{rombo(0)}" fill="#f8cecc" stroke="#b85450" stroke-width="1.3"/>')
+    if identificadora:  # relación identificadora de la entidad débil: rombo doble
+        formas.append(f'<path d="{rombo(5)}" fill="none" stroke="#b85450"/>')
+    formas.append(f'<text x="{x}" y="{y+5}" text-anchor="middle" font-weight="700" font-size="13">{escape(nombre)}</text>')
+
+
+# ---- Entidades: una por tabla ----
+entidad('S', 'solicitudes_institucion', 470, 250)
+entidad('P', 'publicaciones', 1110, 250)
+entidad('I', 'instituciones', 1640, 250)
+entidad('U', 'usuarios', 470, 640)
+entidad('T', 'transacciones_escrow', 1110, 840)
+entidad('C', 'cuentas_mp', 300, 1090, debil=True)
+entidad('A', 'acciones_admin', 720, 1090)
+entidad('R', 'reclamos', 1110, 1200)
+entidad('D', 'pedidos_arrepentimiento', 1700, 1080)  # sin claves ajenas: lo pide un visitante con su correo
+
+# ---- Atributos: las columnas que no son claves ajenas ----
+atributos('S', ['_id', 'nombre', 'ciudad', 'provincia', 'estado', 'fecha_creacion'], 195, 345, 230, 150)
+atributos('P', ['*imagenes_urls', 'descripcion', '_id', 'titulo', 'categoria', 'talle', 'tipo', 'precio', 'estado',
+                'aviso', 'fecha_publicacion'], 190, 350, 330, 205)
+atributos('I', ['_id', 'nombre', 'ciudad', 'provincia', 'fecha_creacion'], -70, 70, 210, 150)
+atributos('U', ['bloqueado_hasta', 'intentos_fallidos', 'fecha_registro', 'rol', 'telefono', 'password_hash', 'apellido',
+                'nombre', 'email', '_id', 'acepto_privacidad_en', 'borrado_en'], 130, 262, 290, 270)  # de abajo hacia arriba
+atributos('T', ['_id', 'monto', 'comision_plataforma', 'id_pago_externo', 'estado_pago', 'qr_token', 'fecha_creacion',
+                'fecha_cierre', 'vence_el', 'extendida', 'contacto_visto_en', 'orden_id', 'orden_qr', 'orden_vence'],
+          -62, 68, 330, 290)
+atributos('C', ['access_token', 'refresh_token', 'token_vence', 'caja_id', 'fecha_vinculacion'], 15, 175, 200, 100)
+atributos('A', ['_id', 'accion', 'detalle', 'fecha'], 35, 145, 150, 90)
+atributos('D', ['_id', 'codigo', 'email', 'detalle', 'fecha', 'atendido_en', 'respuesta'], 0, 360, 220, 120)
+atributos('R', ['_id', 'motivo', 'detalle', 'foto', 'respuesta', 'devuelta', 'fecha_creacion', 'fecha_respuesta',
+                'fecha_resolucion'], -40, 165, 300, 110)
+
+# ---- Relaciones: una por clave ajena ----
+relacion('pide', 'S', '1', 790, 250, 'P', '1')
+relacion('pertenece', 'P', 'N', 1390, 250, 'I', '1')
+relacion('solicita', 'U', '1', 470, 445, 'S', 'N')
+relacion('publica', 'U', '1', 780, 565, 'P', 'N')
+relacion('tiene', 'P', '1', 1110, 540, 'T', 'N')
+relacion('vende', 'U', '1', 820, 700, 'T', 'N')
+relacion('compra', 'U', '1', 820, 900, 'T', 'N')
+relacion('vincula', 'U', '1', 360, 880, 'C', '1', identificadora=True)
+relacion('registra', 'U', '1', 620, 910, 'A', 'N')
+relacion('genera', 'T', '1', 1110, 1020, 'R', '1')
+
+s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}" font-family="Arial, Helvetica, sans-serif" fill="#111">',
+     f'<rect width="{ANCHO}" height="{ALTO}" fill="#fff"/>', *lineas, *formas, '</svg>']
 open(f'{DESTINO}/modelo-de-datos.svg', 'w', encoding='utf-8').write('\n'.join(s))
 print('ok')

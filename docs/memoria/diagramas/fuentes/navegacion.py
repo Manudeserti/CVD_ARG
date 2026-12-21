@@ -10,9 +10,9 @@ DESTINO = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().par
 # se dibujan con sus coordenadas de siempre, corridas DX hacia la derecha
 DX = 120
 
-s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 670" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">',
+s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 790" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">',
      '<defs><marker id="f" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.2"/></marker></defs>',
-     '<rect width="1330" height="670" fill="#fff"/>']
+     '<rect width="1330" height="790" fill="#fff"/>']
 
 
 def estado(x0, y0, x1, y1, nombre):
@@ -78,7 +78,7 @@ t('M130 599V511', (136, 585, 'irAIngresar'))
 # --- ConMenu y lo que queda a su derecha, con las coordenadas de siempre ---
 s.append(f'<g transform="translate({DX},0)">')
 # superestado: pantallas con el menú; sus subestados heredan las transiciones del menú (fig. 29.5)
-s.append('<rect x="280" y="30" width="600" height="540" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>')
+s.append('<rect x="280" y="30" width="600" height="710" rx="18" fill="none" stroke="#111" stroke-width="1.2"/>')
 s.append('<text x="292" y="50" font-weight="700">ConMenu</text>')
 
 estado(380, 70, 520, 110, 'Catálogo')
@@ -113,7 +113,21 @@ t('M760 462H929', (822, 456, 'pagarComisión', 'middle'))
 t('M930 478H761', (845, 494, 'volver', 'middle'))
 t('M670 500V585H929', (676, 545, 'escanear [vendedor]'))
 t('M960 560V525H720V501', (840, 519, 'volver', 'middle'))
-t('M1060 600V635H450V501', (755, 629, 'verOperaciones', 'middle'))
+t('M1060 600V615H450V501', (755, 609, 'verOperaciones', 'middle'))
+
+# cuenta y pie: Mi cuenta está en el menú; Privacidad, Arrepentimiento y Ayuda, en el pie de todas las pantallas
+estado(300, 650, 420, 690, 'MiCuenta')
+estado(440, 650, 560, 690, 'Privacidad')
+estado(580, 650, 720, 690, 'Arrepentimiento')
+estado(740, 650, 860, 690, 'Ayuda')
+t('M360 740V691', (366, 722, 'irAMiCuenta'), (366, 734, '[con sesión]'))
+t('M500 740V691', (506, 728, 'irAPrivacidad'))
+t('M650 740V691', (656, 728, 'irAArrepentimiento'))
+t('M800 740V691', (806, 728, 'irAAyuda'))
+s.append('<path d="M900 655H1150L1160 665V715H900Z" fill="#fff" stroke="#111"/><path d="M1150 655V665H1160" fill="none" stroke="#111"/>')
+for i, linea in enumerate(['el pie también está en la', 'Bienvenida y en las pantallas', 'del administrador']):
+    s.append(f'<text x="910" y="{673+i*14}" font-size="11">{linea}</text>')
+s.append('<path d="M900 685H861" fill="none" stroke="#111" stroke-dasharray="3 3"/>')
 
 # ConMenuAdmin: el administrador solo gestiona y tiene su propio menú. Con su sesión, cualquier
 # pantalla de ConMenu lo lleva a Solicitudes (SinAdmin en main.tsx)

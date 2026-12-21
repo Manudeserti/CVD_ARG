@@ -69,13 +69,13 @@ El modelo del dominio muestra las clases conceptuales del problema: cosas del mu
 
 **Figura 7.2.** Modelo del dominio. Fuente: elaboración propia.
 
-Las clases conceptuales salieron de los casos de uso del capítulo 06 y de la lista de categorías de Larman: lugares (Provincia, Localidad, Institución), transacciones (Operación, Pago), sistemas externos (MercadoPago) y registros (SolicitudDeColegio, Reclamo, CuentaDeMercadoPago).
+Las clases conceptuales salieron de los casos de uso del capítulo 06 y de la lista de categorías de Larman: lugares (Provincia, Localidad, Institución), transacciones (Operación, Pago), sistemas externos (MercadoPago) y registros (SolicitudDeColegio, Reclamo, CuentaDeMercadoPago, PedidoDeArrepentimiento, AcciónDeAdministrador).
 
 **Decisiones del modelo**
 
 - **Publicación es una generalización de Venta y Donación.** Las dos subclases se tratan distinto: la venta tiene precio, comisión y pagos, y se cancela a las 24 horas si no se paga la comisión o si no se ve el contacto; la donación no tiene precio y cada receptor puede tener 3 pendientes como máximo (RN-01, RN-12). Larman (2003, cap. 26) justifica una subclase cuando tiene atributos, asociaciones o reglas propias. Publicación figura en cursiva porque es abstracta: toda publicación es una venta o una donación. En la base, las dos se guardan en una sola tabla con un discriminador de tipo (capítulo 02). El modelo del dominio no es el modelo de datos.
 - **Provincia y Localidad son clases conceptuales, no atributos de Institución.** Una ciudad es un lugar real, no un texto. Además, el catálogo se filtra por ellas (CU-03).
-- **Foto es una clase conceptual aparte.** Una publicación tiene hasta 5 fotos, y un atributo con varios valores va en otra clase (Larman, 2003, cap. 27). La relación es una composición: esas fotos no existen sin su publicación. Un reclamo también puede mostrar una foto, pero esa es propia del reclamo.
+- **Foto es una clase conceptual aparte.** Una publicación tiene hasta 5 fotos, y un atributo con varios valores va en otra clase (Larman, 2003, cap. 27). Esas fotos no existen sin su publicación. Un reclamo también puede mostrar una foto, pero esa es propia del reclamo.
 - **El pago es una clase conceptual, con dos asociaciones a la operación.** La comisión y el precio son dos pagos distintos: se hacen en momentos distintos y los cobran personas distintas. Larman (2003, cap. 11) admite más de una asociación entre las mismas clases conceptuales. Los dos son 0..1 porque las donaciones no tienen ninguno, y el precio en efectivo no pasa por Mercado Pago. Los procesa Mercado Pago, que figura como sistema externo.
 - **El reclamo es una clase conceptual, no atributos de la operación.** Tiene datos propios, la mayoría de las operaciones no lo tiene y hay como máximo uno (RN-23). La reputación del vendedor no figura porque se deduce de sus operaciones y reclamos. No se modela quién lo resolvió, porque el sistema no lo registra.
 - **CuentaDeMercadoPago** representa la cuenta que el vendedor vinculó para cobrar (RN-17). Es opcional: quien cobra en efectivo no la necesita.

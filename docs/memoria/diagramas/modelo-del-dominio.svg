@@ -23,7 +23,7 @@
 <text x="873" y="184" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
 <path d="M320 90V220H190" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="255" y="238" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">atiende</text>
-<text x="328" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="284" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
 <text x="198" y="214" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
 <path d="M360 90V300H115V350" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="240" y="292" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">realiza</text>
@@ -75,7 +75,7 @@
 <text x="780" y="692" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">muestra</text>
 <text x="448" y="692" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
 <text x="1123" y="426" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
-<path d="M365 30V12H1210V220H1190" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M365 30V12H1235V220H1190" fill="none" stroke="#111" stroke-width="1.1"/>
 <text x="790" y="6" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">cobra con</text>
 <text x="373" y="26" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
 <text x="1196" y="214" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>

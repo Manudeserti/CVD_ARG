@@ -1,78 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1360" font-family="Arial, Helvetica, sans-serif" fill="#111">
 <rect width="1960" height="1360" fill="#fff"/>
-<path d="M470 250L273 173" stroke="#555" stroke-width="1"/>
-<path d="M470 250L313 140" stroke="#555" stroke-width="1"/>
-<path d="M470 250L378 112" stroke="#555" stroke-width="1"/>
-<path d="M470 250L482 100" stroke="#555" stroke-width="1"/>
-<path d="M470 250L574 116" stroke="#555" stroke-width="1"/>
-<path d="M470 250L667 173" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L795 189" stroke="#555" stroke-width="1"/>
+<path d="M470 250L277 168" stroke="#555" stroke-width="1"/>
+<path d="M470 250L332 130" stroke="#555" stroke-width="1"/>
+<path d="M470 250L416 104" stroke="#555" stroke-width="1"/>
+<path d="M470 250L512 103" stroke="#555" stroke-width="1"/>
+<path d="M470 250L607 129" stroke="#555" stroke-width="1"/>
+<path d="M470 250L663 168" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L794 190" stroke="#555" stroke-width="1"/>
 <path d="M1110 250L821 151" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L860 116" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L922 82" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1023 52" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1117 45" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1191 51" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1266 69" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1344 106" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1397 148" stroke="#555" stroke-width="1"/>
-<path d="M1110 250L1425 189" stroke="#555" stroke-width="1"/>
-<path d="M1640 250L1809 161" stroke="#555" stroke-width="1"/>
-<path d="M1640 250L1844 214" stroke="#555" stroke-width="1"/>
-<path d="M1640 250L1849 264" stroke="#555" stroke-width="1"/>
-<path d="M1640 250L1836 304" stroke="#555" stroke-width="1"/>
-<path d="M1640 250L1809 339" stroke="#555" stroke-width="1"/>
-<path d="M470 640L239 803" stroke="#555" stroke-width="1"/>
-<path d="M470 640L209 757" stroke="#555" stroke-width="1"/>
-<path d="M470 640L191 713" stroke="#555" stroke-width="1"/>
-<path d="M470 640L182 672" stroke="#555" stroke-width="1"/>
-<path d="M470 640L180 632" stroke="#555" stroke-width="1"/>
-<path d="M470 640L185 592" stroke="#555" stroke-width="1"/>
-<path d="M470 640L195 553" stroke="#555" stroke-width="1"/>
-<path d="M470 640L212 516" stroke="#555" stroke-width="1"/>
-<path d="M470 640L236 480" stroke="#555" stroke-width="1"/>
-<path d="M470 640L268 447" stroke="#555" stroke-width="1"/>
-<path d="M470 640L309 416" stroke="#555" stroke-width="1"/>
-<path d="M470 640L367 388" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1282 593" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1343 635" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1382 676" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1409 717" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1426 758" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1436 797" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1440 837" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1437 878" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1428 917" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1413 956" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1390 994" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1359 1030" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1315 1067" stroke="#555" stroke-width="1"/>
-<path d="M1110 840L1252 1102" stroke="#555" stroke-width="1"/>
-<path d="M300 1090L476 1138" stroke="#555" stroke-width="1"/>
-<path d="M300 1090L419 1170" stroke="#555" stroke-width="1"/>
-<path d="M300 1090L279 1189" stroke="#555" stroke-width="1"/>
-<path d="M300 1090L180 1170" stroke="#555" stroke-width="1"/>
-<path d="M300 1090L110 1122" stroke="#555" stroke-width="1"/>
-<path d="M720 1090L840 1144" stroke="#555" stroke-width="1"/>
-<path d="M720 1090L769 1175" stroke="#555" stroke-width="1"/>
-<path d="M720 1090L682 1177" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L867 112" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L938 75" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1033 51" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1124 45" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1198 52" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1275 72" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1353 112" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1399 151" stroke="#555" stroke-width="1"/>
+<path d="M1110 250L1426 190" stroke="#555" stroke-width="1"/>
+<path d="M1640 250L1820 173" stroke="#555" stroke-width="1"/>
+<path d="M1640 250L1843 211" stroke="#555" stroke-width="1"/>
+<path d="M1640 250L1850 250" stroke="#555" stroke-width="1"/>
+<path d="M1640 250L1843 289" stroke="#555" stroke-width="1"/>
+<path d="M1640 250L1820 327" stroke="#555" stroke-width="1"/>
+<path d="M470 640L240 814" stroke="#555" stroke-width="1"/>
+<path d="M470 640L210 775" stroke="#555" stroke-width="1"/>
+<path d="M470 640L190 737" stroke="#555" stroke-width="1"/>
+<path d="M470 640L177 698" stroke="#555" stroke-width="1"/>
+<path d="M470 640L171 659" stroke="#555" stroke-width="1"/>
+<path d="M470 640L171 619" stroke="#555" stroke-width="1"/>
+<path d="M470 640L178 579" stroke="#555" stroke-width="1"/>
+<path d="M470 640L191 541" stroke="#555" stroke-width="1"/>
+<path d="M470 640L212 503" stroke="#555" stroke-width="1"/>
+<path d="M470 640L242 465" stroke="#555" stroke-width="1"/>
+<path d="M470 640L287 426" stroke="#555" stroke-width="1"/>
+<path d="M470 640L365 387" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1280 591" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1337 630" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1377 670" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1404 708" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1423 748" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1434 787" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1440 827" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1438 868" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1431 908" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1417 946" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1396 985" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1365 1024" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1320 1064" stroke="#555" stroke-width="1"/>
+<path d="M1110 840L1249 1103" stroke="#555" stroke-width="1"/>
+<path d="M300 1090L473 1140" stroke="#555" stroke-width="1"/>
+<path d="M300 1090L394 1178" stroke="#555" stroke-width="1"/>
+<path d="M300 1090L267 1189" stroke="#555" stroke-width="1"/>
+<path d="M300 1090L161 1162" stroke="#555" stroke-width="1"/>
+<path d="M300 1090L111 1123" stroke="#555" stroke-width="1"/>
+<path d="M720 1090L841 1144" stroke="#555" stroke-width="1"/>
+<path d="M720 1090L771 1175" stroke="#555" stroke-width="1"/>
+<path d="M720 1090L684 1177" stroke="#555" stroke-width="1"/>
 <path d="M720 1090L600 1144" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1633 1194" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1570 1177" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1515 1145" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1481 1091" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1490 1044" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1541 997" stroke="#555" stroke-width="1"/>
-<path d="M1700 1080L1633 966" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L1360 1139" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L1405 1180" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1611 1190" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1540 1163" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1495 1124" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1480 1085" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1489 1047" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1523 1009" stroke="#555" stroke-width="1"/>
+<path d="M1700 1080L1611 970" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L1366 1143" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L1405 1181" stroke="#555" stroke-width="1"/>
 <path d="M1110 1200L1405 1219" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L1368 1256" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L1280 1291" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L1172 1308" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L1050 1308" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L911 1282" stroke="#555" stroke-width="1"/>
-<path d="M1110 1200L831 1240" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L1366 1257" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L1278 1291" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L1175 1307" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L1055 1308" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L909 1282" stroke="#555" stroke-width="1"/>
+<path d="M1110 1200L834 1243" stroke="#555" stroke-width="1"/>
 <path d="M470 250L790 250" fill="none" stroke="#111" stroke-width="1.6"/>
 <path d="M1110 250L790 250" fill="none" stroke="#111" stroke-width="1.6"/>
 <path d="M1110 250L1390 250" fill="none" stroke="#111" stroke-width="1.6"/>
@@ -112,153 +112,153 @@
 <text x="1110" y="1205" text-anchor="middle" font-weight="700" font-size="14">reclamos</text>
 <rect x="1605.0" y="1057.0" width="190" height="46" fill="#dae8fc" stroke="#111" stroke-width="1.3"/>
 <text x="1700" y="1085" text-anchor="middle" font-weight="700" font-size="14">pedidos_arrepentimiento</text>
-<ellipse cx="273" cy="173" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="273" y="177" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="313" cy="140" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="313" y="144" text-anchor="middle" font-size="12">nombre</text>
-<ellipse cx="378" cy="112" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="378" y="116" text-anchor="middle" font-size="12">ciudad</text>
-<ellipse cx="482" cy="100" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="482" y="104" text-anchor="middle" font-size="12">provincia</text>
-<ellipse cx="574" cy="116" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="574" y="120" text-anchor="middle" font-size="12">estado</text>
-<ellipse cx="667" cy="173" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="667" y="177" text-anchor="middle" font-size="12">fecha_creacion</text>
-<ellipse cx="795" cy="189" rx="62.800000000000004" ry="16" fill="#d5e8d4" stroke="#555"/>
-<ellipse cx="795" cy="189" rx="58.800000000000004" ry="12" fill="none" stroke="#555"/>
-<text x="795" y="193" text-anchor="middle" font-size="12">imagenes_urls</text>
+<ellipse cx="277" cy="168" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="277" y="172" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="332" cy="130" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="332" y="134" text-anchor="middle" font-size="12">nombre</text>
+<ellipse cx="416" cy="104" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="416" y="108" text-anchor="middle" font-size="12">ciudad</text>
+<ellipse cx="512" cy="103" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="512" y="107" text-anchor="middle" font-size="12">provincia</text>
+<ellipse cx="607" cy="129" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="607" y="133" text-anchor="middle" font-size="12">estado</text>
+<ellipse cx="663" cy="168" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="663" y="172" text-anchor="middle" font-size="12">fecha_creacion</text>
+<ellipse cx="794" cy="190" rx="62.800000000000004" ry="16" fill="#d5e8d4" stroke="#555"/>
+<ellipse cx="794" cy="190" rx="58.800000000000004" ry="12" fill="none" stroke="#555"/>
+<text x="794" y="194" text-anchor="middle" font-size="12">imagenes_urls</text>
 <ellipse cx="821" cy="151" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
 <text x="821" y="155" text-anchor="middle" font-size="12">descripcion</text>
-<ellipse cx="860" cy="116" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="860" y="120" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="922" cy="82" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="922" y="86" text-anchor="middle" font-size="12">titulo</text>
-<ellipse cx="1023" cy="52" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1023" y="56" text-anchor="middle" font-size="12">categoria</text>
-<ellipse cx="1117" cy="45" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1117" y="49" text-anchor="middle" font-size="12">talle</text>
-<ellipse cx="1191" cy="51" rx="30.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1191" y="55" text-anchor="middle" font-size="12">tipo</text>
-<ellipse cx="1266" cy="69" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1266" y="73" text-anchor="middle" font-size="12">precio</text>
-<ellipse cx="1344" cy="106" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1344" y="110" text-anchor="middle" font-size="12">estado</text>
-<ellipse cx="1397" cy="148" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1397" y="152" text-anchor="middle" font-size="12">aviso</text>
-<ellipse cx="1425" cy="189" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1425" y="193" text-anchor="middle" font-size="12">fecha_publicacion</text>
-<ellipse cx="1809" cy="161" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1809" y="165" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="1844" cy="214" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1844" y="218" text-anchor="middle" font-size="12">nombre</text>
-<ellipse cx="1849" cy="264" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1849" y="268" text-anchor="middle" font-size="12">ciudad</text>
-<ellipse cx="1836" cy="304" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1836" y="308" text-anchor="middle" font-size="12">provincia</text>
-<ellipse cx="1809" cy="339" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1809" y="343" text-anchor="middle" font-size="12">fecha_creacion</text>
-<ellipse cx="239" cy="803" rx="70.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="239" y="807" text-anchor="middle" font-size="12">bloqueado_hasta</text>
-<ellipse cx="209" cy="757" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="209" y="761" text-anchor="middle" font-size="12">intentos_fallidos</text>
-<ellipse cx="191" cy="713" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="191" y="717" text-anchor="middle" font-size="12">fecha_registro</text>
-<ellipse cx="182" cy="672" rx="26.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="182" y="676" text-anchor="middle" font-size="12">rol</text>
-<ellipse cx="180" cy="632" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="180" y="636" text-anchor="middle" font-size="12">telefono</text>
-<ellipse cx="185" cy="592" rx="62.800000000000004" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="185" y="596" text-anchor="middle" font-size="12">password_hash</text>
-<ellipse cx="195" cy="553" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="195" y="557" text-anchor="middle" font-size="12">apellido</text>
-<ellipse cx="212" cy="516" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="212" y="520" text-anchor="middle" font-size="12">nombre</text>
-<ellipse cx="236" cy="480" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="236" y="484" text-anchor="middle" font-size="12">email</text>
-<ellipse cx="268" cy="447" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="268" y="451" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="309" cy="416" rx="88.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="309" y="420" text-anchor="middle" font-size="12">acepto_privacidad_en</text>
-<ellipse cx="367" cy="388" rx="52.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="367" y="392" text-anchor="middle" font-size="12">borrado_en</text>
-<ellipse cx="1282" cy="593" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1282" y="597" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="1343" cy="635" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1343" y="639" text-anchor="middle" font-size="12">monto</text>
-<ellipse cx="1382" cy="676" rx="84.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1382" y="680" text-anchor="middle" font-size="12">comision_plataforma</text>
-<ellipse cx="1409" cy="717" rx="70.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1409" y="721" text-anchor="middle" font-size="12">id_pago_externo</text>
-<ellipse cx="1426" cy="758" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1426" y="762" text-anchor="middle" font-size="12">estado_pago</text>
-<ellipse cx="1436" cy="797" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1436" y="801" text-anchor="middle" font-size="12">qr_token</text>
-<ellipse cx="1440" cy="837" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1440" y="841" text-anchor="middle" font-size="12">fecha_creacion</text>
-<ellipse cx="1437" cy="878" rx="59.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1437" y="882" text-anchor="middle" font-size="12">fecha_cierre</text>
-<ellipse cx="1428" cy="917" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1428" y="921" text-anchor="middle" font-size="12">vence_el</text>
-<ellipse cx="1413" cy="956" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1413" y="960" text-anchor="middle" font-size="12">extendida</text>
-<ellipse cx="1390" cy="994" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1390" y="998" text-anchor="middle" font-size="12">contacto_visto_en</text>
-<ellipse cx="1359" cy="1030" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1359" y="1034" text-anchor="middle" font-size="12">orden_id</text>
-<ellipse cx="1315" cy="1067" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1315" y="1071" text-anchor="middle" font-size="12">orden_qr</text>
-<ellipse cx="1252" cy="1102" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1252" y="1106" text-anchor="middle" font-size="12">orden_vence</text>
-<ellipse cx="476" cy="1138" rx="59.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="476" y="1142" text-anchor="middle" font-size="12">access_token</text>
-<ellipse cx="419" cy="1170" rx="62.800000000000004" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="419" y="1174" text-anchor="middle" font-size="12">refresh_token</text>
-<ellipse cx="279" cy="1189" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="279" y="1193" text-anchor="middle" font-size="12">token_vence</text>
-<ellipse cx="180" cy="1170" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="180" y="1174" text-anchor="middle" font-size="12">caja_id</text>
-<ellipse cx="110" cy="1122" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="110" y="1126" text-anchor="middle" font-size="12">fecha_vinculacion</text>
-<ellipse cx="840" cy="1144" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="840" y="1148" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="769" cy="1175" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="769" y="1179" text-anchor="middle" font-size="12">accion</text>
-<ellipse cx="682" cy="1177" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="682" y="1181" text-anchor="middle" font-size="12">detalle</text>
+<ellipse cx="867" cy="112" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="867" y="116" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="938" cy="75" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="938" y="79" text-anchor="middle" font-size="12">titulo</text>
+<ellipse cx="1033" cy="51" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1033" y="55" text-anchor="middle" font-size="12">categoria</text>
+<ellipse cx="1124" cy="45" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1124" y="49" text-anchor="middle" font-size="12">talle</text>
+<ellipse cx="1198" cy="52" rx="30.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1198" y="56" text-anchor="middle" font-size="12">tipo</text>
+<ellipse cx="1275" cy="72" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1275" y="76" text-anchor="middle" font-size="12">precio</text>
+<ellipse cx="1353" cy="112" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1353" y="116" text-anchor="middle" font-size="12">estado</text>
+<ellipse cx="1399" cy="151" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1399" y="155" text-anchor="middle" font-size="12">aviso</text>
+<ellipse cx="1426" cy="190" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1426" y="194" text-anchor="middle" font-size="12">fecha_publicacion</text>
+<ellipse cx="1820" cy="173" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1820" y="177" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="1843" cy="211" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1843" y="215" text-anchor="middle" font-size="12">nombre</text>
+<ellipse cx="1850" cy="250" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1850" y="254" text-anchor="middle" font-size="12">ciudad</text>
+<ellipse cx="1843" cy="289" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1843" y="293" text-anchor="middle" font-size="12">provincia</text>
+<ellipse cx="1820" cy="327" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1820" y="331" text-anchor="middle" font-size="12">fecha_creacion</text>
+<ellipse cx="240" cy="814" rx="70.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="240" y="818" text-anchor="middle" font-size="12">bloqueado_hasta</text>
+<ellipse cx="210" cy="775" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="210" y="779" text-anchor="middle" font-size="12">intentos_fallidos</text>
+<ellipse cx="190" cy="737" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="190" y="741" text-anchor="middle" font-size="12">fecha_registro</text>
+<ellipse cx="177" cy="698" rx="26.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="177" y="702" text-anchor="middle" font-size="12">rol</text>
+<ellipse cx="171" cy="659" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="171" y="663" text-anchor="middle" font-size="12">telefono</text>
+<ellipse cx="171" cy="619" rx="62.800000000000004" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="171" y="623" text-anchor="middle" font-size="12">password_hash</text>
+<ellipse cx="178" cy="579" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="178" y="583" text-anchor="middle" font-size="12">apellido</text>
+<ellipse cx="191" cy="541" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="191" y="545" text-anchor="middle" font-size="12">nombre</text>
+<ellipse cx="212" cy="503" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="212" y="507" text-anchor="middle" font-size="12">email</text>
+<ellipse cx="242" cy="465" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="242" y="469" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="287" cy="426" rx="88.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="287" y="430" text-anchor="middle" font-size="12">acepto_privacidad_en</text>
+<ellipse cx="365" cy="387" rx="52.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="365" y="391" text-anchor="middle" font-size="12">borrado_en</text>
+<ellipse cx="1280" cy="591" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1280" y="595" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="1337" cy="630" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1337" y="634" text-anchor="middle" font-size="12">monto</text>
+<ellipse cx="1377" cy="670" rx="84.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1377" y="674" text-anchor="middle" font-size="12">comision_plataforma</text>
+<ellipse cx="1404" cy="708" rx="70.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1404" y="712" text-anchor="middle" font-size="12">id_pago_externo</text>
+<ellipse cx="1423" cy="748" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1423" y="752" text-anchor="middle" font-size="12">estado_pago</text>
+<ellipse cx="1434" cy="787" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1434" y="791" text-anchor="middle" font-size="12">qr_token</text>
+<ellipse cx="1440" cy="827" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1440" y="831" text-anchor="middle" font-size="12">fecha_creacion</text>
+<ellipse cx="1438" cy="868" rx="59.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1438" y="872" text-anchor="middle" font-size="12">fecha_cierre</text>
+<ellipse cx="1431" cy="908" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1431" y="912" text-anchor="middle" font-size="12">vence_el</text>
+<ellipse cx="1417" cy="946" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1417" y="950" text-anchor="middle" font-size="12">extendida</text>
+<ellipse cx="1396" cy="985" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1396" y="989" text-anchor="middle" font-size="12">contacto_visto_en</text>
+<ellipse cx="1365" cy="1024" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1365" y="1028" text-anchor="middle" font-size="12">orden_id</text>
+<ellipse cx="1320" cy="1064" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1320" y="1068" text-anchor="middle" font-size="12">orden_qr</text>
+<ellipse cx="1249" cy="1103" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1249" y="1107" text-anchor="middle" font-size="12">orden_vence</text>
+<ellipse cx="473" cy="1140" rx="59.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="473" y="1144" text-anchor="middle" font-size="12">access_token</text>
+<ellipse cx="394" cy="1178" rx="62.800000000000004" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="394" y="1182" text-anchor="middle" font-size="12">refresh_token</text>
+<ellipse cx="267" cy="1189" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="267" y="1193" text-anchor="middle" font-size="12">token_vence</text>
+<ellipse cx="161" cy="1162" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="161" y="1166" text-anchor="middle" font-size="12">caja_id</text>
+<ellipse cx="111" cy="1123" rx="77.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="111" y="1127" text-anchor="middle" font-size="12">fecha_vinculacion</text>
+<ellipse cx="841" cy="1144" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="841" y="1148" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="771" cy="1175" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="771" y="1179" text-anchor="middle" font-size="12">accion</text>
+<ellipse cx="684" cy="1177" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="684" y="1181" text-anchor="middle" font-size="12">detalle</text>
 <ellipse cx="600" cy="1144" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
 <text x="600" y="1148" text-anchor="middle" font-size="12">fecha</text>
-<ellipse cx="1633" cy="1194" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1633" y="1198" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="1570" cy="1177" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1570" y="1181" text-anchor="middle" font-size="12">codigo</text>
-<ellipse cx="1515" cy="1145" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1515" y="1149" text-anchor="middle" font-size="12">email</text>
-<ellipse cx="1481" cy="1091" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1481" y="1095" text-anchor="middle" font-size="12">detalle</text>
-<ellipse cx="1490" cy="1044" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1490" y="1048" text-anchor="middle" font-size="12">fecha</text>
-<ellipse cx="1541" cy="997" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1541" y="1001" text-anchor="middle" font-size="12">atendido_en</text>
-<ellipse cx="1633" cy="966" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1633" y="970" text-anchor="middle" font-size="12">respuesta</text>
-<ellipse cx="1360" cy="1139" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1360" y="1143" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
-<ellipse cx="1405" cy="1180" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1405" y="1184" text-anchor="middle" font-size="12">motivo</text>
+<ellipse cx="1611" cy="1190" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1611" y="1194" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="1540" cy="1163" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1540" y="1167" text-anchor="middle" font-size="12">codigo</text>
+<ellipse cx="1495" cy="1124" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1495" y="1128" text-anchor="middle" font-size="12">email</text>
+<ellipse cx="1480" cy="1085" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1480" y="1089" text-anchor="middle" font-size="12">detalle</text>
+<ellipse cx="1489" cy="1047" rx="34.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1489" y="1051" text-anchor="middle" font-size="12">fecha</text>
+<ellipse cx="1523" cy="1009" rx="55.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1523" y="1013" text-anchor="middle" font-size="12">atendido_en</text>
+<ellipse cx="1611" cy="970" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1611" y="974" text-anchor="middle" font-size="12">respuesta</text>
+<ellipse cx="1366" cy="1143" rx="23.2" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1366" y="1147" text-anchor="middle" font-size="12" text-decoration="underline">id</text>
+<ellipse cx="1405" cy="1181" rx="37.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1405" y="1185" text-anchor="middle" font-size="12">motivo</text>
 <ellipse cx="1405" cy="1219" rx="41.2" ry="16" fill="#d5e8d4" stroke="#555"/>
 <text x="1405" y="1223" text-anchor="middle" font-size="12">detalle</text>
-<ellipse cx="1368" cy="1256" rx="30.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1368" y="1260" text-anchor="middle" font-size="12">foto</text>
-<ellipse cx="1280" cy="1291" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1280" y="1295" text-anchor="middle" font-size="12">respuesta</text>
-<ellipse cx="1172" cy="1308" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1172" y="1312" text-anchor="middle" font-size="12">devuelta</text>
-<ellipse cx="1050" cy="1308" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="1050" y="1312" text-anchor="middle" font-size="12">fecha_creacion</text>
-<ellipse cx="911" cy="1282" rx="70.0" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="911" y="1286" text-anchor="middle" font-size="12">fecha_respuesta</text>
-<ellipse cx="831" cy="1240" rx="73.6" ry="16" fill="#d5e8d4" stroke="#555"/>
-<text x="831" y="1244" text-anchor="middle" font-size="12">fecha_resolucion</text>
+<ellipse cx="1366" cy="1257" rx="30.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1366" y="1261" text-anchor="middle" font-size="12">foto</text>
+<ellipse cx="1278" cy="1291" rx="48.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1278" y="1295" text-anchor="middle" font-size="12">respuesta</text>
+<ellipse cx="1175" cy="1307" rx="44.8" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1175" y="1311" text-anchor="middle" font-size="12">devuelta</text>
+<ellipse cx="1055" cy="1308" rx="66.4" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="1055" y="1312" text-anchor="middle" font-size="12">fecha_creacion</text>
+<ellipse cx="909" cy="1282" rx="70.0" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="909" y="1286" text-anchor="middle" font-size="12">fecha_respuesta</text>
+<ellipse cx="834" cy="1243" rx="73.6" ry="16" fill="#d5e8d4" stroke="#555"/>
+<text x="834" y="1247" text-anchor="middle" font-size="12">fecha_resolucion</text>
 <text x="583.0" y="268.0" text-anchor="middle" font-weight="700" font-size="13">1</text>
 <text x="997.0" y="242.0" text-anchor="middle" font-weight="700" font-size="13">1</text>
 <path d="M790 221.0L849.0 250L790 279.0L731.0 250Z" fill="#f8cecc" stroke="#b85450" stroke-width="1.3"/>

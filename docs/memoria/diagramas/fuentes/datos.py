@@ -29,15 +29,21 @@ def atributos(clave, nombres, desde, hasta, rx, ry):
     cx, cy = ent[clave]
     caja = lambda a, n: (cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a)), radio(n))
     choca = lambda p, q: abs(p[0] - q[0]) < p[2] + q[2] + 8 and abs(p[1] - q[1]) < 2 * 16 + 6
-    angulos, puestas, a = [], [], desde
-    for n in nombres:
-        while puestas and any(choca(caja(a, n), q) for q in puestas):
-            a += 0.5
-        angulos.append(a); puestas.append(caja(a, n))
-    sobra = hasta - angulos[-1]
-    assert sobra >= 0, f'{clave}: faltan {-sobra:.0f} grados'
-    for a, n in zip(angulos, nombres):
-        x, y, _ = caja(a + sobra / 2, n)
+
+    def ubicar(a):
+        angulos, puestas = [], []
+        for n in nombres:
+            while any(choca(caja(a, n), q) for q in puestas):
+                a += 0.5
+            angulos.append(a); puestas.append(caja(a, n))
+        return angulos
+
+    # el comienzo que deja el mismo margen a los dos lados; no se rota después, porque se volverían a pisar
+    pruebas = [ubicar(desde + d / 2) for d in range(int(2 * (hasta - desde)))]
+    pruebas = [p for p in pruebas if p[-1] <= hasta]
+    assert pruebas, f'{clave}: no entran los atributos'
+    for a, n in zip(min(pruebas, key=lambda p: abs((p[0] - desde) - (hasta - p[-1]))), nombres):
+        x, y, _ = caja(a, n)
         elipse(round(x), round(y), n, cx, cy)
 
 
@@ -100,7 +106,7 @@ atributos('P', ['*imagenes_urls', 'descripcion', '_id', 'titulo', 'categoria', '
                 'aviso', 'fecha_publicacion'], 190, 350, 330, 205)
 atributos('I', ['_id', 'nombre', 'ciudad', 'provincia', 'fecha_creacion'], -70, 70, 210, 150)
 atributos('U', ['bloqueado_hasta', 'intentos_fallidos', 'fecha_registro', 'rol', 'telefono', 'password_hash', 'apellido',
-                'nombre', 'email', '_id', 'acepto_privacidad_en', 'borrado_en'], 130, 262, 290, 270)  # de abajo hacia arriba
+                'nombre', 'email', '_id', 'acepto_privacidad_en', 'borrado_en'], 129, 260, 300, 270)  # de abajo hacia arriba
 atributos('T', ['_id', 'monto', 'comision_plataforma', 'id_pago_externo', 'estado_pago', 'qr_token', 'fecha_creacion',
                 'fecha_cierre', 'vence_el', 'extendida', 'contacto_visto_en', 'orden_id', 'orden_qr', 'orden_vence'],
           -62, 68, 330, 290)

@@ -22,7 +22,7 @@ ASOCIACIONES = [
     ('M690 60H790', [('ubicada en', 740, 52, 'middle'), ('*', 698, 78, 'start'), ('1', 782, 78, 'end')]),
     ('M940 60H1040', [('pertenece a', 990, 52, 'middle'), ('1..*', 948, 78, 'start'), ('1', 1032, 78, 'end')]),
     ('M865 90V190', [('ubicada en', 873, 145, 'start'), ('1', 873, 106, 'start'), ('*', 873, 184, 'start')]),
-    ('M320 90V220H190', [('atiende', 255, 238, 'middle'), ('1', 328, 106, 'start'), ('*', 198, 214, 'start')]),
+    ('M320 90V220H190', [('atiende', 255, 238, 'middle'), ('0..1', 284, 106, 'start'), ('*', 198, 214, 'start')]),
     ('M360 90V300H115V350', [('realiza', 240, 292, 'middle'), ('1', 368, 106, 'start'), ('*', 123, 344, 'start')]),
     ('M410 90V320H595V350', [('publica', 500, 312, 'middle'), ('1', 418, 106, 'start'), ('*', 603, 344, 'start')]),
     ('M640 90V350', [('espera', 648, 220, 'start'), ('0..1', 648, 106, 'start'), ('1', 648, 344, 'start')]),
@@ -36,7 +36,7 @@ ASOCIACIONES = [
     ('M115 730V830', [('procesado por', 123, 785, 'start'), ('*', 123, 746, 'start'), ('1', 123, 824, 'start')]),
     ('M190 400H365V670', [('origina', 373, 540, 'start'), ('1', 198, 416, 'start'), ('0..1', 373, 664, 'start')]),
     ('M440 700H1115V410', [('muestra', 780, 692, 'middle'), ('0..1', 448, 692, 'start'), ('0..1', 1123, 426, 'start')]),
-    ('M365 30V12H1210V220H1190', [('cobra con', 790, 6, 'middle'), ('1', 373, 26, 'start'), ('0..1', 1196, 214, 'start')]),
+    ('M365 30V12H1235V220H1190', [('cobra con', 790, 6, 'middle'), ('1', 373, 26, 'start'), ('0..1', 1196, 214, 'start')]),
 ]
 
 s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 930" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">',

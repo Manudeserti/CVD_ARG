@@ -16,12 +16,12 @@ El diagrama se genera con `python docs/gestion/edt.py` (las horas reales se leen
 | 1.1 | Propuesta y encuesta | Propuesta revisada con el director; resultados de la encuesta | Terminado |
 | 1.2 | Protocolo | Protocolo aprobado (aprobación preliminar del 20/10/2026) | Terminado |
 | 1.3 | Requerimientos y reglas de negocio | [Cap. 01](../memoria/01-requerimientos.md): RF, RNF, RN-01 a RN-16 | En revisión |
-| 1.4 | Casos de uso | [Cap. 06](../memoria/06-casos-de-uso.md) y `casos-de-uso.svg` | En revisión |
+| 1.4 | Casos de uso | [Cap. 06](../memoria/06-casos-de-uso.md) y los `casos-de-uso-*.svg` | En revisión |
 | **2** | **Arquitectura, datos y UI/UX** (prev. 30 h) | | En revisión |
 | 2.1 | Elección del stack y de la plataforma de despliegue | Decisiones [001](../decisiones/001-stack-frontend.md) y [003](../decisiones/003-backend-en-vercel.md) | Terminado |
 | 2.2 | Modelo del dominio y modelo de datos | [Cap. 02](../memoria/02-modelo-de-datos.md), `modelo-del-dominio.svg`, `modelo-de-datos.svg` | En revisión |
 | 2.3 | Arquitectura en capas y despliegue | [Cap. 07](../memoria/07-diseno-del-sistema.md), `despliegue.svg` | En revisión |
-| 2.4 | Diagramas de secuencia y de estados | `secuencia-pagar.svg`, `secuencia-cancelar.svg`, `estados-operacion.svg`, `estados-publicacion.svg` | En revisión |
+| 2.4 | Diagramas de secuencia y de estados | `secuencia-vincular.svg`, `secuencia-pagar.svg`, `secuencia-cobrar.svg`, `estados-operacion.svg`, `estados-publicacion.svg` | En revisión |
 | 2.5 | Bocetos de interfaz y mapa de navegación | [Cap. 05](../memoria/05-diseno-de-interfaz.md) | En revisión |
 | **3** | **Backend y API** (prev. 40 h) | | Terminado |
 | 3.1 | Estructura base (FastAPI y Supabase) | `backend/` | Terminado |

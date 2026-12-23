@@ -123,7 +123,7 @@ La última ejecución fue el 03/12/2026, con las reglas de la decisión 005: pas
 | RF-06 | CU-08 | Gateway de pagos y webhook (figura 3.2) | `pagos.py`, `pago_router`, `Transaccion.tsx` | CP-12, CP-14, CP-15, CP-50 |
 | RF-07 | CU-10, CU-11 | Máquina de estados y código de entrega (figura 2.2) | `transaccion_router`, `Transaccion.tsx`, `Escanear.tsx` | CP-17, CP-18, CP-19, CP-25, CP-40, CP-59 |
 | RF-08 | CU-09 | Control de acceso por estado y `contacto_visto_en` (figura 2.2) | `transaccion_router`, `Transaccion.tsx` | CP-20, CP-53 |
-| RF-09 | CU-12, CU-24, CU-25 | Primero Mercado Pago, después la base (figura 3.4) | `transaccion_router`, `pagos.py` | CP-14, CP-21, CP-23, CP-45, CP-54, CP-55 |
+| RF-09 | CU-12, CU-24, CU-25 | Primero Mercado Pago, después la base | `transaccion_router`, `pagos.py` | CP-14, CP-21, CP-23, CP-45, CP-54, CP-55 |
 | RF-10 | CU-14 | Tarea programada (figura 2.2) | `transaccion_router`, `vercel.json` | CP-24, CP-58 |
 | RF-11 | CU-13 | Historial con datos del artículo | `transaccion_router`, `Transacciones.tsx` | CP-27 |
 | RF-12 | CU-15 | Rol de administrador | `institucion_router` | CP-28 |

@@ -12,26 +12,19 @@ El sistema es cliente-servidor, con un frontend de una sola página y un backend
 
 **Figura 7.1.** Diagrama de despliegue y componentes. Fuente: elaboración propia.
 
-Sigue la notación de Larman (2003, cap. 38), que muestra en un solo diagrama los nodos y los componentes que se ejecutan en cada uno (fig. 38.5):
-- Los **nodos**, dibujados como cubos, son unidades de proceso: el dispositivo del usuario y los cuatro servicios en la nube.
-- Los **componentes**, con el ícono de dos pestañas, son las piezas que se despliegan o se reemplazan.
-- Cada componente ofrece **interfaces**, los círculos, y los demás dependen de ellas con una línea punteada.
-
-Nodos y componentes van subrayados porque son instancias concretas.
-
 | Dependencia | Para qué |
 |---|---|
-| `:Frontend` → HTTPS de `:FrontendCompilado` | El navegador descarga la aplicación |
-| `:Frontend` → API REST de `:Backend` | Todas las operaciones del usuario, con JWT |
-| `:Navegador` → HTTPS de `:Storage` | Subir las fotos con una URL firmada y mostrarlas |
-| `:Navegador` → HTTPS de `:CheckoutPro` | El comprador paga la comisión en Mercado Pago |
-| `:Navegador` → HTTPS de `:Autorización` | El vendedor autoriza a la plataforma a generar cobros en su cuenta |
-| `:VercelCron` → API REST de `:Backend` | Vencer las operaciones una vez por día (`GET /vencer`) |
-| `:Backend` → HTTPS de `:Storage` | Firmar las URL de subida de las fotos |
-| `:Backend` → SQL de `:PostgreSQL` | Leer y escribir los datos |
-| `:Backend` → API REST de `:APIDePagos` | Crear preferencias y códigos QR, consultar pagos y pedir devoluciones |
-| `:APIDePagos` → webhooks de `:Backend` | Avisar que se recibió un pago, de la comisión o del precio |
-| `:Backend` → API REST de `:APIGeoref` | Ubicar la localidad del vendedor |
+| Frontend → HTTPS de Frontend compilado | El navegador descarga la aplicación |
+| Frontend → API REST de Backend | Todas las operaciones del usuario, con JWT |
+| Navegador → HTTPS de Storage | Subir las fotos con una URL firmada y mostrarlas |
+| Navegador → HTTPS de Checkout Pro | El comprador paga la comisión en Mercado Pago |
+| Navegador → HTTPS de Autorización | El vendedor autoriza a la plataforma a generar cobros en su cuenta |
+| Vercel Cron → API REST de Backend | Vencer las operaciones una vez por día (`GET /vencer`) |
+| Backend → HTTPS de Storage | Firmar las URL de subida de las fotos |
+| Backend → SQL de PostgreSQL | Leer y escribir los datos |
+| Backend → API REST de API de pagos | Crear preferencias y códigos QR, consultar pagos y pedir devoluciones |
+| API de pagos → webhooks de Backend | Avisar que se recibió un pago, de la comisión o del precio |
+| Backend → API REST de API Georef | Ubicar la localidad del vendedor |
 
 ### Arquitectura lógica en capas
 
@@ -63,25 +56,25 @@ Dibujar clases con métodos que no existen en el código haría que el diseño y
 
 ## Modelo de dominio
 
-El modelo del dominio muestra las clases conceptuales del problema: cosas del mundo real de las que hablan los usuarios, no clases del programa ni tablas de la base (Larman, 2003, cap. 10). Por eso no tiene operaciones ni claves ajenas. Las clases conceptuales se relacionan con asociaciones, no con atributos. Las reglas citadas están en el capítulo 01.
+Las reglas citadas están en el capítulo 01.
 
 ![Modelo del dominio](diagramas/modelo-del-dominio.svg)
 
 **Figura 7.2.** Modelo del dominio. Fuente: elaboración propia.
 
-Las clases conceptuales salieron de los casos de uso del capítulo 06 y de la lista de categorías de Larman: lugares (Provincia, Localidad, Institución), transacciones (Operación, Pago), sistemas externos (MercadoPago) y registros (SolicitudDeColegio, Reclamo, CuentaDeMercadoPago, PedidoDeArrepentimiento, AcciónDeAdministrador).
+Las clases conceptuales salieron de los casos de uso del capítulo 06 y de la lista de categorías de Larman: lugares (Provincia, Localidad, Institución), transacciones (Operación, Pago), sistemas externos (Mercado Pago) y registros (Solicitud de colegio, Reclamo, Cuenta de Mercado Pago, Pedido de arrepentimiento, Acción de administrador).
 
 **Decisiones del modelo**
 
-- **Publicación es una generalización de Venta y Donación.** Las dos subclases se tratan distinto: la venta tiene precio, comisión y pagos, y se cancela a las 24 horas si no se paga la comisión o si no se ve el contacto; la donación no tiene precio y cada receptor puede tener 3 pendientes como máximo (RN-01, RN-12). Larman (2003, cap. 26) justifica una subclase cuando tiene atributos, asociaciones o reglas propias. Publicación figura en cursiva porque es abstracta: toda publicación es una venta o una donación. En la base, las dos se guardan en una sola tabla con un discriminador de tipo (capítulo 02). El modelo del dominio no es el modelo de datos.
+- **Publicación es una generalización de Venta y Donación.** Las dos subclases se tratan distinto: la venta tiene precio, comisión y pagos, y se cancela a las 24 horas si no se paga la comisión o si no se ve el contacto; la donación no tiene precio y cada receptor puede tener 3 pendientes como máximo (RN-01, RN-12). Larman (2003, cap. 26) justifica una subclase cuando tiene atributos, asociaciones o reglas propias. Publicación es abstracta: toda publicación es una venta o una donación. En la base, las dos se guardan en una sola tabla con un discriminador de tipo (capítulo 02).
 - **Provincia y Localidad son clases conceptuales, no atributos de Institución.** Una ciudad es un lugar real, no un texto. Además, el catálogo se filtra por ellas (CU-03).
 - **Foto es una clase conceptual aparte.** Una publicación tiene hasta 5 fotos, y un atributo con varios valores va en otra clase (Larman, 2003, cap. 27). Esas fotos no existen sin su publicación. Un reclamo también puede mostrar una foto, pero esa es propia del reclamo.
-- **El pago es una clase conceptual, con dos asociaciones a la operación.** La comisión y el precio son dos pagos distintos: se hacen en momentos distintos y los cobran personas distintas. Larman (2003, cap. 11) admite más de una asociación entre las mismas clases conceptuales. Los dos son 0..1 porque las donaciones no tienen ninguno, y el precio en efectivo no pasa por Mercado Pago. Los procesa Mercado Pago, que figura como sistema externo.
+- **El pago es una clase conceptual, con dos asociaciones a la operación.** La comisión y el precio son dos pagos distintos: se hacen en momentos distintos y los cobran personas distintas. Los dos son opcionales porque las donaciones no tienen ninguno, y el precio en efectivo no pasa por Mercado Pago. Los procesa Mercado Pago, que figura como sistema externo.
 - **El reclamo es una clase conceptual, no atributos de la operación.** Tiene datos propios, la mayoría de las operaciones no lo tiene y hay como máximo uno (RN-23). La reputación del vendedor no figura porque se deduce de sus operaciones y reclamos. No se modela quién lo resolvió, porque el sistema no lo registra.
-- **CuentaDeMercadoPago** representa la cuenta que el vendedor vinculó para cobrar (RN-17). Es opcional: quien cobra en efectivo no la necesita.
-- **No hay asociación entre la operación y su vendedor.** El vendedor se obtiene a través de la publicación, y Larman recomienda no mostrar asociaciones derivadas.
+- **Cuenta de Mercado Pago** representa la cuenta que el vendedor vinculó para cobrar (RN-17). Es opcional: quien cobra en efectivo no la necesita.
+- **No hay asociación entre la operación y su vendedor.** El vendedor se obtiene a través de la publicación.
 - **Una publicación puede tener varias operaciones a lo largo del tiempo**, porque una operación cancelada la devuelve al catálogo, pero nunca más de una en curso (RN-03).
-- **Una publicación puede no tener institución** mientras espera el alta de su colegio (multiplicidad 0..1, RN-15).
+- **Una publicación puede no tener institución** mientras espera el alta de su colegio (RN-15).
 
 ## Comportamiento
 
@@ -91,12 +84,12 @@ El diagrama de estados de la operación está en el capítulo 02, y los de secue
 
 **Figura 7.3.** Diagrama de estados de una publicación. Fuente: elaboración propia.
 
-Sigue la misma notación que el de la operación: evento, `[condición de guarda]` y `/ acción`. Los estados llevan el nombre del valor de `estado` en la base.
+Los estados llevan el nombre del valor de `estado` en la base.
 
-- **Superestado `SinReserva`:** agrupa los cuatro estados en los que la publicación no tiene una operación en curso. Desde cualquiera de ellos el dueño puede darla de baja (RN-11). Larman (2003, fig. 29.5) usa estados anidados para esto: los subestados heredan la transición del superestado, y una sola flecha `darDeBaja` reemplaza a cuatro.
+- **Superestado `SinReserva`:** agrupa los cuatro estados en los que la publicación no tiene una operación en curso. Desde cualquiera de ellos el dueño puede darla de baja (RN-11).
 - **`publicar` tiene dos transiciones, cada una con su guarda:** la publicación empieza en `Disponible` o en `PendienteDeColegio`, según si el colegio estaba en la lista.
 - **`vencerPlazo` tiene dos transiciones con guarda:** si el contacto no se vio, el artículo vuelve solo al catálogo. Si se vio, queda en `Pausada`, porque las partes ya tenían sus contactos y pudo haberse vendido. El dueño decide si lo vuelve a publicar (RF-19).
-- **No se dibuja el pago que llega tarde:** si el precio se paga cuando la operación ya se había cerrado, el artículo pasa a `Vendido` desde el estado en que esté. Es un caso excepcional, y dibujarlo agregaría una flecha desde cada estado.
+- **El pago que llega tarde no figura en el diagrama:** si el precio se paga cuando la operación ya se había cerrado, el artículo pasa a `Vendido` desde el estado en que esté. Es un caso excepcional.
 
 ## Diseño de datos
 

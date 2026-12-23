@@ -70,7 +70,7 @@ La tabla de amenazas del cap. 07 parte de esta lista. El control de acceso se ex
 
 ### Metodología de desarrollo y de pruebas
 
-El trabajo se desarrolló en iteraciones cortas, cada una con un producto ejecutable (cap. 00). Larman (2003) presenta el desarrollo iterativo y el proceso unificado: el sistema crece por incrementos que se prueban al final de cada iteración, y los requerimientos se ajustan con lo aprendido. Es lo que pasó con el cobro, que cambió dos veces durante el desarrollo (decisiones 004 y 005). Los requerimientos, casos de uso y diagramas siguen la notación de Larman.
+El trabajo se desarrolló en iteraciones cortas, cada una con un producto ejecutable (cap. 00). Larman (2003) presenta el desarrollo iterativo y el proceso unificado: el sistema crece por incrementos que se prueban al final de cada iteración, y los requerimientos se ajustan con lo aprendido. Es lo que pasó con el cobro, que cambió dos veces durante el desarrollo (decisiones 004 y 005).
 
 Para el diseño de los casos de prueba, Myers et al. (2011) proponen dividir los datos de entrada en clases de equivalencia y probar los valores límite. El plan de pruebas aplica esa idea para cada regla. Hay al menos un camino válido y uno prohibido (cap. 08).
 

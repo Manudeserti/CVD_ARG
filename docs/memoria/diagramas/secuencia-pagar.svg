@@ -5,19 +5,19 @@
 <g fill="none" stroke="#111" stroke-width="1.4"><circle cx="60" cy="16" r="8"/><path d="M60 24V42M48 30H72M60 42L50 56M60 42L70 56"/></g>
 <text x="60" y="72" text-anchor="middle" text-decoration="underline">: Comprador</text>
 <path d="M60 78V770" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="150" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="150" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="230" y="51" text-anchor="middle" text-decoration="underline">:PantallaDeOperación</text>
 <path d="M230 62V770" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="340" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="340" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="420" y="51" text-anchor="middle">transaccion_router</text>
 <path d="M420 62V770" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="530" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="530" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="610" y="51" text-anchor="middle">pago_router</text>
 <path d="M610 62V770" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="720" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="720" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="800" y="51" text-anchor="middle">pagos</text>
 <path d="M800 62V770" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="910" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="910" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="990" y="51" text-anchor="middle" text-decoration="underline">:MercadoPago</text>
 <path d="M990 62V770" stroke="#111" stroke-dasharray="4 4"/>
 <rect x="150" y="650" width="445" height="70" fill="none" stroke="#111"/>
@@ -74,8 +74,8 @@
 <text x="325.0" y="695" text-anchor="middle">operaciones</text>
 <path d="M225 745H60" stroke="#111" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
 <text x="145.0" y="740" text-anchor="middle">comisión pagada</text>
-<path d="M437 565H587L597 575V605H437Z M587 565V575H597" fill="#fff" stroke="#111"/>
-<text x="443" y="582" font-size="11">Si el pago está aprobado,</text>
-<text x="443" y="597" font-size="11">la registra como confirmada.</text>
+<path d="M407 565H587L597 575V605H407Z M587 565V575H597" fill="#fff" stroke="#111"/>
+<text x="413" y="582" font-size="11">Si el pago está aprobado, registra</text>
+<text x="413" y="597" font-size="11">la operación como confirmada.</text>
 <path d="M597 585.0L605 585" stroke="#111" stroke-dasharray="3 3"/>
 </svg>

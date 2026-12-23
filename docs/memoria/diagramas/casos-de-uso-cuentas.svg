@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" font-family="Times New Roman, Times, serif" font-size="13" fill="#111">
+<rect width="720" height="470" fill="#fff"/>
+<rect x="190" y="8" width="350" height="454" fill="#f5f5f5" stroke="#666" stroke-width="1.4"/>
+<text x="365.0" y="29" text-anchor="middle" font-weight="700">Módulo Cuentas y catálogo</text>
+<path d="M107 80L205 62" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 80L205 114" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 80L205 166" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 235L205 218" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 235L205 270" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 385L205 322" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 322L525 322" fill="none" stroke="#111" stroke-width="1.1"/>
+<rect x="590" y="303" width="115" height="38" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="647.5" y="320" text-anchor="middle" font-size="11">«actor»</text>
+<text x="647.5" y="337" text-anchor="middle">Mercado Pago</text>
+<path d="M85 156V183" fill="none" stroke="#111" stroke-width="1.1"/><path d="M85 140L77 156H93Z" fill="#fff" stroke="#111" stroke-width="1.1"/><path d="M85 311V333" fill="none" stroke="#111" stroke-width="1.1"/><path d="M85 295L77 311H93Z" fill="#fff" stroke="#111" stroke-width="1.1"/>
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="42" r="12"/><path d="M85 54V88M65 68H105M85 88L69 114M85 88L101 114"/></g>
+<text x="85" y="133" text-anchor="middle">Visitante</text>
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="197" r="12"/><path d="M85 209V243M65 223H105M85 243L69 269M85 243L101 269"/></g>
+<text x="85" y="288" text-anchor="middle">Usuario</text>
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="347" r="12"/><path d="M85 359V393M65 373H105M85 393L69 419M85 393L101 419"/></g>
+<text x="85" y="438" text-anchor="middle">Vendedor</text>
+<text x="85" y="453" text-anchor="middle">o donante</text>
+<ellipse cx="365" cy="62" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="67" text-anchor="middle">CU-01 Registrarse</text>
+<ellipse cx="365" cy="114" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="119" text-anchor="middle">CU-03 Explorar el catálogo</text>
+<ellipse cx="365" cy="166" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="171" text-anchor="middle">CU-31 Pedir el arrepentimiento</text>
+<ellipse cx="365" cy="218" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="223" text-anchor="middle">CU-29 Modificar los datos de la cuenta</text>
+<ellipse cx="365" cy="270" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="275" text-anchor="middle">CU-30 Borrar la cuenta</text>
+<ellipse cx="365" cy="322" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="327" text-anchor="middle">CU-17 Vincular la cuenta de Mercado Pago</text>
+</svg>

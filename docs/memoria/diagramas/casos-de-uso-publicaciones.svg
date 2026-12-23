@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="Times New Roman, Times, serif" font-size="13" fill="#111">
+<rect width="560" height="250" fill="#fff"/>
+<rect x="190" y="8" width="350" height="234" fill="#f5f5f5" stroke="#666" stroke-width="1.4"/>
+<text x="365.0" y="29" text-anchor="middle" font-weight="700">Módulo Publicaciones</text>
+<path d="M107 135L205 62" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 135L205 114" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 135L205 166" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 135L205 218" fill="none" stroke="#111" stroke-width="1.1"/>
+
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="97" r="12"/><path d="M85 109V143M65 123H105M85 143L69 169M85 143L101 169"/></g>
+<text x="85" y="188" text-anchor="middle">Vendedor</text>
+<text x="85" y="203" text-anchor="middle">o donante</text>
+<ellipse cx="365" cy="62" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="67" text-anchor="middle">CU-04 Publicar un artículo</text>
+<ellipse cx="365" cy="114" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="119" text-anchor="middle">CU-06 Dar de baja una publicación</text>
+<ellipse cx="365" cy="166" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="171" text-anchor="middle">CU-27 Volver a publicar un artículo</text>
+<ellipse cx="365" cy="218" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="223" text-anchor="middle">CU-28 Elegir otro colegio</text>
+</svg>

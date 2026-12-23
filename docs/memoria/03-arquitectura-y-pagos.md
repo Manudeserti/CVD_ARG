@@ -28,23 +28,7 @@ La plataforma usa dos aplicaciones de Mercado Pago: una para Checkout Pro y otra
 
 ## Diagramas de secuencia de la integración con Mercado Pago
 
-Son diagramas de interacción de diseño, con la notación de Larman (2003, cap. 15). Los participantes son las piezas del software que colaboran en cada caso de uso:
-- `:PantallaDeOperación` y `:PantallaDeCobros` son pantallas del frontend (`Transaccion.tsx` y `Cobros.tsx`). Son instancias, por eso van subrayadas.
-- `transaccion_router`, `pago_router` y `cobro_router` reciben los pedidos.
-- `pagos` es el módulo que habla con Mercado Pago y con Georef.
-- `cuentas` es el módulo que guarda y lee la cuenta vinculada de cada vendedor.
-
-Todos salvo las pantallas son módulos de Python sin clases, que se usan llamando a sus funciones. Larman (2003, fig. 15.27) dibuja los mensajes a una clase, y no a una instancia, con el nombre sin subrayar.
-
-Los mensajes son las funciones reales del código. Las llamadas a Mercado Pago y a Georef, que son sistemas externos, se nombran por su intención. Los accesos a la base de datos no son mensajes entre objetos, así que figuran como notas.
-
-Además:
-- Las cajas de activación muestran quién tiene el control en cada momento.
-- Los retornos van en línea punteada.
-- Una condición entre corchetes indica que el mensaje se envía solo si se cumple.
-- El asterisco marca una iteración.
-
-Hay un diagrama por caso de uso, con su escenario principal. Se muestran los cuatro que concentran la integración con Mercado Pago. Los demás no involucran sistemas externos o repiten los mismos mensajes, y sus pasos están en el capítulo 06.
+Se muestran los diagramas de secuencia de los tres casos de uso centrales de la integración con Mercado Pago: vincular la cuenta, pagar la comisión y cobrar con QR, con su flujo principal. Los pasos de los demás están en el capítulo 06.
 
 ### CU-17 · Vincular la cuenta de Mercado Pago
 
@@ -78,16 +62,6 @@ Como el aviso puede llegar después de que el comprador vuelve, la pantalla cons
 
 El aviso dice de qué operación es, pero eso sirve solo para ubicarla. Lo que cierra la venta es la orden consultada a Mercado Pago: tiene que estar pagada, ser de esa operación y por el precio exacto (RN-20).
 
-### CU-12 · Cancelar una operación
-
-![Diagrama de secuencia de CU-12 Cancelar una operación](diagramas/secuencia-cancelar.svg)
-
-**Figura 3.4.** Diagrama de secuencia de CU-12 Cancelar una operación, con sus dos acciones opcionales: anular el código de cobro y devolver la comisión. Fuente: elaboración propia.
-
-Las dos acciones nunca ocurren en la misma cancelación: el código de cobro existe recién después de ver el contacto, y la devolución ocurre solo antes de verlo. Por eso cada mensaje lleva su condición.
-
-`cancelar_transaccion` lee la operación con bloqueo de fila, para que una cancelación y un cobro simultáneos no se pisen. También verifica que el usuario sea parte de la operación y que esta siga en curso. Las dos llamadas a Mercado Pago se hacen antes de modificar la base. Los dos cambios en la base, el de la operación y el de la publicación, se confirman juntos al final.
-
 ## Decisiones de diseño del pago
 
 - **El webhook no se cree a sí mismo.** Primero se verifica la firma HMAC-SHA256 (`x-signature`) con la clave secreta de la aplicación; después se consulta el pago o la orden a la API de Mercado Pago. El cuerpo del aviso nunca se usa como fuente de verdad.
@@ -96,6 +70,7 @@ Las dos acciones nunca ocurren en la misma cancelación: el código de cobro exi
 - **Devoluciones seguras de reintentar.** Cada devolución se envía con una clave de idempotencia; si se reintenta, Mercado Pago no devuelve dos veces.
 - **Primero Mercado Pago, después la base.** Si Mercado Pago rechaza una devolución o no puede anular un código, la operación queda como estaba.
 - **Una operación vencida por vez.** La tarea diaria cierra cada operación en su propia transacción. Si Mercado Pago rechaza una devolución, las demás se cierran igual y esa se reintenta al día siguiente.
+- **Cancelación y cobro simultáneos.** La operación se lee con bloqueo de fila, para que una cancelación y un cobro que llegan a la vez no se pisen.
 - **Un solo código de cobro vigente.** Vale 15 minutos. Antes de generar otro se consulta si el anterior se pagó, por si el aviso no llegó.
 - **La credencial del vendedor se renueva sola.** Dura 180 días y se renueva cuando le faltan 30, la primera vez que se usa. La nueva se guarda en una transacción propia, porque la anterior deja de servir aunque después falle la operación que la pidió.
 - **Comisión sin efectivo.** La preferencia excluye los medios en efectivo, porque se acreditan después de las 24 horas que dura la reserva. La preferencia vence con ese mismo plazo.
@@ -113,7 +88,3 @@ Las dos acciones nunca ocurren en la misma cancelación: el código de cobro exi
 | Responder un reclamo | 48 horas | Se devuelve la comisión |
 
 Los vencimientos de las operaciones y de los reclamos se revisan una vez por día (R-03), así que pueden aplicarse hasta un día después, o más si hay un código de cobro reciente.
-
-## Referencias
-
-Larman, C. (2003). *UML y patrones: Una introducción al análisis y diseño orientado a objetos y al proceso unificado* (2.ª ed.). Pearson Educación.

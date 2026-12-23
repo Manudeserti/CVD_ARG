@@ -2,23 +2,29 @@
 
 > Borrador. Cada caso se relaciona con los requerimientos del [capítulo 01](01-requerimientos.md).
 
-Los casos de uso siguen el formato completo de Larman (2003, cap. 6). Se escriben en estilo esencial, de caja negra: dicen qué hace el sistema y no cómo lo hace. Lo técnico va en la sección *Tecnología y variaciones*. El escenario principal no tiene condicionales. Cada bifurcación va en *Extensiones*, con el número del paso donde ocurre y una letra (por ejemplo, 4a). Entre casos de uso solo se usa la relación «include» (Larman, 2003, cap. 25).
+Los casos de uso siguen el formato de Larman (2003, cap. 6). Se escriben en estilo esencial, de caja negra: dicen qué hace el sistema y no cómo lo hace. El escenario principal no tiene condicionales. Cada bifurcación va en *Extensiones*, con el número del paso donde ocurre y una letra (por ejemplo, 4a).
 
 El nivel de cada caso distingue los **objetivos de usuario**, que son tareas completas con valor para quien las hace, de las **subfunciones**, que son partes de otros casos.
 
 ## Diagramas
 
-La figura 6.1 es el diagrama de contexto. Muestra solo los objetivos de usuario, los límites del sistema y sus actores: los principales a la izquierda y el de apoyo a la derecha (Larman, 2003, fig. 6.3). Los actores que son otros sistemas se dibujan como una caja con el estereotipo «actor» (fig. 6.4). Comprador y Vendedor son visitantes registrados, por eso heredan los casos de uso del Visitante.
+Los diagramas muestran los casos de uso de nivel objetivo de usuario.
 
-![Diagrama de casos de uso](diagramas/casos-de-uso.svg)
+![Diagrama de casos de uso del módulo Cuentas y catálogo](diagramas/casos-de-uso-cuentas.svg)
 
-**Figura 6.1.** Diagrama de casos de uso de contexto. Fuente: elaboración propia.
+**Figura 6.1.** Diagrama de casos de uso del módulo Cuentas y catálogo. Fuente: elaboración propia.
 
-La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que describe Larman (2003, cap. 25): para sacar aparte lo que se repite en varios casos de uso (CU-24 y CU-25) y para acortar un caso largo (CU-05). La flecha va del caso base al incluido.
+![Diagrama de casos de uso del módulo Publicaciones](diagramas/casos-de-uso-publicaciones.svg)
 
-![Diagrama de las relaciones de inclusión](diagramas/casos-de-uso-inclusiones.svg)
+**Figura 6.2.** Diagrama de casos de uso del módulo Publicaciones. Fuente: elaboración propia.
 
-**Figura 6.2.** Relaciones de inclusión entre casos de uso. Fuente: elaboración propia.
+![Diagrama de casos de uso del módulo Operaciones y reclamos](diagramas/casos-de-uso-operaciones.svg)
+
+**Figura 6.3.** Diagrama de casos de uso del módulo Operaciones y reclamos. Fuente: elaboración propia.
+
+![Diagrama de casos de uso del módulo Administración](diagramas/casos-de-uso-administracion.svg)
+
+**Figura 6.4.** Diagrama de casos de uso del módulo Administración. Fuente: elaboración propia.
 
 ## Lista actor-objetivo
 
@@ -44,7 +50,7 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 | CU-08 | Pagar la comisión | Objetivo de usuario | Comprador | Mercado Pago | RF-06 |
 | CU-09 | Ver el contacto del vendedor | Objetivo de usuario | Comprador | | RF-08 |
 | CU-10 | Mostrar el código QR de entrega | Subfunción (parte de CU-11) | Comprador o receptor | | RF-07 |
-| CU-11 | Confirmar la entrega | Objetivo de usuario | Vendedor o donante | | RF-07 |
+| CU-11 | Confirmar la entrega | Objetivo de usuario | Vendedor o donante | Mercado Pago | RF-07 |
 | CU-12 | Cancelar una operación | Objetivo de usuario | Comprador o Vendedor | Mercado Pago | RF-09 |
 | CU-13 | Consultar las operaciones | Objetivo de usuario | Comprador o Vendedor | | RF-11 |
 | CU-14 | Vencer las operaciones | Objetivo de usuario | Planificador de tareas | Mercado Pago | RF-10 |
@@ -53,7 +59,7 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 | CU-17 | Vincular la cuenta de Mercado Pago | Objetivo de usuario | Vendedor | Mercado Pago | RF-14 |
 | CU-18 | Cobrar una venta con QR | Objetivo de usuario | Vendedor | Mercado Pago | RF-15 |
 | CU-19 | Extender el plazo del encuentro | Objetivo de usuario | Comprador o Vendedor | | RF-16 |
-| CU-20 | Avisar que el comprador no fue | Objetivo de usuario | Vendedor | | RF-17 |
+| CU-20 | Avisar que el comprador no fue | Objetivo de usuario | Vendedor | Mercado Pago | RF-17 |
 | CU-21 | Reclamar la comisión | Objetivo de usuario | Comprador | Mercado Pago | RF-18 |
 | CU-22 | Responder un reclamo | Objetivo de usuario | Vendedor | Mercado Pago | RF-18 |
 | CU-23 | Resolver un reclamo | Objetivo de usuario | Administrador | Mercado Pago | RF-18 |
@@ -66,10 +72,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Actor principal:** Visitante.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Visitante: quiere encontrar rápido uniformes de su colegio y de su talle.
-- Vendedor: quiere que su publicación la vean las familias de su colegio.
 
 **Precondiciones:** ninguna.
 **Garantías de éxito (postcondiciones):** no cambia ningún dato. Solo se muestran artículos disponibles.
@@ -87,22 +89,14 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Extensiones**
 - 1a. El Visitante ya eligió su ubicación en una visita anterior: el Sistema la recuerda y sigue en el paso 2.
 - 2-4a. Ningún artículo coincide: el Sistema informa que no hay artículos con esos filtros.
-- 2-4b. El Visitante llega al final de la lista y hay más artículos: el Sistema agrega los 20 siguientes.
+- 2-4b. El Visitante llega al final de la lista y hay más artículos: el Sistema agrega los 20 siguientes. A partir de los 80 artículos, los agrega cuando el Visitante elige "Cargar más".
 
 **Requisitos especiales:** el catálogo es público (RN-16). Responde en menos de 3 segundos (RNF-10) y se usa sin desplazamiento horizontal en el celular (RNF-08).
-
-**Tecnología y variaciones**
-- 1. Las provincias y localidades son las oficiales de Georef. La ubicación elegida se guarda en el navegador.
 
 ### CU-04 · Publicar un artículo
 
 **Actor principal:** Vendedor o donante.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Vendedor: quiere publicar rápido desde el celular y que lo vean las familias de su colegio.
-- Comprador: quiere fotos reales y datos correctos, sobre todo el talle y el colegio.
-- Plataforma: quiere publicaciones válidas, asociadas a un colegio que exista.
 
 **Precondiciones:** ninguna.
 **Garantías de éxito (postcondiciones):** existe una publicación del Vendedor, con sus fotos y un colegio. Aparece en el catálogo, salvo que espere el alta del colegio.
@@ -128,18 +122,10 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Requisitos especiales:** se usa desde el celular, sin desplazamiento horizontal (RNF-08).
 
-**Tecnología y variaciones**
-- 3. Las fotos se reducen en el navegador y se suben a Supabase Storage con una URL firmada.
-- 4. Las provincias y localidades son las oficiales de Georef.
-
 ### CU-05 · Pedir el alta de un colegio
 
 **Actor principal:** Vendedor.
 **Nivel:** subfunción. Lo incluye CU-04 en su extensión 4a.
-
-**Personal involucrado e intereses**
-- Vendedor: quiere publicar aunque su colegio no esté en la lista.
-- Administrador: quiere una lista de colegios sin duplicados ni nombres inventados.
 
 **Precondiciones:** el Vendedor está publicando (CU-04) y su colegio no aparece en la lista.
 **Garantías de éxito (postcondiciones):** existe una solicitud pendiente para el Administrador. La publicación no aparece en el catálogo hasta que se resuelva (RN-15).
@@ -153,11 +139,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Actor principal:** Comprador o receptor.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Comprador: quiere asegurarse el artículo antes de que lo tome otra persona.
-- Vendedor: quiere que la reserva sea de alguien que va a concretar.
-- Plataforma: quiere que el Comprador conozca la comisión antes de reservar y que un artículo nunca tenga dos operaciones a la vez.
 
 **Precondiciones:** el Comprador está viendo el detalle de un artículo (CU-03).
 **Garantías de éxito (postcondiciones):** existe una operación pendiente, con el precio congelado y la comisión calculada. El artículo deja de verse en el catálogo.
@@ -182,19 +163,11 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Requisitos especiales:** aunque dos personas reserven el mismo artículo al mismo tiempo, solo una lo consigue (RN-03, RNF-06).
 
-**Tecnología y variaciones**
-- 2-4. La verificación y el registro se hacen en una sola transacción de base de datos, con bloqueo de fila.
-
 ### CU-08 · Pagar la comisión
 
 **Actor principal:** Comprador.
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Comprador: quiere asegurarse el artículo y saber de antemano cuándo pierde la comisión.
-- Vendedor: quiere que su contacto lo vea solo quien tiene intención de comprar.
-- Plataforma: quiere cobrar su comisión y que nadie pueda simular un pago.
 
 **Precondiciones:** el Comprador tiene una venta pendiente (CU-07).
 **Garantías de éxito (postcondiciones):** la operación queda confirmada. El Comprador tiene 24 horas para ver el contacto (CU-09) o arrepentirse (CU-12).
@@ -221,20 +194,10 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Requisitos especiales:** el pago solo se acepta con un aviso auténtico y confirmado contra Mercado Pago (RNF-07).
 
-**Tecnología y variaciones**
-- 3. Checkout Pro de Mercado Pago, en el entorno de pruebas en el prototipo. No ofrece pagar en efectivo.
-- 6. El aviso es un webhook firmado con HMAC-SHA256.
-- 9. La vista del Comprador se actualiza sola cuando se confirma el pago.
-
 ### CU-09 · Ver el contacto del vendedor
 
 **Actor principal:** Comprador.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Comprador: quiere conocer al Vendedor y arreglar el encuentro, o arrepentirse sin costo.
-- Vendedor: quiere que su contacto lo vea solo quien tiene intención de comprar.
-- Plataforma: quiere que nadie use el contacto y después recupere la comisión por arrepentirse.
 
 **Precondiciones:** el Comprador pagó la comisión (CU-08).
 **Garantías de éxito (postcondiciones):** las dos partes ven el nombre, el correo y el teléfono de la otra. Tienen 7 días para encontrarse. La comisión ya no se devuelve por arrepentimiento (RN-08).
@@ -251,19 +214,12 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 - 2b. El Comprador no hace nada en 24 horas: el Sistema cancela la reserva y devuelve la comisión (CU-14). El caso termina.
 - 2c. El Vendedor había cancelado: el Sistema rechaza el pedido.
 
-**Tecnología y variaciones**
-- 4. La vista del Vendedor consulta el estado cada 5 segundos.
-
 ### CU-11 · Confirmar la entrega
 
 **Actor principal:** Donante, o Vendedor que cobra en efectivo.
 **Otros participantes:** Receptor o Comprador, que muestra el QR (CU-10).
+**Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Receptor o Comprador: quiere que el artículo figure como entregado solo si lo recibió.
-- Donante o Vendedor: quiere dejar constancia de que lo entregó. El Vendedor, además, quiere sumar una venta concretada.
-- Plataforma: quiere una prueba de entrega que no se pueda falsificar.
 
 **Precondiciones:** quien entrega se identificó. Las dos partes están juntas, con el artículo. Si es una venta, el Comprador lo revisó y pagó en efectivo.
 **Garantías de éxito (postcondiciones):** la entrega queda confirmada y la operación ya no se puede cancelar ni reclamar (RN-07).
@@ -283,21 +239,11 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Requisitos especiales:** el QR se lee con el celular, sin instalar una aplicación (RNF-09). Solo quien recibe ve el QR (RN-04).
 
-**Tecnología y variaciones**
-- 2. El QR se lee con la cámara del celular desde el navegador.
-- 4. *Vendido* es el nombre del estado final de un artículo, también cuando se donó.
-- 5. La vista de quien recibe consulta el estado cada 5 segundos.
-
 ### CU-12 · Cancelar una operación
 
 **Actor principal:** Comprador o Vendedor.
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Comprador: quiere recuperar la comisión si todavía no vio el contacto o si el que cancela es el Vendedor.
-- Vendedor: quiere volver a ofrecer el artículo.
-- Plataforma: quiere que nadie recupere la comisión después de usar el contacto para arreglar por fuera.
 
 **Precondiciones:** el actor se identificó y es parte de la operación.
 **Garantías de éxito (postcondiciones):** la operación queda cerrada y el artículo vuelve al catálogo. La comisión pagada se devuelve si nadie había visto el contacto (RN-08). Ningún código de la operación se puede usar.
@@ -325,11 +271,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
 
-**Personal involucrado e intereses**
-- Vendedor: quiere que una reserva abandonada no le bloquee el artículo.
-- Comprador: quiere que no se le venza la operación mientras está pagando, y recuperar la comisión sin tener que insistir cuando le corresponde.
-- Plataforma: quiere que no queden operaciones abiertas para siempre.
-
 **Precondiciones:** ninguna.
 **Garantías de éxito (postcondiciones):** las operaciones y los reclamos con el plazo vencido quedan cerrados (RN-09, RN-24).
 
@@ -351,17 +292,10 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
   2. El Sistema cierra el reclamo a favor del Comprador y le suma una venta fallida al Vendedor.
 - 3-4a. No se puede cerrar una operación, por ejemplo porque Mercado Pago rechaza la devolución: el Sistema sigue con las demás y la deja para la próxima ejecución.
 
-**Tecnología y variaciones**
-- 1. Vercel Cron llama una vez por día a `GET /vencer` con una clave secreta.
-
 ### CU-16 · Resolver una solicitud de colegio
 
 **Actor principal:** Administrador.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Vendedor: quiere que su publicación salga pronto y con el colegio correcto.
-- Administrador: quiere evitar colegios duplicados o inexistentes.
 
 **Precondiciones:** el Administrador se identificó. Hay una solicitud pendiente.
 **Garantías de éxito (postcondiciones):** la solicitud queda resuelta y no se puede resolver dos veces. La publicación queda publicada o en borrador.
@@ -389,11 +323,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
 
-**Personal involucrado e intereses**
-- Vendedor: quiere cobrar en su cuenta, sin dar su contraseña ni mostrar su domicilio.
-- Comprador: quiere poder pagar en el encuentro sin llevar efectivo.
-- Plataforma: quiere no tocar el dinero de la venta.
-
 **Precondiciones:** el Vendedor se identificó y tiene una cuenta de Mercado Pago.
 **Garantías de éxito (postcondiciones):** la cuenta queda vinculada y el Vendedor puede cobrar con QR. Si ya tenía otra, la reemplaza.
 
@@ -414,22 +343,12 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Requisitos especiales:** la credencial se guarda cifrada (RNF-12). La sucursal lleva el centro de la localidad y nunca el domicilio del Vendedor (RNF-13).
 
-**Tecnología y variaciones**
-- 2. Las localidades y sus centros son los de Georef.
-- 3-5. Protocolo OAuth 2.0, con código de autorización.
-- 5. En el prototipo publicado se aceptan solo cuentas de prueba, salvo en las pruebas con dinero real (R-02).
-
 ### CU-18 · Cobrar una venta con QR
 
 **Actor principal:** Vendedor.
 **Actores de apoyo:** Mercado Pago.
 **Otros participantes:** Comprador, que paga con Mercado Pago, fuera del Sistema.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Comprador: quiere revisar el artículo antes de pagar.
-- Vendedor: quiere comprobar que le pagaron antes de entregar el artículo.
-- Plataforma: quiere una prueba de que la venta se hizo, sin custodiar el dinero.
 
 **Precondiciones:** el Vendedor se identificó y el contacto está visto. El Vendedor y el Comprador están juntos, y el Comprador ya revisó el artículo.
 **Garantías de éxito (postcondiciones):** el precio está en la cuenta de Mercado Pago del Vendedor. La operación queda concretada y ya no se puede cancelar ni reclamar (RN-07).
@@ -458,19 +377,11 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 
 **Requisitos especiales:** el precio no pasa por la plataforma (R-07). El código se muestra y se lee con el celular (RNF-08).
 
-**Tecnología y variaciones**
-- 2. Código QR presencial de Mercado Pago, uno por operación y con 15 minutos de validez.
-- 5. El aviso es un webhook firmado con HMAC-SHA256.
-- 8. La vista consulta el estado cada 5 segundos.
-
 ### CU-20 · Avisar que el comprador no fue
 
 **Actor principal:** Vendedor.
+**Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Vendedor: quiere volver a ofrecer el artículo sin esperar el vencimiento.
-- Comprador: quiere poder defenderse si el aviso es falso.
 
 **Precondiciones:** el Vendedor se identificó y la operación está confirmada, con el contacto visto.
 **Garantías de éxito (postcondiciones):** la operación queda cerrada, el artículo vuelve al catálogo y la comisión no se devuelve (RN-22). El Comprador tiene 48 horas para reclamar.
@@ -488,11 +399,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Actor principal:** Comprador.
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Comprador: quiere recuperar la comisión porque falló el Vendedor.
-- Vendedor: quiere dar su versión antes de que se decida, porque una devolución le suma una venta fallida.
-- Plataforma: quiere que el reclamo no sirva para recuperar la comisión de una venta que sí se hizo.
 
 **Precondiciones:** el Comprador se identificó y vio el contacto de la operación.
 **Garantías de éxito (postcondiciones):** el reclamo queda registrado a la espera del Vendedor. Si la operación estaba en curso, el artículo queda en pausa (RN-25).
@@ -514,18 +420,11 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 - 3b. Hay un código de cobro que todavía se podría pagar: <u>incluye *CU-25 Anular el código de cobro*</u>. Sigue en el paso 4.
 - 4a. La operación había vencido o el Vendedor había avisado que el Comprador no fue: el Sistema registra el reclamo y no cambia el artículo, porque puede tener otra reserva.
 
-**Tecnología y variaciones**
-- 2. Los motivos son tres: el Vendedor no fue, no responde, o el artículo está roto o no es lo publicado.
-
 ### CU-22 · Responder un reclamo
 
 **Actor principal:** Vendedor.
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
-
-**Personal involucrado e intereses**
-- Vendedor: quiere dar su versión.
-- Comprador: quiere una respuesta rápida.
 
 **Precondiciones:** el Vendedor se identificó. Hay un reclamo abierto sobre su operación, sin responder.
 **Garantías de éxito (postcondiciones):** la respuesta queda registrada. Si el Vendedor confirmó el reclamo, la comisión se devuelve y suma una venta fallida (RN-29).
@@ -548,10 +447,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** objetivo de usuario.
 
-**Personal involucrado e intereses**
-- Comprador y Vendedor: quieren una decisión que tenga en cuenta las dos versiones.
-- Plataforma: quiere que nadie decida sobre su propia operación.
-
 **Precondiciones:** el Administrador se identificó. Hay un reclamo que el Vendedor negó.
 **Garantías de éxito (postcondiciones):** el reclamo queda resuelto y no se puede resolver dos veces.
 
@@ -573,10 +468,6 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** subfunción. La incluyen CU-08, CU-12, CU-14, CU-21, CU-22 y CU-23.
 
-**Personal involucrado e intereses**
-- Comprador: quiere recibir la devolución completa.
-- Plataforma: quiere no devolver dos veces y no registrar una devolución que no ocurrió.
-
 **Precondiciones:** la comisión está pagada.
 **Garantías de éxito (postcondiciones):** Mercado Pago aceptó devolverle la comisión al Comprador.
 
@@ -588,18 +479,11 @@ La figura 6.2 muestra las relaciones «include». Se usan en dos situaciones que
 - 1a. Ya se había pedido la misma devolución: Mercado Pago no devuelve dos veces. Sigue en el paso 2.
 - 2a. Mercado Pago rechaza la devolución: el Sistema informa el error y el caso base no cambia nada.
 
-**Tecnología y variaciones**
-- 1. El pedido lleva una clave de idempotencia. Se hace antes de modificar la base de datos.
-
 ### CU-25 · Anular el código de cobro
 
 **Actor principal:** el del caso base.
 **Actores de apoyo:** Mercado Pago.
 **Nivel:** subfunción. La incluyen CU-11, CU-12, CU-20 y CU-21.
-
-**Personal involucrado e intereses**
-- Comprador: quiere no pagar una operación que ya se cerró.
-- Vendedor: quiere que no se le cierre la operación mientras le están pagando.
 
 **Precondiciones:** el último código de cobro todavía se podría pagar.
 **Garantías de éxito (postcondiciones):** el código ya no se puede pagar (RN-26).

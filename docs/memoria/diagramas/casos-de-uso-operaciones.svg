@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" font-family="Times New Roman, Times, serif" font-size="13" fill="#111">
+<rect width="720" height="700" fill="#fff"/>
+<rect x="190" y="8" width="350" height="684" fill="#f5f5f5" stroke="#666" stroke-width="1.4"/>
+<text x="365.0" y="29" text-anchor="middle" font-weight="700">Módulo Operaciones y reclamos</text>
+<path d="M107 110L205 62" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 110L205 114" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 110L205 166" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 290L205 218" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 290L205 270" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 290L205 322" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 290L205 374" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 495L205 426" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 495L205 478" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 495L205 530" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M107 495L205 582" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M145 634H205" fill="none" stroke="#111" stroke-width="1.1"/>
+<rect x="25" y="607" width="120" height="54" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="85.0" y="624" text-anchor="middle" font-size="11">«actor»</text>
+<text x="85.0" y="641" text-anchor="middle">Planificador</text>
+<text x="85.0" y="657" text-anchor="middle">de tareas</text>
+<path d="M590 400L525 166" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 322" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 374" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 426" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 478" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 530" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 582" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M590 400L525 634" fill="none" stroke="#111" stroke-width="1.1"/>
+<rect x="590" y="381" width="115" height="38" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="647.5" y="398" text-anchor="middle" font-size="11">«actor»</text>
+<text x="647.5" y="415" text-anchor="middle">Mercado Pago</text>
+<path d="M85 186V238" fill="none" stroke="#111" stroke-width="1.1"/><path d="M85 170L77 186H93Z" fill="#fff" stroke="#111" stroke-width="1.1"/><path d="M62 495H20V194H85" fill="none" stroke="#111" stroke-width="1.1"/><path d="M85 170L77 186H93Z" fill="#fff" stroke="#111" stroke-width="1.1"/>
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="72" r="12"/><path d="M85 84V118M65 98H105M85 118L69 144M85 118L101 144"/></g>
+<text x="85" y="163" text-anchor="middle">Usuario</text>
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="252" r="12"/><path d="M85 264V298M65 278H105M85 298L69 324M85 298L101 324"/></g>
+<text x="85" y="343" text-anchor="middle">Comprador</text>
+<text x="85" y="358" text-anchor="middle">o receptor</text>
+<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="85" cy="457" r="12"/><path d="M85 469V503M65 483H105M85 503L69 529M85 503L101 529"/></g>
+<text x="85" y="548" text-anchor="middle">Vendedor</text>
+<text x="85" y="563" text-anchor="middle">o donante</text>
+<ellipse cx="365" cy="62" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="67" text-anchor="middle">CU-13 Consultar las operaciones</text>
+<ellipse cx="365" cy="114" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="119" text-anchor="middle">CU-19 Extender el plazo del encuentro</text>
+<ellipse cx="365" cy="166" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="171" text-anchor="middle">CU-12 Cancelar una operación</text>
+<ellipse cx="365" cy="218" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="223" text-anchor="middle">CU-07 Reservar un artículo</text>
+<ellipse cx="365" cy="270" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="275" text-anchor="middle">CU-09 Ver el contacto del vendedor</text>
+<ellipse cx="365" cy="322" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="327" text-anchor="middle">CU-08 Pagar la comisión</text>
+<ellipse cx="365" cy="374" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="379" text-anchor="middle">CU-21 Reclamar la comisión</text>
+<ellipse cx="365" cy="426" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="431" text-anchor="middle">CU-18 Cobrar una venta con QR</text>
+<ellipse cx="365" cy="478" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="483" text-anchor="middle">CU-11 Confirmar la entrega</text>
+<ellipse cx="365" cy="530" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="535" text-anchor="middle">CU-20 Avisar que el comprador no fue</text>
+<ellipse cx="365" cy="582" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="587" text-anchor="middle">CU-22 Responder un reclamo</text>
+<ellipse cx="365" cy="634" rx="160" ry="20" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="365" y="639" text-anchor="middle">CU-14 Vencer las operaciones</text>
+</svg>

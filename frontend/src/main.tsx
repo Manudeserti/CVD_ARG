@@ -8,6 +8,7 @@ import Cobros from './pages/Cobros'
 import Detalle from './pages/Detalle'
 import Escanear from './pages/Escanear'
 import Arrepentimiento from './pages/Arrepentimiento'
+import Ayuda from './pages/Ayuda'
 import MiCuenta from './pages/MiCuenta'
 import Privacidad from './pages/Privacidad'
 import { Ingresar, Registro } from './pages/Cuenta'
@@ -19,12 +20,11 @@ import Solicitudes from './pages/Solicitudes'
 import Transaccion from './pages/Transaccion'
 import Transacciones from './pages/Transacciones'
 import { Privada, ProveedorSesion, SinAdmin } from './sesion'
-import { FranjaArrepentimiento, MenuInferior, MenuSuperior, PiePagina } from './ui'
+import { MenuInferior, MenuSuperior, PiePagina } from './ui'
 
 function ConMenu() {
   return (
     <>
-      <FranjaArrepentimiento />
       <MenuSuperior />
       <main className="mx-auto flex max-w-7xl flex-col gap-3.5 px-4 pt-3.5 pb-24 md:gap-5 md:px-6 md:pt-8 md:pb-12 lg:px-10">
         <Outlet />
@@ -62,6 +62,7 @@ createRoot(document.getElementById('root')!).render(
             </Route>
             <Route path="/privacidad" element={<Privacidad />} />
             <Route path="/arrepentimiento" element={<Arrepentimiento />} />
+            <Route path="/ayuda" element={<Ayuda />} />
             <Route path="/cuenta" element={<Privada motivo="Para ver tu cuenta tenés que ingresar."><MiCuenta /></Privada>} />
             <Route path="/admin/reclamos" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Reclamos /></Privada>} />
             <Route path="/admin/solicitudes" element={<Privada motivo="Esta sección es para administradores." soloAdmin><Solicitudes /></Privada>} />

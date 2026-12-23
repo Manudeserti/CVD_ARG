@@ -5,22 +5,22 @@
 <g fill="none" stroke="#111" stroke-width="1.4"><circle cx="50" cy="16" r="8"/><path d="M50 24V42M38 30H62M50 42L40 56M50 42L60 56"/></g>
 <text x="50" y="72" text-anchor="middle" text-decoration="underline">: Vendedor</text>
 <path d="M50 78V850" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="120" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="120" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="200" y="51" text-anchor="middle" text-decoration="underline">:PantallaDeOperación</text>
 <path d="M200 62V850" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="315" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="315" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="395" y="51" text-anchor="middle">transaccion_router</text>
 <path d="M395 62V850" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="510" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="510" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="590" y="51" text-anchor="middle">pago_router</text>
 <path d="M590 62V850" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="690" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="690" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="770" y="51" text-anchor="middle">cuentas</text>
 <path d="M770 62V850" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="870" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="870" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="950" y="51" text-anchor="middle">pagos</text>
 <path d="M950 62V850" stroke="#111" stroke-dasharray="4 4"/>
-<rect x="1060" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="1060" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
 <text x="1140" y="51" text-anchor="middle" text-decoration="underline">:MercadoPago</text>
 <path d="M1140 62V850" stroke="#111" stroke-dasharray="4 4"/>
 <rect x="120" y="735" width="390" height="77" fill="none" stroke="#111"/>

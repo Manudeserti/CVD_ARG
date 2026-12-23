@@ -12,67 +12,90 @@ fecha,actividad,horas,descripcion,fuente
 2026-11-01,4 Módulo transaccional,1.5,Análisis del código existente del módulo transaccional,estimado del autor
 2026-11-02,1 Requerimientos,0.5,Análisis del protocolo y capítulo 01,sesiones registradas
 2026-11-02,2 Arquitectura y modelo de datos,0.7,Stack del frontend y decisiones 001-003; capítulos 02-03,sesiones registradas
-2026-11-02,3 Backend y API,0.8,Seguridad del escrow; catálogo con filtros; instituciones,sesiones registradas
-2026-11-02,4 Módulo transaccional,1.8,Integración con Mercado Pago; pruebas en sandbox,sesiones registradas
-2026-11-02,7 Testing y despliegue,0.9,Tests de punta a punta; Supabase nuevo; despliegue en Vercel,sesiones registradas
+2026-11-02,3 Backend y API,1.5,Seguridad del escrow; catálogo con filtros; instituciones,sesiones registradas
+2026-11-02,4 Módulo transaccional,2.8,Integración con Mercado Pago; pruebas en sandbox,sesiones registradas
+2026-11-02,7 Testing y despliegue,1.9,Tests de punta a punta; Supabase nuevo; despliegue en Vercel,sesiones registradas
 2026-11-02,8 Memoria y manuales,0.5,Capítulo 04 y manual técnico,sesiones registradas
-2026-11-03,3 Backend y API,0.8,Auditoría del backend y correcciones (decisiones con interview-me),estimado del autor
-2026-11-03,4 Módulo transaccional,1.4,Diagnóstico del rechazo de las devoluciones en el sandbox de Mercado Pago y verificación con dinero real,estimado del autor
-2026-11-03,7 Testing y despliegue,0.5,Tests nuevos; migración de Supabase; prueba en Vercel,estimado del autor
+2026-11-03,3 Backend y API,1.8,Auditoría del backend y correcciones (decisiones con interview-me),estimado del autor
+2026-11-03,4 Módulo transaccional,2.2,Diagnóstico del rechazo de las devoluciones en el sandbox de Mercado Pago y verificación con dinero real,estimado del autor
+2026-11-03,7 Testing y despliegue,1.5,Tests nuevos; migración de Supabase; prueba en Vercel,estimado del autor
 2026-11-03,8 Memoria y manuales,0.5,Capítulos 01-03 y reconstrucción del registro de horas,estimado del autor
 2026-09-14,1 Requerimientos,31.5,Relevamiento; propuesta; encuesta y protocolo (mayo a septiembre de 2026),estimado del autor
+2026-11-08,6 Frontend,2.0,Frontend en React: catálogo; publicación; pago; QR y panel de solicitudes,estimado confirmado por el autor
+2026-11-08,3 Backend y API,1.0,Fotos con Supabase Storage; colegios a pedido; CORS; historial con datos del artículo,estimado confirmado por el autor
+2026-11-08,6 Frontend,2.2,Diseño para PC y tablet; localidades oficiales; buscador de colegios,reparto estimado según el Gantt
 2026-11-09,2 Arquitectura y modelo de datos,1.2,Lectura de documentos de la cátedra; plan; bocetos de interfaz y decisiones,estimado confirmado por el autor
-2026-11-09,3 Backend y API,0.5,Fotos con Supabase Storage; colegios a pedido; CORS; historial con datos del artículo,estimado confirmado por el autor
-2026-11-09,6 Frontend,0.6,Frontend en React: catálogo; publicación; pago; QR y panel de solicitudes,estimado confirmado por el autor
 2026-11-09,7 Testing y despliegue,0.3,Tests del backend y prueba de punta a punta en Chrome,estimado confirmado por el autor
-2026-11-09,8 Memoria y manuales,0.2,Diseño de interfaz; requerimientos y despliegue del frontend,estimado confirmado por el autor
-2026-11-09,6 Frontend,1.5,Diseño para PC y tablet; localidades oficiales; buscador de colegios,reparto estimado según el Gantt
+2026-11-09,2 Arquitectura y modelo de datos,0.2,Diseño de interfaz; requerimientos y despliegue del frontend,estimado confirmado por el autor
+2026-11-09,6 Frontend,1.6,Diseño para PC y tablet; localidades oficiales; buscador de colegios,reparto estimado según el Gantt
 2026-11-09,5 Validación QR,0.2,Actualización automática de la pantalla del QR,reparto estimado según el Gantt
-2026-11-09,7 Testing y despliegue,1.3,Migración; despliegue del frontend en Vercel; prueba de punta a punta; compra sandbox y escaneo en celulares reales,estimado confirmado por el autor
-2026-11-09,6 Frontend,1.0,Logo de la plataforma,estimado del autor
+2026-11-09,7 Testing y despliegue,2.0,Migración; despliegue del frontend en Vercel; prueba de punta a punta; compra sandbox y escaneo en celulares reales,estimado confirmado por el autor
+2026-11-09,6 Frontend,1.5,Logo de la plataforma,estimado del autor
 2026-11-09,1 Requerimientos,0.5,Requerimientos y casos de uso,reparto estimado según el Gantt
-2026-11-09,8 Memoria y manuales,1.5,Borradores de informes de avance; diseño y plan de pruebas,reparto estimado según el Gantt
+2026-11-09,8 Memoria y manuales,0.75,Borradores de informes de avance,reparto estimado según el Gantt
+2026-11-09,7 Testing y despliegue,0.75,Diseño y plan de pruebas,reparto estimado según el Gantt
+2026-11-10,6 Frontend,1.2,Diseño para PC y tablet; localidades oficiales; buscador de colegios,reparto estimado según el Gantt
+2026-11-10,6 Frontend,2.0,Logo de la plataforma,estimado del autor
+2026-11-10,7 Testing y despliegue,2.0,Migración; despliegue del frontend en Vercel; prueba de punta a punta; compra sandbox y escaneo en celulares reales,estimado confirmado por el autor
 2026-11-16,1 Requerimientos,1.0,Casos de uso rehechos según Larman (diagrama de contexto; formato completo; include),estimado confirmado por el autor
 2026-11-16,2 Arquitectura y modelo de datos,2.1,Modelo del dominio; secuencia; estados; paquetes; despliegue y modelo de datos según Larman,estimado confirmado por el autor
-2026-11-16,8 Memoria y manuales,0.3,Camino crítico en el Gantt y navegación como diagrama de estados,estimado confirmado por el autor
+2026-11-16,8 Memoria y manuales,0.15,Camino crítico en el Gantt,estimado confirmado por el autor
+2026-11-16,2 Arquitectura y modelo de datos,0.15,Navegación como diagrama de estados,estimado confirmado por el autor
 2026-11-17,8 Memoria y manuales,1.0,Informes de avance y Gantt al 17/11; mensaje al director; alcance del marco teórico según el Instructivo,estimado confirmado por el autor
-2026-11-18,8 Memoria y manuales,1.0,Búsqueda y verificación de fuentes para el marco teórico y el estado del arte,estimado confirmado por el autor
+2026-11-18,8 Memoria y manuales,0.5,Búsqueda y verificación de fuentes para el marco teórico,estimado confirmado por el autor
+2026-11-18,1 Requerimientos,0.5,Búsqueda y verificación de fuentes para el estado del arte,estimado confirmado por el autor
 2026-11-18,8 Memoria y manuales,1.5,Repaso de las pautas de los informes de avance; mails al director y a la cátedra,estimado del autor
 2026-11-27,8 Memoria y manuales,3.2,Lectura del mail del director y de los documentos de la cátedra; EDT y bitácora,estimado del autor
 2026-12-01,2 Arquitectura y modelo de datos,0.2,Diagramas de estados solo con notación de Larman,reparto estimado según el Gantt
 2026-12-01,8 Memoria y manuales,0.8,Gantt al 02/12 y checklists; caps. 05 06 07 y 08 por la nueva bienvenida,reparto estimado según el Gantt
-2026-12-01,7 Testing y despliegue,0.6,Prueba contra producción; baja de publicaciones de prueba; datos de demostración y alta de San Alberto,estimado confirmado por el autor
+2026-12-01,7 Testing y despliegue,2.6,Prueba contra producción; baja de publicaciones de prueba; datos de demostración y alta de San Alberto,estimado confirmado por el autor
 2026-12-01,6 Frontend,1.3,Flechas del carrusel de fotos; rediseño de la bienvenida con la cuenta en la misma pantalla (prototipo e implementación),estimado confirmado por el autor
 2026-12-02,4 Módulo transaccional,2.0,Evaluación del cobro sin retención; decisión 004 (comisión por adelantado y pago con QR en el encuentro),estimado del autor
-2026-12-02,4 Módulo transaccional,1.5,Programación de la comisión por adelantado y los reclamos; configuración de Mercado Pago,reparto estimado según el Gantt
-2026-12-02,5 Validación QR,0.8,Programación del QR de cobro,reparto estimado según el Gantt
-2026-12-02,6 Frontend,0.7,Pantallas de la comisión por adelantado; el QR de cobro y los reclamos,reparto estimado según el Gantt
-2026-12-02,7 Testing y despliegue,1.0,Pruebas de la API; publicación y pruebas con celular y pagos reales,reparto estimado según el Gantt
+2026-12-02,4 Módulo transaccional,2.5,Programación de la comisión por adelantado y los reclamos; configuración de Mercado Pago,reparto estimado según el Gantt
+2026-12-02,5 Validación QR,1.0,Programación del QR de cobro,reparto estimado según el Gantt
+2026-12-02,6 Frontend,1.8,Pantallas de la comisión por adelantado; el QR de cobro y los reclamos,reparto estimado según el Gantt
+2026-12-02,7 Testing y despliegue,3.2,Pruebas de la API; publicación y pruebas con celular y pagos reales,reparto estimado según el Gantt
 2026-12-02,1 Requerimientos,0.3,Requerimientos y casos de uso por la comisión por adelantado,reparto estimado según el Gantt
 2026-12-02,2 Arquitectura y modelo de datos,0.4,Modelo de datos y diagramas por la comisión por adelantado,reparto estimado según el Gantt
-2026-12-02,8 Memoria y manuales,0.3,Plan de pruebas; manual técnico y otros capítulos por la comisión por adelantado,reparto estimado según el Gantt
-2026-12-02,8 Memoria y manuales,0.5,Búsqueda de fuentes para el cobro nuevo y revisión del estado del arte,estimado confirmado por el autor
+2026-12-02,8 Memoria y manuales,0.15,Manual técnico y otros capítulos por la comisión por adelantado,reparto estimado según el Gantt
+2026-12-02,7 Testing y despliegue,0.15,Plan de pruebas,reparto estimado según el Gantt
+2026-12-02,1 Requerimientos,0.5,Búsqueda de fuentes para el cobro nuevo y revisión del estado del arte,estimado confirmado por el autor
 2026-12-03,8 Memoria y manuales,0.5,Informes de avance 1 y 2 y Gantt actualizados por el cambio de cobro; revisión,estimado confirmado por el autor
 2026-12-03,8 Memoria y manuales,1.0,Revisión final de los informes de avance 1 y 2; coherencia de horas con el Gantt,estimado del autor
 2026-12-03,4 Módulo transaccional,1.9,Rediseño de la comisión: definición de las reglas y decisión 005,estimado confirmado por el autor
 2026-12-03,4 Módulo transaccional,0.7,Programación y pruebas del rediseño de la comisión (decisión 005),estimado confirmado por el autor
-2026-12-03,8 Memoria y manuales,0.2,Capítulos y diagramas según la decisión 005,estimado confirmado por el autor
+2026-12-03,2 Arquitectura y modelo de datos,0.2,Capítulos y diagramas según la decisión 005,estimado confirmado por el autor
 2026-12-03,8 Memoria y manuales,1.0,Lectura de dos fuentes del marco teórico (Ellen MacArthur Foundation y Kirchherr et al.),estimado del autor
-2026-12-03,4 Módulo transaccional,1.0,Revisión de la lógica del código del rediseño de la comisión,estimado del autor
+2026-12-03,4 Módulo transaccional,2.5,Revisión de la lógica del código del rediseño de la comisión,estimado del autor
 2026-12-03,8 Memoria y manuales,1.0,Lectura de fuentes del marco teórico,estimado del autor
 2026-12-04,8 Memoria y manuales,3.0,Lectura de fuentes del marco teórico,estimado del autor
 2026-12-05,8 Memoria y manuales,3.0,Lectura de fuentes del marco teórico,estimado del autor
 2026-12-06,8 Memoria y manuales,2.0,Lectura de fuentes del marco teórico,estimado del autor
 2026-12-06,8 Memoria y manuales,2.0,Marco teórico: lista de lectura y redacción,estimado del autor
-2026-12-07,8 Memoria y manuales,1.0,Marco teórico y estado del arte (cap. 09),estimado del autor
-2026-12-08,8 Memoria y manuales,1.0,Marco teórico y estado del arte (cap. 09),estimado del autor
-2026-12-09,8 Memoria y manuales,1.0,Marco teórico y estado del arte (cap. 09),estimado del autor
-2026-12-10,8 Memoria y manuales,1.0,Marco teórico y estado del arte (cap. 09),estimado del autor
+2026-12-07,8 Memoria y manuales,0.5,Marco teórico (cap. 09),estimado del autor
+2026-12-07,1 Requerimientos,0.5,Estado del arte (cap. 09): tabla de competidores,estimado del autor
+2026-12-08,8 Memoria y manuales,0.5,Marco teórico (cap. 09),estimado del autor
+2026-12-08,1 Requerimientos,0.5,Estado del arte (cap. 09): tabla de competidores,estimado del autor
+2026-12-09,8 Memoria y manuales,0.5,Marco teórico (cap. 09),estimado del autor
+2026-12-09,1 Requerimientos,0.5,Estado del arte (cap. 09): tabla de competidores,estimado del autor
+2026-12-10,8 Memoria y manuales,0.5,Marco teórico (cap. 09),estimado del autor
+2026-12-10,1 Requerimientos,0.5,Estado del arte (cap. 09): tabla de competidores,estimado del autor
 2026-12-11,8 Memoria y manuales,1.0,Revisión y corrección del marco teórico (cap. 09),estimado del autor
 2026-12-14,8 Memoria y manuales,2.0,Revisión del cap. 00 en Google Docs,estimado del autor
-2026-12-14,8 Memoria y manuales,3.0,"Revisión de los caps. 01, 02 y 07 en Google Docs y verificación de schema.sql",estimado del autor
-2026-12-15,3 Backend y API,2.0,"Cuentas de administrador: solo gestión (solicitudes y reclamos), registro de sus acciones y bloqueo de compra y venta; migración, despliegue y envío de los informes de avance a la cátedra",estimado del autor
+2026-12-14,8 Memoria y manuales,2.5,"Revisión de los caps. 01, 02 y 07 en Google Docs",estimado del autor
+2026-12-14,2 Arquitectura y modelo de datos,0.5,Verificación de schema.sql contra el modelo de datos,estimado del autor
+2026-12-15,3 Backend y API,4.0,"Cuentas de administrador: solo gestión (solicitudes y reclamos), registro de sus acciones y bloqueo de compra y venta; migración, despliegue y envío de los informes de avance a la cátedra",estimado del autor
 2026-12-15,8 Memoria y manuales,5.0,"Revisión de los caps. 03 a 08 en Google Docs, revisión del índice según la plantilla Tipo 1 y creación del documento del informe final",estimado del autor
-2026-12-16,3 Backend y API,2.0,"Python 3.12 fijado y sesión en una cookie httpOnly con reenvío de /api desde el dominio del frontend (decisión 006); despliegue",estimado del autor
-2026-12-16,7 Testing y despliegue,1.0,"Arreglo del reenvío de /api con barra final; CP-32, CP-33, CP-34, CP-62 y CP-63 automatizados; medición del tiempo de respuesta del catálogo (CP-35)",estimado del autor
+2026-12-16,3 Backend y API,3.3,Python 3.12 fijado y sesión en una cookie httpOnly con reenvío de /api desde el dominio del frontend (decisión 006); despliegue,estimado del autor
+2026-12-16,7 Testing y despliegue,1.7,"Arreglo del reenvío de /api con barra final; CP-32, CP-33, CP-34, CP-62 y CP-63 automatizados; medición del tiempo de respuesta del catálogo (CP-35)",estimado del autor
 2026-12-16,8 Memoria y manuales,5.0,"Tandas 1 y 2 del informe final (secs. 5, 6, 7, 10.1 a 10.3, 11.2, 11.3, 12, 13, anexo A y resumen), repaso general contra los documentos de la cátedra, correcciones de los capítulos en Google Docs, Gantt al 16/12 y manual técnico",estimado del autor
+2026-12-17,7 Testing y despliegue,1.5,"Prueba con usuarios (CP-36) sobre el sistema publicado: cuatro personas, una venta y una donación; inicio de sesión verificado en un iPhone",estimado del autor
+2026-12-17,8 Memoria y manuales,1.5,"Revisión del informe final contra el Instructivo, bloque 1 (preliminares, caps. 1 y 2)",estimado del autor
+2026-12-18,8 Memoria y manuales,3.5,"Revisión del informe final contra el Instructivo, bloques 2 a 8 (caps. 3 a 13); prueba con usuarios (CP-36) en el informe",estimado del autor
+2026-12-18,1 Requerimientos,1.0,Revisión de los requerimientos del cap. 8 y baja del RNF-13,estimado del autor
+2026-12-18,2 Arquitectura y modelo de datos,0.5,Tabla acciones_admin en el modelo de datos,estimado del autor
+2026-12-19,8 Memoria y manuales,3.0,Correcciones del informe final y cambios de redacción,estimado del autor
+2026-12-19,2 Arquitectura y modelo de datos,1.0,Modelo de datos en notación entidad-relación de Chen,estimado del autor
+2026-12-19,3 Backend y API,5.0,"Política de privacidad y consentimiento al registrarse; Mi cuenta (datos, contraseña y baja con anonimización); botón de arrepentimiento; migración en Supabase y verificación en el sistema publicado",estimado del autor
+2026-12-20,7 Testing y despliegue,2.0,"Prueba de devolución real de la comisión desde el sistema publicado (OE-5): credenciales de producción, diagnóstico del aviso rechazado por la clave del webhook, arrepentimiento y verificación en la base; arreglo del precio que cambiaba con la rueda del mouse",estimado del autor
+2026-12-21,7 Testing y despliegue,2.0,Recorrido automático completo en local y capturas de Mi cuenta y del botón de arrepentimiento para el manual de usuario,estimado del autor

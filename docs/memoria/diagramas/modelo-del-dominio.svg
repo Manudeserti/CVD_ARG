@@ -1,113 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111">
-  <rect width="1100" height="720" fill="#fff"/>
-
-  <!-- clases conceptuales: nombre arriba, atributos abajo, sin operaciones (Larman, cap. 10) -->
-  <g fill="#fff" stroke="#111" stroke-width="1.2">
-    <rect x="40" y="30" width="200" height="114"/><path d="M40 56H240"/>
-    <rect x="430" y="30" width="210" height="82"/><path d="M430 56H640"/>
-    <rect x="880" y="30" width="190" height="50"/><path d="M880 56H1070"/>
-    <rect x="670" y="150" width="120" height="40"/><path d="M670 176H790"/>
-    <rect x="40" y="230" width="200" height="178"/><path d="M40 256H240"/>
-    <rect x="430" y="230" width="210" height="130"/><path d="M430 256H640"/>
-    <rect x="880" y="230" width="190" height="50"/><path d="M880 256H1070"/>
-    <rect x="405" y="450" width="130" height="50"/><path d="M405 476H535"/>
-    <rect x="545" y="450" width="130" height="40"/><path d="M545 476H675"/>
-    <rect x="880" y="450" width="190" height="50"/><path d="M880 476H1070"/>
-    <rect x="300" y="560" width="200" height="114"/><path d="M300 586H500"/>
-    <rect x="70" y="500" width="130" height="66"/><path d="M70 526H200"/>
-    <rect x="560" y="590" width="200" height="50"/><path d="M560 616H760"/>
-    <rect x="70" y="660" width="130" height="40"/><path d="M70 686H200"/>
-  </g>
-
-  <g text-anchor="middle" font-weight="700">
-    <text x="140" y="48">Usuario</text>
-    <text x="535" y="48">SolicitudDeColegio</text>
-    <text x="975" y="48">Provincia</text>
-    <text x="730" y="168">Foto</text>
-    <text x="140" y="248">Operación</text>
-    <text x="535" y="248" font-style="italic">Publicación</text>
-    <text x="975" y="248">Localidad</text>
-    <text x="470" y="468">Venta</text>
-    <text x="610" y="468">Donación</text>
-    <text x="975" y="468">Institución</text>
-    <text x="400" y="578">Reclamo</text>
-    <text x="135" y="518">Pago</text>
-    <text x="660" y="608">CuentaDeMercadoPago</text>
-    <text x="135" y="678">MercadoPago</text>
-  </g>
-
-  <g font-size="12">
-    <text x="48" y="72">nombre</text><text x="48" y="88">apellido</text><text x="48" y="104">correo</text><text x="48" y="120">teléfono</text><text x="48" y="136">rol</text>
-    <text x="438" y="72">nombre</text><text x="438" y="88">estado</text><text x="438" y="104">fecha</text>
-    <text x="888" y="72">nombre</text>
-    <text x="48" y="272">estado</text><text x="48" y="288">monto : Dinero</text><text x="48" y="304">comisión : Dinero</text><text x="48" y="320">códigoDeEntrega</text><text x="48" y="336">fechaDeReserva</text><text x="48" y="352">fechaDeContacto</text><text x="48" y="368">fechaDeVencimiento</text><text x="48" y="384">extendida</text><text x="48" y="400">fechaDeCierre</text>
-    <text x="438" y="272">título</text><text x="438" y="288">descripción</text><text x="438" y="304">categoría</text><text x="438" y="320">talle</text><text x="438" y="336">estado</text><text x="438" y="352">fechaDePublicación</text>
-    <text x="888" y="272">nombre</text>
-    <text x="413" y="492">precio : Dinero</text>
-    <text x="888" y="492">nombre</text>
-    <text x="308" y="602">motivo</text><text x="308" y="618">detalle</text><text x="308" y="634">respuesta</text><text x="308" y="650">resultado</text><text x="308" y="666">fecha</text>
-    <text x="78" y="542">importe : Dinero</text><text x="78" y="558">fecha</text>
-    <text x="568" y="632">fechaDeVinculación</text>
-  </g>
-
-  <!-- asociaciones: líneas simples, sin navegabilidad (Larman, cap. 11) -->
-  <g fill="none" stroke="#111" stroke-width="1.1">
-    <path d="M240 60H430"/>
-    <path d="M240 120H330V260H430"/>
-    <path d="M140 144V230"/>
-    <path d="M240 320H430"/>
-    <path d="M110 408V500"/>
-    <path d="M155 408V500"/>
-    <path d="M233 408V620H300"/>
-    <path d="M500 600H530V545H820V170H790"/>
-    <path d="M135 566V660"/>
-    <path d="M40 90H15V712H660V640"/>
-    <path d="M535 112V230"/>
-    <path d="M640 60H850V255H880"/>
-    <path d="M975 230V80"/>
-    <path d="M975 450V280"/>
-    <path d="M640 330H760V475H880"/>
-    <!-- composición: Publicacion es el todo, Foto la parte (Larman, cap. 27) -->
-    <path d="M656 270H730V190"/>
-    <path d="M640 270L648 264L656 270L648 276Z" fill="#111"/>
-    <!-- generalización (Larman, cap. 26) -->
-    <path d="M535 376V410M470 410H610M470 410V450M610 410V450"/>
-    <path d="M535 360L527 376H543Z" fill="#fff"/>
-  </g>
-
-  <g font-size="12">
-    <!-- nombres de asociación con flecha de lectura -->
-    <text x="335" y="54" text-anchor="middle">Pide ►</text>
-    <text x="337" y="196">Publica ▼</text>
-    <text x="148" y="192">Realiza ▼</text>
-    <text x="335" y="314" text-anchor="middle">◄ Reserva</text>
-    <text x="104" y="448" text-anchor="end" font-size="11">Comisión-</text><text x="104" y="461" text-anchor="end" font-size="11">pagada-con ▼</text>
-    <text x="161" y="448" font-size="11">Precio-</text><text x="161" y="461" font-size="11">pagado-con ▼</text>
-    <text x="268" y="612" text-anchor="middle">Origina ►</text>
-    <text x="129" y="618" text-anchor="end">Procesado-por ▼</text>
-    <text x="430" y="706" text-anchor="middle">Cobra-con ►</text>
-    <text x="543" y="175">▲ Espera</text>
-    <text x="745" y="54" text-anchor="middle">Ubicada-en ►</text>
-    <text x="983" y="160">▲ Pertenece-a</text>
-    <text x="983" y="370">▲ Ubicada-en</text>
-    <text x="752" y="425" text-anchor="end">Corresponde-a ►</text>
-    <text x="680" y="539" text-anchor="middle">Muestra ►</text><text x="506" y="594">0..1</text><text x="796" y="164">0..1</text>
-    <text x="738" y="235">Tiene</text>
-
-    <!-- multiplicidades y roles -->
-    <text x="246" y="74">1</text><text x="400" y="74">0..*</text>
-    <text x="246" y="114">1</text><text x="246" y="134" font-style="italic">vendedor</text><text x="400" y="254">0..*</text>
-    <text x="146" y="160">1</text><text x="80" y="160" font-style="italic">comprador</text><text x="146" y="224">0..*</text>
-    <text x="246" y="314">0..*</text><text x="418" y="314">1</text>
-    <text x="104" y="422" text-anchor="end">0..1</text><text x="104" y="494" text-anchor="end">0..1</text>
-    <text x="161" y="422">0..1</text><text x="161" y="494">0..1</text>
-    <text x="238" y="422">1</text><text x="274" y="634">0..1</text>
-    <text x="141" y="580">0..*</text><text x="141" y="654">1</text>
-    <text x="541" y="128">0..1</text><text x="541" y="224">1</text>
-    <text x="646" y="74">0..*</text><text x="862" y="249">1</text>
-    <text x="981" y="96">1</text><text x="981" y="224">1..*</text>
-    <text x="981" y="296">1</text><text x="981" y="444">0..*</text>
-    <text x="646" y="324">0..*</text><text x="856" y="469">0..1</text>
-    <text x="646" y="286">1</text><text x="736" y="206">0..5</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 930" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111">
+<rect width="1360" height="930" fill="#fff"/>
+<g transform="translate(100 20)">
+<path d="M290 60H190" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="240" y="52" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">registra</text>
+<text x="282" y="78" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="198" y="78" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<path d="M440 60H540" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="490" y="52" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">pide</text>
+<text x="448" y="78" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="532" y="78" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<path d="M690 60H790" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="740" y="52" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">ubicada en</text>
+<text x="698" y="78" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<text x="782" y="78" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<path d="M940 60H1040" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="990" y="52" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">pertenece a</text>
+<text x="948" y="78" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1..*</text>
+<text x="1032" y="78" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<path d="M865 90V190" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="873" y="145" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">ubicada en</text>
+<text x="873" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="873" y="184" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<path d="M320 90V220H190" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="255" y="238" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">atiende</text>
+<text x="284" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<text x="198" y="214" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<path d="M360 90V300H115V350" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="240" y="292" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">realiza</text>
+<text x="368" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="123" y="344" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<path d="M410 90V320H595V350" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="500" y="312" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">publica</text>
+<text x="418" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="603" y="344" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<path d="M640 90V350" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="648" y="220" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">espera</text>
+<text x="648" y="106" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<text x="648" y="344" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<path d="M690 365H865V250" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="873" y="315" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">corresponde a</text>
+<text x="698" y="358" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<text x="873" y="266" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<path d="M690 395H1040" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="960" y="413" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">tiene</text>
+<text x="698" y="388" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="1032" y="388" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">0..5</text>
+<path d="M190 380H540" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="365" y="372" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">reserva</text>
+<text x="198" y="372" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<text x="532" y="372" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<path d="M615 410V460H515V510" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="523" y="492" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">es</text>
+<path d="M615 460H715V510" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="723" y="492" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">es</text>
+<path d="M70 410V670" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="62" y="535" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">comisión</text>
+<text x="62" y="550" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">pagada con</text>
+<text x="62" y="426" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<text x="62" y="664" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<path d="M160 410V670" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="168" y="535" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">precio</text>
+<text x="168" y="550" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">pagado con</text>
+<text x="168" y="426" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<text x="168" y="664" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<path d="M115 730V830" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="123" y="785" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">procesado por</text>
+<text x="123" y="746" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<text x="123" y="824" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<path d="M190 400H365V670" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="373" y="540" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">origina</text>
+<text x="198" y="416" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="373" y="664" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<path d="M440 700H1115V410" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="780" y="692" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">muestra</text>
+<text x="448" y="692" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<text x="1123" y="426" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<path d="M365 30V12H1235V220H1190" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="790" y="6" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">cobra con</text>
+<text x="373" y="26" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="1196" y="214" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">0..1</text>
+<rect x="40" y="30" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="115.0" y="57.0" text-anchor="middle" font-size="13" font-weight="700">Acción de</text>
+<text x="115.0" y="73.0" text-anchor="middle" font-size="13" font-weight="700">administrador</text>
+<rect x="290" y="30" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="365.0" y="65.0" text-anchor="middle" font-size="13" font-weight="700">Usuario</text>
+<rect x="540" y="30" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="615.0" y="57.0" text-anchor="middle" font-size="13" font-weight="700">Solicitud de</text>
+<text x="615.0" y="73.0" text-anchor="middle" font-size="13" font-weight="700">colegio</text>
+<rect x="790" y="30" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="865.0" y="65.0" text-anchor="middle" font-size="13" font-weight="700">Localidad</text>
+<rect x="1040" y="30" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="1115.0" y="65.0" text-anchor="middle" font-size="13" font-weight="700">Provincia</text>
+<rect x="40" y="190" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="115.0" y="217.0" text-anchor="middle" font-size="13" font-weight="700">Pedido de</text>
+<text x="115.0" y="233.0" text-anchor="middle" font-size="13" font-weight="700">arrepentimiento</text>
+<rect x="790" y="190" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="865.0" y="225.0" text-anchor="middle" font-size="13" font-weight="700">Institución</text>
+<rect x="1040" y="190" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="1115.0" y="217.0" text-anchor="middle" font-size="13" font-weight="700">Cuenta de</text>
+<text x="1115.0" y="233.0" text-anchor="middle" font-size="13" font-weight="700">Mercado Pago</text>
+<rect x="40" y="350" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="115.0" y="385.0" text-anchor="middle" font-size="13" font-weight="700">Operación</text>
+<rect x="540" y="350" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="615.0" y="385.0" text-anchor="middle" font-size="13" font-weight="700">Publicación</text>
+<rect x="1040" y="350" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="1115.0" y="385.0" text-anchor="middle" font-size="13" font-weight="700">Foto</text>
+<rect x="440" y="510" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="515.0" y="545.0" text-anchor="middle" font-size="13" font-weight="700">Venta</text>
+<rect x="640" y="510" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="715.0" y="545.0" text-anchor="middle" font-size="13" font-weight="700">Donación</text>
+<rect x="40" y="670" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="115.0" y="705.0" text-anchor="middle" font-size="13" font-weight="700">Pago</text>
+<rect x="290" y="670" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="365.0" y="705.0" text-anchor="middle" font-size="13" font-weight="700">Reclamo</text>
+<rect x="40" y="830" width="150" height="60" fill="#eeeeee" stroke="#36393d" stroke-width="1.2"/>
+<text x="115.0" y="865.0" text-anchor="middle" font-size="13" font-weight="700">Mercado Pago</text>
+</g>
 </svg>

@@ -26,23 +26,18 @@ def diagrama(participantes, alto, activaciones, mensajes, notas=(), marcos=(), a
             s.append(f'<text x="{x}" y="72" text-anchor="middle"{deco}>{escape(nombre)}</text>')
             y0 = 78
         else:
-            s.append(f'<rect x="{x-80}" y="30" width="160" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>')
+            s.append(f'<rect x="{x-80}" y="30" width="160" height="32" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>')
             s.append(f'<text x="{x}" y="51" text-anchor="middle"{deco}>{escape(nombre)}</text>')
             y0 = 62
         s.append(f'<path d="M{x} {y0}V{alto-10}" stroke="#111" stroke-dasharray="4 4"/>')
     for (x0, y0, x1, y1, etiqueta) in marcos:
         s.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="none" stroke="#111"/>')
         s.append(f'<text x="{x1-6}" y="{y1-6}" text-anchor="end">{escape(etiqueta)}</text>')
-    for (k, y0, y1, *desv) in activaciones:
-        x = X[k] + (desv[0] if desv else 0)
+    for (k, y0, y1) in activaciones:
+        x = X[k]
         s.append(f'<rect x="{x-AW}" y="{y0}" width="{2*AW}" height="{y1-y0}" fill="#fff" stroke="#111"/>')
-    for tipo, a, b, y, texto, *desv in mensajes:
-        if tipo == 'self':
-            x = X[a] + AW
-            s.append(f'<path d="M{x} {y}H{x+40}V{y+18}H{x+10}" fill="none" stroke="#111" marker-end="url(#llena)"/>')
-            s.append(f'<text x="{x+46}" y="{y+13}">{escape(texto)}</text>')
-            continue
-        xa, xb = X[a] + (desv[0] if desv else 0), X[b]
+    for tipo, a, b, y, texto in mensajes:
+        xa, xb = X[a], X[b]
         sentido = 1 if xb > xa else -1
         ini = xa + sentido * (AW if a != 'actor' else 0)
         fin = xb - sentido * (AW if b != 'actor' else 0)
@@ -91,7 +86,7 @@ pago = diagrama(
               ('msg', 'pant', 'trans', 675, 'obtener_mis_transacciones()'),
               ('ret', 'trans', 'pant', 700, 'operaciones'),
               ('ret', 'pant', 'actor', 745, 'comisión pagada')],
-    notas=[(437, 565, 160, ['Si el pago está aprobado,', 'la registra como confirmada.'], (605, 585))],
+    notas=[(407, 565, 190, ['Si el pago está aprobado, registra', 'la operación como confirmada.'], (605, 585))],
     marcos=[(150, 650, 595, 720, '* [cada 3 s, hasta 10 veces, mientras siga pendiente]')])
 
 cobrar = diagrama(
@@ -168,32 +163,7 @@ vincular = diagrama(
               ('ret', 'pant', 'actor', 735, 'cuenta vinculada')],
     notas=[(450, 690, 200, ['Guarda el token cifrado y la caja.'], (425, 700))])
 
-cancelar = diagrama(
-    [('actor', 70, ': Comprador o Vendedor', True), ('pant', 240, ':PantallaDeOperación', True),
-     ('trans', 430, 'transaccion_router', False), ('cuentas', 620, 'cuentas', False), ('pagos', 830, 'pagos', False),
-     ('mp', 1070, ':MercadoPago', True)],
-    640, ancho=1180,
-    activaciones=[('pant', 90, 615), ('trans', 120, 590), ('trans', 178, 345, 8), ('trans', 395, 495, 8), ('cuentas', 220, 245),
-                  ('pagos', 285, 335), ('pagos', 435, 485), ('mp', 305, 325), ('mp', 455, 475)],
-    mensajes=[('msg', 'actor', 'pant', 90, 'cancelar()'),
-              ('msg', 'pant', 'trans', 120, 'cancelar_transaccion(id)'),
-              ('self', 'trans', None, 160, '_anular_qr(operación)'),
-              ('msg', 'trans', 'cuentas', 220, '[hay un QR reciente]\nobtener(idVendedor)', 8),
-              ('ret', 'cuentas', 'trans', 245, 'token, caja'),
-              ('msg', 'trans', 'pagos', 285, '[hay un QR reciente] cancelar_orden(token, idOrden)', 8),
-              ('msg', 'pagos', 'mp', 305, 'cancelarOrden(idOrden)'),
-              ('ret', 'mp', 'pagos', 325, 'orden'),
-              ('self', 'trans', None, 377, '[comisión pagada y contacto sin ver] devolver_comision(id, idPago)'),
-              ('msg', 'trans', 'pagos', 435, 'reembolsar(idPago, claveDeIdempotencia)', 8),
-              ('msg', 'pagos', 'mp', 455, 'crearDevolución(idPago, clave)'),
-              ('ret', 'mp', 'pagos', 475, 'devolución'),
-              ('self', 'trans', None, 525, '_cerrar(id, nuevoEstado, idPublicación, disponible)'),
-              ('ret', 'trans', 'pant', 590, 'nuevoEstado'),
-              ('ret', 'pant', 'actor', 615, 'operación cancelada')],
-    notas=[(850, 520, 270, ['Los cambios en la base se confirman juntos.', 'Si Mercado Pago rechaza, no cambia nada.'], (770, 539))])
-
 open(f'{DESTINO}/secuencia-pagar.svg', 'w', encoding='utf-8').write(pago)
-open(f'{DESTINO}/secuencia-cancelar.svg', 'w', encoding='utf-8').write(cancelar)
 open(f'{DESTINO}/secuencia-cobrar.svg', 'w', encoding='utf-8').write(cobrar)
 open(f'{DESTINO}/secuencia-vincular.svg', 'w', encoding='utf-8').write(vincular)
 print('ok')

@@ -14,29 +14,10 @@ El estilo surgió de comparar cuatro direcciones visuales: fondo de hoja cuadric
 
 ## Mapa de navegación
 
-La navegación se modela con un diagrama de estados, como propone Larman (2003, cap. 29) para las ventanas de una aplicación:
-- Cada pantalla es un estado.
-- Cada acción del usuario es una transición, con su condición de guarda entre corchetes cuando la tiene.
-
-![Diagrama de estados de la navegación](diagramas/navegacion.svg)
-
-**Figura 5.1.** Diagrama de estados de la navegación. Fuente: elaboración propia.
-
-- **Superestado `Bienvenida`:** contiene el `Buscador` y la `Cuenta`, que también es un superestado, con una pestaña por subestado. Siguen la notación de estados anidados de Larman (2003, fig. 29.5):
-  - El pseudo-estado inicial de cada superestado marca el subestado con el que empieza.
-  - `volverAlInicio` sale del borde de `Cuenta`, así que vale desde las dos pestañas.
-  - La transición hacia el catálogo tiene dos eventos, `ingresar, crearCuenta`, uno por pestaña.
-- **Superestado `ConMenu`:** agrupa las pantallas que muestran el menú. Las cuatro opciones del menú (`irACatálogo`, `irAPublicar`, `irAMisArtículos` e `irAOperaciones`) salen del borde del superestado, así que valen desde cualquiera de esas pantallas.
-- **`pedirIngreso [sin sesión]`:** ocurre al tocar "Ingresar" o al intentar algo que requiere cuenta, como publicar, reservar o ver las operaciones.
-- **`ingresar` y `crearCuenta` desde `Ingresar` o `Registro`** llegan al borde de `ConMenu`: como dice la nota, la aplicación vuelve a la pantalla en la que estaba el usuario. Desde la bienvenida, en cambio, se sigue al catálogo.
-- **Las dos guardas del estado inicial** eligen la primera pantalla: la bienvenida solo aparece en la primera visita.
-- **`MercadoPago` y `Escanear`** quedan fuera del menú: el primero es el sitio externo, al que se va a pagar la comisión o a autorizar la cuenta, y el segundo ocupa toda la pantalla con la cámara.
-- **`Cobros`** es donde el vendedor vincula su cuenta. Se llega desde sus artículos, o desde la publicación de una venta si todavía no la vinculó. Es opcional.
-
 | Ruta | Función | Requerimientos | Sesión |
 |---|---|---|---|
 | `/bienvenida` | Presentación, ubicación y cuenta (`?cuenta=ingresar` o `?cuenta=crear`), solo la primera vez | RF-01 | No |
-| `/` | Catálogo con filtros en cascada y scroll infinito | RF-03 | No |
+| `/` | Catálogo con filtros en cascada y carga por bloques | RF-03 | No |
 | `/publicaciones/:id` | Detalle, reputación del vendedor y reserva | RF-05, RF-20 | Solo para reservar |
 | `/ingresar`, `/registro` | Cuenta, cuando una acción la pide | RF-01 | No |
 | `/publicar` | Alta con fotos | RF-02 | Sí |
@@ -45,8 +26,13 @@ La navegación se modela con un diagrama de estados, como propone Larman (2003, 
 | `/transacciones` | Historial | RF-11 | Sí |
 | `/transacciones/:id` | Pagar la comisión, ver el contacto o arrepentirse, códigos QR, extender, avisar que no vino, cancelar y reclamar | RF-06 a RF-09, RF-15 a RF-18 | Sí |
 | `/escanear` | Cámara de quien entrega: el donante o el vendedor que cobra en efectivo | RF-07 | Sí |
+| `/cuenta` | Modificar los datos, cambiar la contraseña y borrar la cuenta | RF-22 | Sí |
+| `/privacidad` | Política de privacidad | RF-01 | No |
+| `/arrepentimiento` | Botón de arrepentimiento | RF-23 | No |
+| `/ayuda` | Cómo comprar, vender y donar, y preguntas frecuentes | — | No |
 | `/admin/solicitudes` | Resolver el alta de colegios | RF-13 | Administrador |
-| `/admin/reclamos` | Resolver los reclamos | RF-18 | Administrador |
+| `/admin/reclamos` | Resolver los reclamos y atender los pedidos de arrepentimiento | RF-18, RF-23 | Administrador |
+| `/admin/registro` | Registro de las acciones de los administradores | RF-21 | Administrador |
 
 ## Qué muestra una operación según su estado
 

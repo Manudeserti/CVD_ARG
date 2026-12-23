@@ -4,11 +4,7 @@
 
 ## Modelo de datos
 
-El modelo de datos usa el perfil UML de modelado de datos (Larman, 2003, cap. 34, fig. 34.2):
-- Cada tabla es una clase con el estereotipo «Table».
-- Cada columna figura con su tipo de PostgreSQL. Las claves primarias se marcan con «PK» y las ajenas con «FK».
-- Las relaciones son asociaciones con multiplicidad. Un 1 del lado de la tabla referenciada indica que la clave ajena es obligatoria (`NOT NULL`), y un 0..1, que puede quedar vacía.
-- Como en el libro, las claves ajenas obligatorias llevan además un rombo relleno del lado de la tabla referenciada. Ese rombo de agregación indica que no puede existir una fila sin su fila relacionada; por ejemplo, una transacción sin su publicación. No significa que se borre en cascada: las filas no se borran (las publicaciones se dan de baja con un estado).
+El modelo de datos se presenta con la notación entidad-relación de Chen (1976).
 
 ![Modelo de datos](diagramas/modelo-de-datos.svg)
 
@@ -19,7 +15,7 @@ Las columnas y los tipos son los de `schema.sql`. Las restricciones que no se ve
 - Los valores permitidos de `rol`, `categoria`, `tipo` y de cada `estado` se controlan con `CHECK`.
 - Está la restricción `precio_segun_tipo`, que se explica más abajo.
 
-Que una publicación tenga como máximo una solicitud de colegio (0..1) lo garantiza el código y no la base. La solicitud solo se crea al publicar. Si se rechaza, el dueño elige otro colegio de la lista y no se crea otra.
+Que una publicación tenga como máximo una solicitud de colegio lo garantiza el código y no la base. La solicitud solo se crea al publicar. Si se rechaza, el dueño elige otro colegio de la lista y no se crea otra.
 
 Que una operación tenga como máximo un reclamo, y un usuario como máximo una cuenta vinculada, lo garantiza la base: `reclamos.transaccion_id` es único y `cuentas_mp.usuario_id` es la clave primaria.
 
@@ -64,11 +60,6 @@ La API valida lo mismo para devolver mensajes claros, pero la restricción en la
 
 **Figura 2.2.** Diagrama de estados de una operación. Fuente: elaboración propia.
 
-El diagrama sigue la notación de Larman (2003, cap. 29):
-- Cada transición se rotula con el evento que la dispara.
-- Entre corchetes va la condición de guarda, que tiene que cumplirse para que la transición ocurra.
-- Después de la barra va la acción que se ejecuta al pasar de estado.
-
 Los estados llevan el mismo nombre que el valor de `estado_pago` en la base, con una excepción: `ConfirmadoSinContacto` y `ConfirmadoConContacto` son los dos `confirmado`, y los distingue `contacto_visto_en`.
 
 | Estado | Significado |
@@ -84,15 +75,15 @@ Los estados llevan el mismo nombre que el valor de `estado_pago` en la base, con
 | `no_vino` | El vendedor avisó que el comprador no fue |
 | `en_reclamo` | El comprador reclamó y falta resolver |
 
-- **Superestado `SinConcretar`:** agrupa los estados desde los que un precio pagado concreta la venta. El aviso del pago puede llegar cuando la operación ya se cerró por otro camino, y el pago prueba que la venta se hizo (RN-07). Los estados anidados evitan repetir la misma flecha (Larman, 2003, fig. 29.5).
+- **Superestado `SinConcretar`:** agrupa los estados desde los que un precio pagado concreta la venta. El aviso del pago puede llegar cuando la operación ya se cerró por otro camino, y el pago prueba que la venta se hizo (RN-07).
 - **Superestado `Reclamable`:** agrupa los estados desde los que el comprador puede abrir un reclamo. La guarda `[en plazo]` es la de RN-23. `CancelóVendedor` queda afuera porque ahí reclamar devuelve la comisión en el momento.
 - **`cancelar` depende de si ya se vio el contacto** (RN-08). Antes, se devuelve la comisión, cancele quien cancele. Después, el comprador la pierde, y si cancela el vendedor la operación pasa a `CancelóVendedor`.
 - **`Arrepentido` es un estado aparte de `Reembolsado`** para reconocer a quien no puede volver a reservar ese artículo (RN-28).
 - **`vencerPlazo`** es un evento de tiempo. Lo detecta el Planificador de tareas (CU-14). Desde `EnReclamo`, es el plazo de 48 horas del vendedor para responder.
 - **`comisiónPagada [sin pago anterior]` desde `Cancelado`** es el pago tardío: el comprador paga una reserva que ya se canceló, y el sistema se lo devuelve (RN-27).
-- **Desde `Reembolsado` y `Arrepentido` no sale ninguna flecha:** si la comisión ya se devolvió, un pago del precio no cambia la operación, porque la comisión no se puede volver a cobrar.
+- **`Reembolsado` y `Arrepentido` son definitivos:** si la comisión ya se devolvió, un pago del precio no cambia la operación, porque la comisión no se puede volver a cobrar.
 
-Larman (2003, cap. 29) aclara que no hace falta dibujar todos los eventos posibles. Por eso no figuran los que no cambian el estado, como generar un código de cobro o negar un reclamo.
+No figuran los eventos que no cambian el estado, como generar un código de cobro o negar un reclamo.
 
 ## Estados de una publicación
 
@@ -106,7 +97,7 @@ Larman (2003, cap. 29) aclara que no hace falta dibujar todos los eventos posibl
 | `pendiente_colegio` | Espera que se resuelva el alta de su colegio | No |
 | `borrador` | El alta del colegio se rechazó y el dueño tiene que elegir otro | No |
 
-El diagrama de estados de la publicación está en el capítulo 07 (figura 7.4).
+El diagrama de estados de la publicación está en el capítulo 07 (figura 7.3).
 
 ## Concurrencia
 
@@ -116,4 +107,4 @@ Con el código de cobro no alcanza el bloqueo de fila, porque el pago ocurre fue
 
 ## Referencias
 
-Larman, C. (2003). *UML y patrones: Una introducción al análisis y diseño orientado a objetos y al proceso unificado* (2.ª ed.). Pearson Educación.
+Chen, P. P.-S. (1976). The entity-relationship model: Toward a unified view of data. *ACM Transactions on Database Systems, 1*(1), 9–36. https://doi.org/10.1145/320434.320440

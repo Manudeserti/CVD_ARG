@@ -83,7 +83,7 @@
 - **Evidencia generada:** no hay commits entre el 22/08 y el 02/11.
 - **Impacto sobre el proyecto:** el primer informe de avance, previsto para el 14/10, no se presentó. Las tareas 1 y 2 quedaron demoradas y hubo que reprogramar el Gantt.
 
-## 01/11/2026 al 02/11/2026 · 8,2 h
+## 01/11/2026 al 02/11/2026 · 10,9 h
 
 - **Actividad realizada:** análisis del código existente (01/11, sin commits); análisis del protocolo; elección del stack del frontend; relevamiento del marco regulatorio de la retención de fondos; corrección de huecos de seguridad de la retención; catálogo con filtros; integración con Mercado Pago (Checkout Pro, webhook, devoluciones y vencimientos); base nueva en Supabase con el esquema versionado; RLS en todas las tablas; tests de punta a punta; despliegue del backend en Vercel; capítulos 01 a 04 y manual técnico.
 
@@ -119,7 +119,7 @@
 - **Impacto sobre el proyecto:** las tareas 3 y 4 quedan casi completas. Toda la infraestructura queda en dos plataformas gratuitas.
 
 
-## 03/11/2026 · 3,2 h
+## 03/11/2026 · 6,0 h
 
 - **Actividad realizada:** pruebas de pago en el entorno de pruebas de Mercado Pago; verificación de la devolución con dinero real; auditoría del backend (10 hallazgos) y sus correcciones; tests nuevos; reconstrucción del registro de horas.
 - **Dificultad encontrada:** Mercado Pago rechazó todas las devoluciones en el entorno de pruebas con `401 · Unauthorized use of live credentials`. Se descartaron 7 causas posibles, una por una, y llevó bastante tiempo concluir que el problema era del entorno de pruebas y no del código, y pasar a verificarlo con dinero real.
@@ -147,7 +147,7 @@
 - **Evidencia generada:** capítulo 04 (tablas de las pruebas), capítulo 02, devolución aprobada por Mercado Pago (`201`, pago en estado `refunded`), `horas.csv`, `uso-de-ia.md`.
 - **Impacto sobre el proyecto:** queda probado que la devolución funciona contra Mercado Pago real. Las devoluciones de la plataforma se cubren con tests automáticos que simulan a Mercado Pago.
 
-## 09/11/2026 · 8,8 h
+## 08/11/2026 al 10/11/2026 · 19,4 h
 
 - **Actividad realizada:** lectura de los documentos de la cátedra; bocetos de interfaz; fotos de las publicaciones; colegios a pedido; frontend completo en React; diseño para PC y tablet; provincias y localidades oficiales; buscador de colegios; logo; despliegue del frontend; compra en el entorno de pruebas y escaneo del QR entre dos celulares reales, con la pantalla del QR actualizándose sola (CP-19); borradores de los informes de avance, casos de uso, diseño y plan de pruebas.
 - **Dificultad encontrada:** con un mail real o con la sesión de una cuenta real, Mercado Pago rechaza el pago con "una de las partes es de prueba". El pago funcionó como invitado, con la tarjeta de prueba aprobada.
@@ -231,7 +231,7 @@
 - **Evidencia generada:** `docs/gestion/edt.md`, `edt.svg`, `edt.png`, `bitacora.md`.
 - **Impacto sobre el proyecto:** mejor documentación del proyecto.
 
-## 01/12/2026 · 2,9 h
+## 01/12/2026 · 4,9 h
 
 - **Actividad realizada:** Gantt al 02/12; prueba contra producción y carga de publicaciones de demostración; flechas en el carrusel de fotos; bienvenida con la cuenta en la misma pantalla; actualización de los capítulos 05, 06, 07 y 08.
 - **Decisión adoptada:**
@@ -247,7 +247,7 @@
 - **Evidencia generada:** commits del 01/12 en git, `docs/informes/` (Gantt y checklists), capítulos 05, 06, 07 y 08, caso de prueba CP-37.
 - **Impacto sobre el proyecto:** la aplicación queda lista para mostrarle el avance al director.
 
-## 02/12/2026 · 7,5 h (sin contar la reunión)
+## 02/12/2026 · 12,0 h (sin contar la reunión)
 
 - **Actividad realizada:** reunión con el director; evaluación de formas de cobrar sin retener dinero; definición de las reglas de la comisión; primera versión en la rama `comision-adelantada`, probada con Mercado Pago simulado; pago de un QR de $ 1.000 desde el celular, con cuentas de prueba de Mercado Pago; después, un cobro real de $ 100. Publicación en la página y otro cobro real de $ 100 con la cuenta del vendedor vinculada. Actualización de los requerimientos, los casos de uso, los diagramas y el plan de pruebas (capítulos 00 a 08). Búsqueda de fuentes para el cobro nuevo y revisión del estado del arte.
 - **Decisión adoptada** (el director dejó la decisión y la gestión del riesgo a cargo del autor):
@@ -274,7 +274,7 @@
 - **Evidencia generada:** `docs/decisiones/004-comision-por-adelantado.md`; rama `comision-adelantada`; 26 pruebas de la API y recorrido en el navegador, sin errores; orden de prueba `ORDTST01M8VZQG54SPNTP1XDGJH3M3M7`, y orden real `ORD01M8W1RP0WCZXAY122WA0AND1M`, pagadas y con la venta cerrada; `backend/prueba_qr/prueba.py`; capítulos 00 a 08 y sus diagramas; `docs/fuentes/fuentes-marco-teorico.html`.
 - **Impacto sobre el proyecto:** la plataforma deja de guardar dinero de terceros. Cambian los requerimientos, los casos de uso, los diagramas y el plan de pruebas. El aviso de Mercado Pago cerró la venta sin intervención. El plan B no hace falta. El diferencial deja de ser la retención: pasa a ser la combinación de organización por colegio, venta y donación, y cobro directo al vendedor con un QR que cierra la venta.
 
-## 03/12/2026 · 7,3 h
+## 03/12/2026 · 8,8 h
 
 - **Actividad realizada:** revisión final de los informes de avance 1 y 2 y del Gantt, actualizados por el cambio en la forma de cobro. Las horas y el registro de uso de IA se ajustaron para que coincidan con el Gantt. Después, rediseño de las reglas de la comisión, programación, pruebas, actualización de los capítulos 00 a 08 y de los diagramas, migración de la base y publicación. Lectura de las dos primeras fuentes del marco teórico (Ellen MacArthur Foundation y Kirchherr et al.). Revisión de la lógica del código.
 - **Decisión adoptada:**

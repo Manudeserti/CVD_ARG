@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Titulo } from '../ui'
 
 // Correo para ejercer los derechos de la Ley 25.326 que no se resuelven desde "Mi cuenta"
-const CORREO_CONTACTO = 'cvd@gmail.com'
+const CORREO_CONTACTO = 'CVD.ARG@gmail.com'
 
 function Parte({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (

@@ -59,7 +59,7 @@ export default function Ayuda() {
           </Pregunta>
         </div>
 
-        <p>¿Otra consulta? Escribinos a <a href="mailto:cvd@gmail.com" className="underline">cvd@gmail.com</a>.</p>
+        <p>¿Otra consulta? Escribinos a <a href="mailto:CVD.ARG@gmail.com" className="underline">CVD.ARG@gmail.com</a>.</p>
       </div>
     </>
   )

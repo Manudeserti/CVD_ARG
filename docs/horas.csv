@@ -7,6 +7,7 @@ fecha,actividad,horas,descripcion,fuente
 2026-08-14,4 Módulo transaccional,1.5,Provincia en instituciones y comisión en transacciones,git (estimado)
 2026-08-14,5 Validación QR,1.5,Historial de transacciones y liberación por QR,git (estimado)
 2026-08-16,4 Módulo transaccional,1.6,Manejo de errores y flujo de donaciones,git (estimado)
+2026-08-21,2 Arquitectura y modelo de datos,9.3,"Investigación, evaluación de alternativas y revisión del modelo de datos (hasta el 21/08)",estimado del autor
 2026-08-22,3 Backend y API,1.5,Normalización de usuarios y módulo de comunicación,git (estimado)
 2026-11-01,3 Backend y API,1.5,Análisis del código existente del backend,estimado del autor
 2026-11-01,4 Módulo transaccional,1.5,Análisis del código existente del módulo transaccional,estimado del autor
@@ -99,3 +100,7 @@ fecha,actividad,horas,descripcion,fuente
 2026-12-19,3 Backend y API,5.0,"Política de privacidad y consentimiento al registrarse; Mi cuenta (datos, contraseña y baja con anonimización); botón de arrepentimiento; migración en Supabase y verificación en el sistema publicado",estimado del autor
 2026-12-20,7 Testing y despliegue,2.0,"Prueba de devolución real de la comisión desde el sistema publicado (OE-5): credenciales de producción, diagnóstico del aviso rechazado por la clave del webhook, arrepentimiento y verificación en la base; arreglo del precio que cambiaba con la rueda del mouse",estimado del autor
 2026-12-21,7 Testing y despliegue,2.0,Recorrido automático completo en local y capturas de Mi cuenta y del botón de arrepentimiento para el manual de usuario,estimado del autor
+2026-12-26,6 Frontend,7.1,Revisión del código del frontend e ideas de cambios (21 al 26/12),estimado del autor
+2026-12-26,4 Módulo transaccional,1.0,Revisión del código del módulo transaccional (21 al 26/12),estimado del autor
+2026-12-26,5 Validación QR,3.05,Revisión del código de la validación con QR (21 al 26/12),estimado del autor
+2026-12-26,3 Backend y API,3.05,Revisión del código del backend (21 al 26/12),estimado del autor

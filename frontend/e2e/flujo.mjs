@@ -22,7 +22,7 @@ const paso = (m) => console.log('OK  ' + m)
 function afirmar(c, m) { if (!c) throw new Error('FALLA: ' + m); paso(m) }
 
 async function persona(nombre, viewport = { width: 390, height: 844 }) {
-  const ctx = await navegador.newContext({ viewport, hasTouch: true, permissions: [] })
+  const ctx = await navegador.newContext({ viewport, deviceScaleFactor: 2, hasTouch: true, permissions: [] })
   const page = await ctx.newPage()
   page.on('pageerror', (e) => errores.push(`[${nombre}] ${e.message}`))
   page.on('console', (m) => { if (m.type() === 'error' && !/400|401|403|409|422|Failed to load resource|camera|NotAllowed|Requested device/i.test(m.text())) errores.push(`[${nombre}] ${m.text()}`) })
@@ -35,7 +35,18 @@ async function persona(nombre, viewport = { width: 390, height: 844 }) {
   })
   return { ctx, page }
 }
-const foto = (page, n) => page.screenshot({ path: `${CAPT}${n}.png`, fullPage: true })
+// Toda la página, agrandando la ventana para que el menú fijo quede abajo y no tape nada.
+// El catálogo y las pantallas con un diálogo abierto se capturan como se ven.
+async function foto(page, n) {
+  const path = `${CAPT}${n}.png`
+  if (new URL(page.url()).pathname === '/' || await page.getByRole('dialog').isVisible()) return page.screenshot({ path })
+  await page.waitForLoadState('networkidle') // si falta cargar algo, el alto todavía cambia
+  const ventana = page.viewportSize()
+  const alto = await page.evaluate(() => document.documentElement.scrollHeight)
+  await page.setViewportSize({ ...ventana, height: Math.max(alto, ventana.height) })
+  await page.screenshot({ path })
+  await page.setViewportSize(ventana)
+}
 async function registrar(page, n, email) {
   await page.getByLabel('Nombre', { exact: true }).fill(n)
   await page.getByLabel('Apellido').fill('Prueba')

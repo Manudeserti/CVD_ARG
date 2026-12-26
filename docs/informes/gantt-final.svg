@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 534" width="1232" height="534" font-family="Arial, Helvetica, sans-serif" fill="#17233b"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="112" font-size="19" font-weight="700">1. Relevamiento y requerimientos</text>
+<rect x="830" y="87" width="56" height="12" rx="3" fill="#d64545" fill-opacity="0.4"/>
+<rect x="410" y="104" width="420" height="20" rx="3" fill="#d64545" fill-opacity="1"/>
+<rect x="998" y="104" width="84" height="20" rx="3" fill="#d64545" fill-opacity="1"/>
+<rect x="1110" y="104" width="84" height="20" rx="3" fill="#d64545" fill-opacity="1"/>
+<text x="10" y="162" font-size="19" font-weight="700">2. Arquitectura, datos e interfaz</text>
+<rect x="886" y="137" width="56" height="12" rx="3" fill="#3d7be0" fill-opacity="0.4"/>
+<rect x="690" y="154" width="56" height="20" rx="3" fill="#3d7be0" fill-opacity="1"/>
+<rect x="998" y="154" width="84" height="20" rx="3" fill="#3d7be0" fill-opacity="1"/>
+<rect x="1110" y="154" width="84" height="20" rx="3" fill="#3d7be0" fill-opacity="1"/>
+<text x="10" y="212" font-size="19" font-weight="700">3. Backend y API</text>
+<rect x="942" y="187" width="84" height="12" rx="3" fill="#8e6cc9" fill-opacity="0.4"/>
+<rect x="690" y="204" width="28" height="20" rx="3" fill="#8e6cc9" fill-opacity="1"/>
+<rect x="746" y="204" width="28" height="20" rx="3" fill="#8e6cc9" fill-opacity="1"/>
+<rect x="998" y="204" width="56" height="20" rx="3" fill="#8e6cc9" fill-opacity="1"/>
+<rect x="1166" y="204" width="56" height="20" rx="3" fill="#8e6cc9" fill-opacity="1"/>
+<text x="10" y="262" font-size="19" font-weight="700">4. Módulo transaccional</text>
+<rect x="998" y="237" width="56" height="12" rx="3" fill="#c2559d" fill-opacity="0.4"/>
+<rect x="690" y="254" width="56" height="20" rx="3" fill="#c2559d" fill-opacity="1"/>
+<rect x="998" y="254" width="28" height="20" rx="3" fill="#c2559d" fill-opacity="1"/>
+<rect x="1110" y="254" width="28" height="20" rx="3" fill="#c2559d" fill-opacity="1"/>
+<rect x="1166" y="254" width="56" height="20" rx="3" fill="#c2559d" fill-opacity="1"/>
+<text x="10" y="312" font-size="19" font-weight="700">5. Validación con QR</text>
+<rect x="1054" y="287" width="56" height="12" rx="3" fill="#1f9e92" fill-opacity="0.4"/>
+<rect x="690" y="304" width="28" height="20" rx="3" fill="#1f9e92" fill-opacity="1"/>
+<rect x="1026" y="304" width="28" height="20" rx="3" fill="#1f9e92" fill-opacity="1"/>
+<rect x="1110" y="304" width="28" height="20" rx="3" fill="#1f9e92" fill-opacity="1"/>
+<rect x="1166" y="304" width="56" height="20" rx="3" fill="#1f9e92" fill-opacity="1"/>
+<text x="10" y="362" font-size="19" font-weight="700">6. Frontend responsive</text>
+<rect x="1082" y="337" width="84" height="12" rx="3" fill="#e8822e" fill-opacity="0.4"/>
+<rect x="1026" y="354" width="28" height="20" rx="3" fill="#e8822e" fill-opacity="1"/>
+<rect x="1110" y="354" width="28" height="20" rx="3" fill="#e8822e" fill-opacity="1"/>
+<rect x="1166" y="354" width="56" height="20" rx="3" fill="#e8822e" fill-opacity="1"/>
+<text x="10" y="412" font-size="19" font-weight="700">7. Pruebas y despliegue</text>
+<rect x="1138" y="387" width="56" height="12" rx="3" fill="#c9a20c" fill-opacity="0.4"/>
+<rect x="998" y="404" width="56" height="20" rx="3" fill="#c9a20c" fill-opacity="1"/>
+<rect x="1110" y="404" width="28" height="20" rx="3" fill="#c9a20c" fill-opacity="1"/>
+<rect x="1166" y="404" width="28" height="20" rx="3" fill="#c9a20c" fill-opacity="1"/>
+<text x="10" y="462" font-size="19" font-weight="700">8. Memoria y manuales</text>
+<rect x="1194" y="437" width="28" height="12" rx="3" fill="#4f9a3e" fill-opacity="0.4"/>
+<rect x="998" y="454" width="224" height="20" rx="3" fill="#4f9a3e" fill-opacity="1"/>
+<text x="10" y="68" font-size="19" font-weight="700">Semanas</text>
+<text x="382" y="30" font-size="18" font-weight="700" text-anchor="middle">Mayo</text>
+<text x="340.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="368.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="396.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="424.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="494" y="30" font-size="18" font-weight="700" text-anchor="middle">Junio</text>
+<text x="452.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="480.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="508.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="536.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="606" y="30" font-size="18" font-weight="700" text-anchor="middle">Julio</text>
+<text x="564.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="592.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="620.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="648.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="718" y="30" font-size="18" font-weight="700" text-anchor="middle">Agosto</text>
+<text x="676.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="704.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="732.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="760.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="830" y="30" font-size="18" font-weight="700" text-anchor="middle">Septiembre</text>
+<text x="788.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="816.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="844.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="872.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="942" y="30" font-size="18" font-weight="700" text-anchor="middle">Octubre</text>
+<text x="900.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="928.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="956.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="984.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="1054" y="30" font-size="18" font-weight="700" text-anchor="middle">Noviembre</text>
+<text x="1012.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="1040.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="1068.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="1096.0" y="68" font-size="18" text-anchor="middle">4</text>
+<text x="1166" y="30" font-size="18" font-weight="700" text-anchor="middle">Diciembre</text>
+<text x="1124.0" y="68" font-size="18" text-anchor="middle">1</text>
+<text x="1152.0" y="68" font-size="18" text-anchor="middle">2</text>
+<text x="1180.0" y="68" font-size="18" text-anchor="middle">3</text>
+<text x="1208.0" y="68" font-size="18" text-anchor="middle">4</text>
+<path d="M4 4H1222" stroke="#17233b" stroke-width="2.5"/>
+<path d="M4 42H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 80H1222" stroke="#17233b" stroke-width="2.5"/>
+<path d="M4 130H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 180H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 230H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 280H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 330H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 380H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 430H1222" stroke="#17233b" stroke-width="1"/>
+<path d="M4 480H1222" stroke="#17233b" stroke-width="2.5"/>
+<path d="M326 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M354 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M382 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M410 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M438 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M466 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M494 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M522 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M550 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M578 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M606 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M634 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M662 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M690 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M718 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M746 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M774 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M802 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M830 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M858 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M886 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M914 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M942 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M970 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M998 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M1026 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M1054 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M1082 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M1110 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M1138 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M1166 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M1194 42V480" stroke="#17233b" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M1222 4V480" stroke="#17233b" stroke-opacity="1" stroke-width="2.5"/>
+<path d="M4 4V480" stroke="#17233b" stroke-width="2.5"/>
+<rect x="10" y="501.5" width="40" height="13" rx="3" fill="#17233b" fill-opacity="0.4"/>
+<text x="62" y="515" font-size="18" >Barra fina y clara: previsto en el protocolo (desde el 21/09/2026)</text>
+<rect x="680" y="497.5" width="40" height="21" rx="3" fill="#17233b" fill-opacity="1"/>
+<text x="732" y="515" font-size="18" >Barra gruesa: ejecutado</text></svg>
